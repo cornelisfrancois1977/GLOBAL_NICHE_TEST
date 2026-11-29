@@ -42,7 +42,7 @@ def _date_of(end_ts):
 
 
 # ------------------------------------------------------------------ ECON (FRED)
-_ECON_KW = r"\b(cpi|inflation|unemployment|nonfarm|non-farm|payrolls?|jobs (added|report))\b"
+_ECON_KW = r"\b(cpi|pce|inflation|unemployment|nonfarm|non-farm|payrolls?|jobs (added|report)|jobless claims|fed funds|interest rate)\b"
 _THR = re.compile(r"(above|over|at least|greater than|exceed(?:s)?|higher than|more than|below|under|less than|at most|lower than|fewer than)"
                   r"\s+(-?\d+(?:\.\d+)?)\s*(%|k\b|thousand|million|m\b)?", re.I)
 _UP = ("above", "over", "at least", "greater", "exceed", "higher", "more")
@@ -52,10 +52,16 @@ def parse_econ(q, desc, end_ts, now):
     ql = q.lower()
     if "unemployment" in ql:
         series, tr, step = "UNRATE", "level", 0.1
+    elif "jobless claims" in ql:
+        series, tr, step = "ICSA", "level_k", 1.0
     elif re.search(r"nonfarm|non-farm|payroll|jobs", ql):
         series, tr, step = "PAYEMS", "diff_k", 1.0
+    elif "pce" in ql:
+        series, tr, step = "PCEPI", "yoy", 0.1
     elif "cpi" in ql or "inflation" in ql:
         series, tr, step = "CPIAUCSL", "yoy", 0.1
+    elif "fed funds" in ql or "interest rate" in ql:
+        series, tr, step = "FEDFUNDS", "level", 0.25
     else:
         return None
     m = _THR.search(q)
@@ -63,12 +69,13 @@ def parse_econ(q, desc, end_ts, now):
         return None
     mode = "above" if m.group(1).lower().startswith(_UP) else "below"
     thr, u = float(m.group(2)), (m.group(3) or "").lower()
-    if tr == "diff_k" and u in ("million", "m"):
-        thr *= 1000.0                # question en millions -> milliers (unité de PAYEMS)
-    elif tr != "diff_k" and u in ("k", "thousand", "million", "m"):
+    if tr in ("diff_k", "level_k") and u in ("million", "m"):
+        thr *= 1000.0                # question en millions -> milliers
+    elif tr not in ("diff_k", "level_k") and u in ("k", "thousand", "million", "m"):
         return None                  # unité incohérente avec une série en %
     return {"kind": "niche", "niche": "econ", "series": series, "transform": tr, "mode": mode,
             "thr": thr, "step": step, "unit": _date_of(end_ts)}
+
 
 
 def _fred(http_get, series, key):
@@ -109,6 +116,11 @@ def prob_econ(spec, cache, http_get, now_ts, series_fn=None):
         if len(vals) < 30:
             return None
         mu, sig = vals[-1], _std([vals[i] - vals[i - 1] for i in range(1, len(vals))][-60:])
+    elif tr == "level_k":  # niveau en milliers (ex: Initial Jobless Claims ICSA)
+        if len(vals) < 30:
+            return None
+        s = [v / 1000.0 for v in vals]
+        mu, sig = s[-1], _std([s[i] - s[i - 1] for i in range(1, len(s))][-52:])
     else:  # diff_k: variation mensuelle de l'emploi (milliers)
         if len(vals) < 30:
             return None
