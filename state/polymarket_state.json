@@ -13,7 +13,7 @@
    "opened": "2026-11-29",
    "p_final": 0.5313258891113577,
    "edge": 0.17632588911135771,
-   "mark": 0.34,
+   "mark": 0.31,
    "why": "Pari coh\u00e9rent : le spot est proche du strike de 1600$, la volatilit\u00e9 justifie la probabilit\u00e9 et le march\u00e9 offre une liquidit\u00e9 suffisante pour cette opportunit\u00e9.",
    "family": "crypto",
    "audit": "APPROVE",
@@ -10259,6 +10259,183 @@
     "vol_ann": 0.635,
     "iv_ann": 0.66
    }
+  },
+  "7387465": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-11-29",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 3.7000000000000006,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 4.0
+   }
+  },
+  "7387466": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.9775,
+   "weather": 0.8943502263331446,
+   "gemini": null,
+   "final": 0.9637652254586868,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-11-29",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 3.7000000000000006,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 4.0
+   }
+  },
+  "7387475": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.9945,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9946550077235408,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-11-29",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 2.066666666666667,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7387476": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.002,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.002633470663631819,
+   "x": null,
+   "wspec": {
+    "city": "helsinki",
+    "icao": "EFHK",
+    "unit": "C",
+    "date": "2026-11-29",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 2.066666666666667,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7350067": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.041,
+   "crypto": 0.017579969490117864,
+   "gemini": null,
+   "final": 0.03616041107956453,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 66000.0,
+    "hi": 68000.0,
+    "strike": null,
+    "end_ts": 1796230800.0,
+    "date": "2026-12-02",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 60255.01,
+    "tau_h": 68.61,
+    "vol_ann": 0.537,
+    "iv_ann": 0.535
+   }
+  },
+  "7397523": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.055,
+   "crypto": 0.06548807311632329,
+   "gemini": null,
+   "final": 0.05646580176261352,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 54000.0,
+    "hi": 56000.0,
+    "strike": null,
+    "end_ts": 1796403600.0,
+    "date": "2026-12-04",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 60255.01,
+    "tau_h": 116.61,
+    "vol_ann": 0.537,
+    "iv_ann": 0.535
+   }
+  },
+  "7397549": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.175,
+   "crypto": 0.2107477974996299,
+   "gemini": null,
+   "final": 0.18004075935866523,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1500.0,
+    "hi": 1600.0,
+    "strike": null,
+    "end_ts": 1796403600.0,
+    "date": "2026-12-04",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1664.0,
+    "tau_h": 116.61,
+    "vol_ann": 0.633,
+    "iv_ann": 0.657
+   }
+  },
+  "2241741": {
+   "ts": 1795983778.010975,
+   "p_mkt": 0.0515,
+   "niche_econ": 0.15578448254764543,
+   "gemini": null,
+   "final": 0.06123793946331632,
+   "x": null,
+   "wspec": {
+    "kind": "niche",
+    "niche": "econ",
+    "series": "CPIAUCSL",
+    "transform": "yoy",
+    "mode": "above",
+    "thr": 4.5,
+    "step": 0.1,
+    "unit": "2027-01-01",
+    "mu": 4.081,
+    "sigma": 0.464,
+    "last_obs": "2026-10-01"
+   }
   }
  },
  "cooldown": {
@@ -10275,6 +10452,12 @@
   {
    "date": "2026-11-29",
    "equity": 4997.0,
+   "cash": 4929.0,
+   "open": 1
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 4991.0,
    "cash": 4929.0,
    "open": 1
   }
@@ -10354,7 +10537,7 @@
  "veto_results": [],
  "skill_log": {
   "2026-11-29": {
-   "equity": 4997.0,
+   "equity": 4991.0,
    "skill": {
     "stat": null,
     "ml": null,
@@ -10417,5 +10600,7 @@
    "b_ml": null,
    "b_mkt": null
   }
- }
+ },
+ "last_email_ts": 1795983855.255687,
+ "last_email_date": "2026-11-29"
 }

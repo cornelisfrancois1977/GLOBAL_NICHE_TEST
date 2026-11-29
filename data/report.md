@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-11-29 17:17 UTC
+## Polymarket paper — 2026-11-29 20:24 UTC
 
-Equity $4,997.00 (départ $5,000, -0.1%) | cash $4,929.00 | 1 paris ouverts | exposition $71.00
+Equity $4,991.00 (départ $5,000, -0.2%) | cash $4,929.00 | 1 paris ouverts | exposition $71.00
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 48%, gemini 0% (le prix garde 52%)
@@ -14,4 +14,4 @@ Paris clos: 0
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will Ethereum dip to $1,600 in November? | YES | $71.00 | 0.35 | $68.00 | 12-01 | Pari cohérent : le spot est proche du strike de 1600$, la volatilité justifie la probabilité et le marché offre une liquidité suffisante pour cette opportunité. |
+| Will Ethereum dip to $1,600 in November? | YES | $71.00 | 0.35 | $62.00 | 12-01 | Pari cohérent : le spot est proche du strike de 1600$, la volatilité justifie la probabilité et le marché offre une liquidité suffisante pour cette opportunité. |
