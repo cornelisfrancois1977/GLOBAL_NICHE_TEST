@@ -1,0 +1,167 @@
+# Polymarket Paper Agent — cycle planifié + commit de l'état dans le dépôt (paper trading uniquement, aucun ordre réel).
+#
+# ═══ À CONFIGURER DANS GITHUB: Settings → Secrets and variables → Actions ═══
+#
+# SECRETS (onglet "Secrets") — valeurs sensibles
+#   GEMINI_API_KEY     clé Google AI Studio (veto + audit + post-mortem)        → sans elle: Gemini désactivé
+#   FRED_API_KEY       clé gratuite https://fred.stlouisfed.org/docs/api/api_key.html  → niche "econ"
+#   EMAIL_SENDER       (optionnel) adresse expéditrice du rapport quotidien
+#   EMAIL_PASSWORD     (optionnel) mot de passe d'application (pas le mot de passe du compte)
+#   EMAIL_RECIPIENT    (optionnel) destinataire
+#
+# VARIABLES (onglet "Variables") — réglages modifiables SANS toucher au code; chacune a une valeur par défaut ci-dessous
+#   GEMINI_MODE=blend|shadow|off      blend = Gemini pèse dans la probabilité APRÈS preuve live (shadow = mesuré seulement)
+#   GEMINI_MODEL                      auto = meilleur modèle gratuit disponible
+#   GEMINI_AUDIT=1|0                  veto Gemini sur chaque pari          AUDIT_FAIL_CLOSED=1: pas d'audit => pas de pari
+#   AUDIT_MAX_PER_CYCLE               audits par cycle (quota gratuit!)    GEMINI_MIN_INTERVAL_S: délai min entre appels
+#   FAM_ML=1|0                        ML correcteur météo/crypto/actions
+#   PAPER_BANKROLL                    capital papier de départ (ne s'applique qu'à la première création de l'état)
+#   MAX_OPEN_BETS, MAX_NEW_BETS_PER_CYCLE
+#   GENERIC, WEATHER, METAR, CRYPTO, EQUITY, NICHE   = 1|0  familles activées
+#   NICHE_LIST                        ex: econ,baserate
+#   NICHE_MAX_POS_FRAC                mise max par pari en phase de tournoi (0.01 = 1% du capital)
+#   WEATHER_EXPLORE_W, CRYPTO_EXPLORE_W, EQUITY_EXPLORE_W, NICHE_EXPLORE_W   poids d'exploration avant preuve live
+#   EMAIL_HOUR_UTC                    heure d'envoi du rapport quotidien
+#
+# Le dépôt doit autoriser l'écriture: Settings → Actions → General → Workflow permissions → "Read and write".
+name: polymarket-agent
+
+on:
+  schedule:
+    - cron: "7 * * * *"          # toutes les heures (minute 7: évite l'embouteillage de :00). 30 min => "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Action à lancer"
+        type: choice
+        default: cycle
+        options: [cycle, bootstrap, report, selftest]
+      dry_run:
+        description: "DRY_RUN: calcule et affiche, n'écrit ni ne commit rien"
+        type: boolean
+        default: false
+      force_email:
+        description: "Forcer l'envoi du rapport par email"
+        type: boolean
+        default: false
+
+# Un seul run à la fois: l'état (state/*.json) est un fichier unique, deux runs simultanés se marcheraient dessus.
+concurrency:
+  group: polymarket-agent
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: "1"
+      TZ: UTC
+      # --- Secrets ---
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+      EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+      EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+      # --- Gemini + ML (tout actif par défaut) ---
+      GEMINI_MODE: ${{ vars.GEMINI_MODE || 'blend' }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'auto' }}
+      GEMINI_AUDIT: ${{ vars.GEMINI_AUDIT || '1' }}
+      AUDIT_FAIL_CLOSED: ${{ vars.AUDIT_FAIL_CLOSED || '1' }}
+      AUDIT_MAX_PER_CYCLE: ${{ vars.AUDIT_MAX_PER_CYCLE || '4' }}
+      GEMINI_MIN_INTERVAL_S: ${{ vars.GEMINI_MIN_INTERVAL_S || '13.0' }}
+      FAM_ML: ${{ vars.FAM_ML || '1' }}
+      # --- Capital et limites ---
+      PAPER_BANKROLL: ${{ vars.PAPER_BANKROLL || '1000' }}
+      MAX_OPEN_BETS: ${{ vars.MAX_OPEN_BETS || '12' }}
+      MAX_NEW_BETS_PER_CYCLE: ${{ vars.MAX_NEW_BETS_PER_CYCLE || '3' }}
+      # --- Familles de marchés ---
+      GENERIC: ${{ vars.GENERIC || '1' }}
+      WEATHER: ${{ vars.WEATHER || '1' }}
+      METAR: ${{ vars.METAR || '1' }}
+      CRYPTO: ${{ vars.CRYPTO || '1' }}
+      EQUITY: ${{ vars.EQUITY || '1' }}
+      NICHE: ${{ vars.NICHE || '1' }}
+      NICHE_LIST: ${{ vars.NICHE_LIST || 'econ,baserate' }}
+      NICHE_MAX_POS_FRAC: ${{ vars.NICHE_MAX_POS_FRAC || '0.01' }}
+      WEATHER_EXPLORE_W: ${{ vars.WEATHER_EXPLORE_W || '0.30' }}
+      CRYPTO_EXPLORE_W: ${{ vars.CRYPTO_EXPLORE_W || '0.15' }}
+      EQUITY_EXPLORE_W: ${{ vars.EQUITY_EXPLORE_W || '0.15' }}
+      NICHE_EXPLORE_W: ${{ vars.NICHE_EXPLORE_W || '0.15' }}
+      # --- Email ---
+      EMAIL_HOUR_UTC: ${{ vars.EMAIL_HOUR_UTC || '23' }}
+      FORCE_EMAIL: ${{ (inputs.force_email && '1') || (vars.FORCE_EMAIL || '0') }}
+      # --- Exécution ---
+      DRY_RUN: ${{ (inputs.dry_run && '1') || (vars.DRY_RUN || '0') }}
+      MODE: ${{ inputs.mode || 'cycle' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Vérifier la configuration (sans afficher les secrets)
+        run: |
+          for s in GEMINI_API_KEY FRED_API_KEY EMAIL_SENDER EMAIL_PASSWORD EMAIL_RECIPIENT; do
+            if [ -n "${!s}" ]; then echo "✔ $s défini"; else echo "✘ $s absent"; fi
+          done
+          [ -z "$GEMINI_API_KEY" ] && [ "$GEMINI_MODE" != "off" ] && echo "::warning::GEMINI_API_KEY absent: Gemini (veto/audit) sera indisponible"
+          { [ -z "$FRED_API_KEY" ] && echo "$NICHE_LIST" | grep -q econ; } && echo "::warning::FRED_API_KEY absent: la niche econ ne produira aucune probabilité"
+          echo "MODE=$MODE DRY_RUN=$DRY_RUN GEMINI_MODE=$GEMINI_MODE FAM_ML=$FAM_ML NICHE_LIST=$NICHE_LIST"
+          exit 0
+
+      - name: Tests internes
+        if: env.MODE == 'selftest'
+        run: |
+          python polymarket_agent.py --selftest
+          python test_niche.py
+
+      # Premier lancement: le ML principal a besoin de data/train.csv (marchés déjà résolus).
+      - name: Bootstrap du jeu d'entraînement (si absent)
+        if: env.MODE == 'cycle' && hashFiles('data/train.csv') == ''
+        run: python polymarket_agent.py --bootstrap
+
+      - name: Exécuter
+        if: env.MODE != 'selftest'
+        run: |
+          case "$MODE" in
+            cycle)     python polymarket_agent.py ;;
+            bootstrap) python polymarket_agent.py --bootstrap ;;
+            report)    python polymarket_agent.py --report ;;
+          esac
+
+      - name: Commit de l'état et des journaux
+        if: always() && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')
+        run: |
+          git config user.name  "polymarket-agent[bot]"
+          git config user.email "polymarket-agent@users.noreply.github.com"
+          mkdir -p data state
+          git add -A data state
+          if git diff --cached --quiet; then echo "Rien à committer."; exit 0; fi
+          git commit -m "agent: ${MODE} $(date -u +'%Y-%m-%d %H:%M') UTC [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "push échoué, nouvel essai ($i)"; sleep $((i * 5))
+          done
+          exit 1
+
+      - name: Archiver les journaux (diagnostic)
+        if: always() && env.DRY_RUN != '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: polymarket-data
+          path: |
+            data/report.md
+            data/trades.csv
+          retention-days: 14
+          if-no-files-found: ignore
