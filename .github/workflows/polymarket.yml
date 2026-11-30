@@ -4,12 +4,15 @@
 #
 # SECRETS (onglet "Secrets") — valeurs sensibles
 #   GEMINI_API_KEY     clé Google AI Studio (veto + audit + post-mortem)        → sans elle: Gemini désactivé
-#   FRED_API_KEY       clé gratuite https://fred.stlouisfed.org/docs/api/api_key.html  → niche "econ"
+#   FRED_API_KEY       clé gratuite https://stlouisfed.org  → niche "econ"
 #   EMAIL_SENDER       (optionnel) adresse expéditrice du rapport quotidien
 #   EMAIL_PASSWORD     (optionnel) mot de passe d'application (pas le mot de passe du compte)
 #   EMAIL_RECIPIENT    (optionnel) destinataire
 #
 # VARIABLES (onglet "Variables") — réglages modifiables SANS toucher au code; chacune a une valeur par défaut ci-dessous
+#   START_DAY                         1=Lun, 2=Mar, 3=Mer, 4=Jeu, 5=Ven, 6=Sam, 7=Dim (défaut: 1)    # <--- NEW
+#   START_HOUR                        heure de départ UTC 0-23 (défaut: 0)                          # <--- NEW
+#   RUN_FREQUENCY_HOURS               fréquence d'exécution en heures après le départ (défaut: 1)   # <--- NEW
 #   GEMINI_MODE=blend|shadow|off      blend = Gemini pèse dans la probabilité APRÈS preuve live (shadow = mesuré seulement)
 #   GEMINI_MODEL                      auto = meilleur modèle gratuit disponible
 #   GEMINI_AUDIT=1|0                  veto Gemini sur chaque pari          AUDIT_FAIL_CLOSED=1: pas d'audit => pas de pari
@@ -60,6 +63,10 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       TZ: UTC
+      # --- Planification ---                                                      # <--- NEW
+      START_DAY: ${{ vars.START_DAY || '1' }}                                      # <--- NEW
+      START_HOUR: ${{ vars.START_HOUR || '0' }}                                    # <--- NEW
+      RUN_FREQUENCY_HOURS: ${{ vars.RUN_FREQUENCY_HOURS || '1' }}                  # <--- NEW
       # --- Secrets ---
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -99,18 +106,57 @@ jobs:
       MODE: ${{ inputs.mode || 'cycle' }}
 
     steps:
+      # 1. NOUVELLE ÉTAPE : Vérifie si le jour et l'heure correspondent à la fréquence # <--- NEW
+      - name: Vérifier le calendrier (Schedule Gate)
+        id: schedule_gate
+        run: |
+          python3 -c '
+          import os
+          from datetime import datetime, timezone
+
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              print("Exécution manuelle détectée : démarrage immédiat.")
+              print("should_run=true")
+              exit(0)
+
+          start_day = int(os.environ["START_DAY"])       # 1 (Lun) à 7 (Dim)
+          start_hour = int(os.environ["START_HOUR"])     # 0 à 23
+          freq_hours = int(os.environ["RUN_FREQUENCY_HOURS"])
+
+          now = datetime.now(timezone.utc)
+          current_day = now.isoweekday()
+
+          days_since_start = (current_day - start_day) % 7
+          hours_since_anchor = (days_since_start * 24) + (now.hour - start_hour)
+
+          if hours_since_anchor < 0:
+              hours_since_anchor += 7 * 24
+
+          if hours_since_anchor % freq_hours == 0:
+              print(f"GO: {hours_since_anchor}h depuis le point de départ (Jour {start_day} à {start_hour}h UTC) correspond à la fréquence de {freq_hours}h.")
+              print("should_run=true")
+          else:
+              print(f"SKIP: {hours_since_anchor}h depuis le point de départ ne correspond pas à la fréquence de {freq_hours}h.")
+              print("should_run=false")
+          ' >> $GITHUB_OUTPUT
+
+      # 2. TOUTES LES ÉTAPES SUIVANTES ONT MAINTENANT LA CONDITION `schedule_gate`
       - uses: actions/checkout@v4
+        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
 
       - uses: actions/setup-python@v5
+        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements.txt
 
       - name: Installer les dépendances
+        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
         run: pip install -r requirements.txt
 
       - name: Vérifier la configuration (sans afficher les secrets)
+        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
         run: |
           for s in GEMINI_API_KEY FRED_API_KEY EMAIL_SENDER EMAIL_PASSWORD EMAIL_RECIPIENT; do
             if [ -n "${!s}" ]; then echo "✔ $s défini"; else echo "✘ $s absent"; fi
@@ -118,21 +164,22 @@ jobs:
           [ -z "$GEMINI_API_KEY" ] && [ "$GEMINI_MODE" != "off" ] && echo "::warning::GEMINI_API_KEY absent: Gemini (veto/audit) sera indisponible"
           { [ -z "$FRED_API_KEY" ] && echo "$NICHE_LIST" | grep -q econ; } && echo "::warning::FRED_API_KEY absent: la niche econ ne produira aucune probabilité"
           echo "MODE=$MODE DRY_RUN=$DRY_RUN GEMINI_MODE=$GEMINI_MODE FAM_ML=$FAM_ML NICHE_LIST=$NICHE_LIST"
+          echo "SCHEDULE: START_DAY=$START_DAY START_HOUR=$START_HOUR RUN_FREQUENCY_HOURS=$RUN_FREQUENCY_HOURS"
           exit 0
 
       - name: Tests internes
-        if: env.MODE == 'selftest'
+        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'selftest'  # <--- UPDATED
         run: |
           python polymarket_agent.py --selftest
           python test_niche.py
 
       # Premier lancement: le ML principal a besoin de data/train.csv (marchés déjà résolus).
       - name: Bootstrap du jeu d'entraînement (si absent)
-        if: env.MODE == 'cycle' && hashFiles('data/train.csv') == ''
+        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'cycle' && hashFiles('data/train.csv') == ''  # <--- UPDATED
         run: python polymarket_agent.py --bootstrap
 
       - name: Exécuter
-        if: env.MODE != 'selftest'
+        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE != 'selftest'  # <--- UPDATED
         run: |
           case "$MODE" in
             cycle)     python polymarket_agent.py ;;
@@ -141,27 +188,9 @@ jobs:
           esac
 
       - name: Commit de l'état et des journaux
-        if: always() && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')
+        if: always() && steps.schedule_gate.outputs.should_run == 'true' && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')  # <--- UPDATED
         run: |
           git config user.name  "polymarket-agent[bot]"
-          git config user.email "polymarket-agent@users.noreply.github.com"
+          git config user.email "polymarket-agent@://github.com"
           mkdir -p data state
-          git add -A data state
-          if git diff --cached --quiet; then echo "Rien à committer."; exit 0; fi
-          git commit -m "agent: ${MODE} $(date -u +'%Y-%m-%d %H:%M') UTC [skip ci]"
-          for i in 1 2 3; do
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-            echo "push échoué, nouvel essai ($i)"; sleep $((i * 5))
-          done
-          exit 1
 
-      - name: Archiver les journaux (diagnostic)
-        if: always() && env.DRY_RUN != '1'
-        uses: actions/upload-artifact@v4
-        with:
-          name: polymarket-data
-          path: |
-            data/report.md
-            data/trades.csv
-          retention-days: 14
-          if-no-files-found: ignore
