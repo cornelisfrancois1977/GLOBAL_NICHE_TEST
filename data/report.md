@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-01 07:41 UTC
+## Polymarket paper — 2026-12-01 23:31 UTC
 
-Equity $4,894.29 (départ $5,000, -2.1%) | cash $4,892.10 | 2 paris ouverts | exposition $107.90
+Equity $4,894.29 (départ $5,000, -2.1%) | cash $4,823.72 | 4 paris ouverts | exposition $176.28
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 48%, gemini 0% (le prix garde 52%)
@@ -15,4 +15,6 @@ Paris clos: 0
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
 | Will Ethereum dip to $1,600 in November? | YES | $71.00 | 0.35 | $0.20 | 12-01 | Pari cohérent : le spot est proche du strike de 1600$, la volatilité justifie la probabilité et le marché offre une liquidité suffisante pour cette opportunité. |
+| Will the highest temperature in London be 14°C on December 2? | NO | $61.67 | 0.32 | $61.67 | 12-02 | Pari cohérent. Station EGLC, date et unité conformes. L'écart entre le modèle et le prix du marché reflète une estimation valide du risque sur la borne météo. |
 | Will Bitcoin reach $62,500 in November? | YES | $36.90 | 0.18 | $1.99 | 12-01 | Pari cohérent. Spot à 60 058$ proche du strike de 62 500$ avec volatilité implicite cohérente et liquidité suffisante pour 1,2 jour restant. |
+| Will the highest temperature in Warsaw be 0°C on December 2? | NO | $6.71 | 0.44 | $6.71 | 12-02 | Pari cohérent : prévision météo (-0.5°C) proche de zéro, sigma cohérent, pas de contradiction intra-day. Données et règles vérifiées. |
