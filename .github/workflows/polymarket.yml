@@ -192,12 +192,6 @@ jobs:
           esac
 
       - name: Commit de l'état et des journaux
-        if: always() && steps.schedule_gate.outputs.should_run == 'true' && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')  # <--- UPDATED
-        run: |
-          git config user.name  "polymarket-agent[bot]"
-          git config user.email "polymarket-agent@://github.com"
-
-      - name: Commit de l'état et des journaux
         if: always() && steps.schedule_gate.outputs.should_run == 'true' && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')
         run: |
           git config user.name "polymarket-agent[bot]"
