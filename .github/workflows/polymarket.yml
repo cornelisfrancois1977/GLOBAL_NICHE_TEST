@@ -114,9 +114,13 @@ jobs:
           import os
           from datetime import datetime, timezone
 
+          def set_output(val):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write(f"should_run={val}\n")
+
           if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
               print("Exécution manuelle détectée : démarrage immédiat.")
-              print("should_run=true")
+              set_output("true")
               exit(0)
 
           start_day = int(os.environ["START_DAY"])       # 1 (Lun) à 7 (Dim)
@@ -134,11 +138,11 @@ jobs:
 
           if hours_since_anchor % freq_hours == 0:
               print(f"GO: {hours_since_anchor}h depuis le point de départ (Jour {start_day} à {start_hour}h UTC) correspond à la fréquence de {freq_hours}h.")
-              print("should_run=true")
+              set_output("true")
           else:
               print(f"SKIP: {hours_since_anchor}h depuis le point de départ ne correspond pas à la fréquence de {freq_hours}h.")
-              print("should_run=false")
-          ' >> $GITHUB_OUTPUT
+              set_output("false")
+          '
 
       # 2. TOUTES LES ÉTAPES SUIVANTES ONT MAINTENANT LA CONDITION `schedule_gate`
       - uses: actions/checkout@v4
@@ -192,5 +196,16 @@ jobs:
         run: |
           git config user.name  "polymarket-agent[bot]"
           git config user.email "polymarket-agent@://github.com"
+
+      - name: Commit de l'état et des journaux
+        if: always() && steps.schedule_gate.outputs.should_run == 'true' && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')
+        run: |
+          git config user.name "polymarket-agent[bot]"
+          git config user.email "polymarket-agent@users.noreply.github.com"
           mkdir -p data state
+          git add data state
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update state [skip ci]"
+            git push
+          fi
 
