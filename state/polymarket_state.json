@@ -146,7 +146,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5911738218328895,
    "edge": 0.06382617816711056,
-   "mark": 0.986,
+   "mark": 0.987,
    "why": "Pari coh\u00e9rent : l'observation intradJOURMax de 7\u00b0C rend un maximum de 10\u00b0C peu probable malgr\u00e9 une pr\u00e9vision \u00e0 9.4\u00b0C. L'edge est faible mais cr\u00e9dible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -165,7 +165,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2995561601172949,
    "edge": 0.105443839882705,
-   "mark": 0.12,
+   "mark": 0.050000000000000044,
    "why": "Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes : observ\u00e9 max 5.0\u00b0C, station LTFM, cible 6\u00b0C. L'observation intrajournali\u00e8re soutient la position 'NO' avec un bon edge.",
    "family": "weather",
    "audit": "APPROVE",
@@ -32285,6 +32285,216 @@
     "vol_ann": 0.552,
     "iv_ann": 0.599
    }
+  },
+  "7472554": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": null,
+    "hi": 37,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472555": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 38,
+    "hi": 39,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472556": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.005606367199543327,
+   "gemini": null,
+   "final": 0.0016784621813144618,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 40,
+    "hi": 41,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472557": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.04973332386718615,
+   "gemini": null,
+   "final": 0.003269808868188916,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 42,
+    "hi": 43,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472558": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.1968667293703243,
+   "gemini": null,
+   "final": 0.005186343879945365,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 44,
+    "hi": 45,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472559": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.34978985678359276,
+   "gemini": null,
+   "final": 0.0065565195979013675,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 46,
+    "hi": 47,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472561": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.376,
+   "weather": 0.10059073675012487,
+   "gemini": null,
+   "final": 0.26662846743586993,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 50,
+    "hi": 51,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472562": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.016186800821016645,
+   "gemini": null,
+   "final": 0.002312985930586197,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 52,
+    "hi": 53,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472563": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 54,
+    "hi": 55,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7472564": {
+   "ts": 1796238055.687927,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-02",
+    "lo": 56,
+    "hi": null,
+    "mu_c": 8.299999999999999,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
   }
  },
  "cooldown": {
@@ -32473,6 +32683,12 @@
   {
    "date": "2026-12-02",
    "equity": 4846.44,
+   "cash": 4749.76,
+   "open": 11
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 4845.75,
    "cash": 4749.76,
    "open": 11
   }
@@ -32989,7 +33205,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 4846.44,
+   "equity": 4845.75,
    "skill": {
     "stat": null,
     "ml": null,
