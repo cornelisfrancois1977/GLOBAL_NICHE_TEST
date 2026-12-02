@@ -70,7 +70,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4981109495946168,
    "edge": 0.05688905040538328,
-   "mark": 0.4,
+   "mark": 0.35,
    "why": "Pari coh\u00e9rent : pr\u00e9vision m\u00e9t\u00e9o (-0.5\u00b0C) proche de z\u00e9ro, sigma coh\u00e9rent, pas de contradiction intra-day. Donn\u00e9es et r\u00e8gles v\u00e9rifi\u00e9es.",
    "family": "weather",
    "audit": "APPROVE",
@@ -23315,6 +23315,12 @@
    "equity": 4878.93,
    "cash": 4823.72,
    "open": 4
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 4878.18,
+   "cash": 4823.72,
+   "open": 4
   }
  ],
  "eval": {
@@ -23569,7 +23575,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 4878.93,
+   "equity": 4878.18,
    "skill": {
     "stat": null,
     "ml": null,
