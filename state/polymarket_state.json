@@ -1,5 +1,5 @@
 {
- "cash": 4765.250000000001,
+ "cash": 4749.760000000001,
  "bankroll0": 5000.0,
  "positions": {
   "7233749": {
@@ -51,7 +51,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5554362379975513,
    "edge": 0.12956376200244868,
-   "mark": 0.24,
+   "mark": 0.06999999999999995,
    "why": "Pari coh\u00e9rent. Station EGLC, date et unit\u00e9 conformes. L'\u00e9cart entre le mod\u00e8le et le prix du march\u00e9 refl\u00e8te une estimation valide du risque sur la borne m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4981109495946168,
    "edge": 0.05688905040538328,
-   "mark": 0.45999999999999996,
+   "mark": 0.27,
    "why": "Pari coh\u00e9rent : pr\u00e9vision m\u00e9t\u00e9o (-0.5\u00b0C) proche de z\u00e9ro, sigma coh\u00e9rent, pas de contradiction intra-day. Donn\u00e9es et r\u00e8gles v\u00e9rifi\u00e9es.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-02",
    "p_final": 0.23247365796850705,
    "edge": 0.18252634203149287,
-   "mark": 0.52,
+   "mark": 0.4,
    "why": "Les observations intrajournali\u00e8res montrent un maximum d\u00e9j\u00e0 \u00e0 -3\u00b0C, incompatible avec une maximale de 0\u00b0C. Le pari NO est donc coh\u00e9rent avec les donn\u00e9es m\u00e9t\u00e9orologiques actuelles.",
    "family": "weather",
    "audit": "APPROVE",
@@ -108,7 +108,7 @@
    "opened": "2026-12-02",
    "p_final": 0.9193693645209723,
    "edge": 0.09436936452097233,
-   "mark": 0.996,
+   "mark": 0.999,
    "why": "Les observations intraday confirment un maximum d\u00e9j\u00e0 atteint \u00e0 20\u00b0C pour la station ZUCK. Coh\u00e9rent avec les donn\u00e9es m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -146,7 +146,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5911738218328895,
    "edge": 0.06382617816711056,
-   "mark": 0.27,
+   "mark": 0.26,
    "why": "Pari coh\u00e9rent : l'observation intradJOURMax de 7\u00b0C rend un maximum de 10\u00b0C peu probable malgr\u00e9 une pr\u00e9vision \u00e0 9.4\u00b0C. L'edge est faible mais cr\u00e9dible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -184,12 +184,31 @@
    "opened": "2026-12-02",
    "p_final": 0.08681877966978509,
    "edge": 0.05818122033021489,
-   "mark": 0.962,
+   "mark": 0.987,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature observ\u00e9e maximale est d\u00e9j\u00e0 de 21\u00b0C avec un mod\u00e8le \u00e0 22\u00b0C, rendant le seuil de 24\u00b0C tr\u00e8s improbable.",
    "family": "weather",
    "audit": "APPROVE",
    "srcs": {
     "weather": 0.0133
+   }
+  },
+  "7469352": {
+   "side": "NO",
+   "shares": 79.43589743589746,
+   "cost": 15.49,
+   "entry_price": 0.19499999999999995,
+   "q": "Will the highest temperature in Milan be 7\u00b0C or higher on December 2?",
+   "event": "1482399",
+   "end_ts": 1796212800.0,
+   "opened": "2026-12-02",
+   "p_final": 0.7311323782174476,
+   "edge": 0.07386762178255246,
+   "mark": 0.19499999999999995,
+   "why": "Donn\u00e9es coh\u00e9rentes : obs\u00e9rvation max actuelle de 5\u00b0C inf\u00e9rieure au seuil de 7\u00b0C le jour j, avec un \u00e9cart-type faible et une liquidit\u00e9 adapt\u00e9e.",
+   "family": "weather",
+   "audit": "APPROVE",
+   "srcs": {
+    "weather": 0.3694
    }
   }
  },
@@ -30097,6 +30116,96 @@
     "vol_ann": 0.555,
     "iv_ann": 0.588
    }
+  },
+  "7469551": {
+   "ts": 1796209251.924299,
+   "p_mkt": 0.965,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9803481729858377,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 28.0,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7469553": {
+   "ts": 1796209251.924299,
+   "p_mkt": 0.045,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.023510298541584103,
+   "x": null,
+   "wspec": {
+    "city": "jeddah",
+    "icao": "OEJN",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 28.0,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7505480": {
+   "ts": 1796209251.924299,
+   "p_mkt": 0.033,
+   "crypto": 0.009732760765989057,
+   "gemini": null,
+   "final": 0.02753412389583877,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 68000.0,
+    "hi": 70000.0,
+    "strike": null,
+    "end_ts": 1796749200.0,
+    "date": "2026-12-08",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 59652.01,
+    "tau_h": 149.95,
+    "vol_ann": 0.464,
+    "iv_ann": 0.473
+   }
+  },
+  "7505535": {
+   "ts": 1796209251.924299,
+   "p_mkt": 0.04,
+   "crypto": 0.02258915722518262,
+   "gemini": null,
+   "final": 0.036739857413420285,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1900.0,
+    "hi": 2000.0,
+    "strike": null,
+    "end_ts": 1796749200.0,
+    "date": "2026-12-08",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1667.85,
+    "tau_h": 149.95,
+    "vol_ann": 0.555,
+    "iv_ann": 0.592
+   }
   }
  },
  "cooldown": {
@@ -30235,6 +30344,12 @@
    "equity": 4876.31,
    "cash": 4765.25,
    "open": 10
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 4836.51,
+   "cash": 4749.76,
+   "open": 11
   }
  ],
  "eval": {
@@ -30503,6 +30618,20 @@
    "edge": 0.0591,
    "comment": "Observed max temperature today is 3.0\u00b0C against a target band of 6\u00b0C with only 0.1 days left. Incoh\u00e9rence manifeste entre l'observation intrajournali\u00e8re et la cible.",
    "family": "weather"
+  },
+  {
+   "ts": 1796209418.096273,
+   "kind": "open",
+   "id": "7469352",
+   "q": "Will the highest temperature in Milan be 7\u00b0C or higher on December 2?",
+   "side": "NO",
+   "stake": 15.49,
+   "price": 0.195,
+   "p_side": 0.2689,
+   "p_mkt_side": 0.16,
+   "edge": 0.0739,
+   "comment": "Donn\u00e9es coh\u00e9rentes : obs\u00e9rvation max actuelle de 5\u00b0C inf\u00e9rieure au seuil de 7\u00b0C le jour j, avec un \u00e9cart-type faible et une liquidit\u00e9 adapt\u00e9e.",
+   "family": "weather"
   }
  ],
  "vetoes_open": {
@@ -30663,7 +30792,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 4876.31,
+   "equity": 4836.51,
    "skill": {
     "stat": null,
     "ml": null,

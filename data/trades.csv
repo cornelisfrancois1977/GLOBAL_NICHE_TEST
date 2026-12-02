@@ -9,3 +9,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-02T07:02:30+00:00,open,7469489,Will the highest temperature in Amsterdam be 10°C on December 2?,NO,37.5362,0.345,,0.5912,0.0638
 2026-12-02T08:02:42+00:00,open,7469462,Will the highest temperature in Istanbul be 6°C on December 2?,NO,10.3025,0.595,,0.2996,0.1054
 2026-12-02T08:02:43+00:00,open,7469565,Will the highest temperature in Cape Town be 24°C on December 2?,NO,7.0058,0.855,,0.0868,0.0582
+2026-12-02T11:03:38+00:00,open,7469352,Will the highest temperature in Milan be 7°C or higher on December 2?,NO,79.4359,0.195,,0.7311,0.0739
