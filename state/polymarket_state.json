@@ -51,7 +51,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5554362379975513,
    "edge": 0.12956376200244868,
-   "mark": 0.31500000000000006,
+   "mark": 0.27,
    "why": "Pari coh\u00e9rent. Station EGLC, date et unit\u00e9 conformes. L'\u00e9cart entre le mod\u00e8le et le prix du march\u00e9 refl\u00e8te une estimation valide du risque sur la borne m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4981109495946168,
    "edge": 0.05688905040538328,
-   "mark": 0.44499999999999995,
+   "mark": 0.38,
    "why": "Pari coh\u00e9rent : pr\u00e9vision m\u00e9t\u00e9o (-0.5\u00b0C) proche de z\u00e9ro, sigma coh\u00e9rent, pas de contradiction intra-day. Donn\u00e9es et r\u00e8gles v\u00e9rifi\u00e9es.",
    "family": "weather",
    "audit": "APPROVE",
@@ -23303,6 +23303,12 @@
    "equity": 4894.29,
    "cash": 4823.72,
    "open": 4
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 4884.5,
+   "cash": 4823.72,
+   "open": 4
   }
  ],
  "eval": {
@@ -23321,7 +23327,7 @@
   "ml": "logit",
   "n_rows": 641,
   "n_markets": 250,
-  "date": "2026-12-01"
+  "date": "2026-12-02"
  },
  "journal": [
   {
@@ -23523,6 +23529,41 @@
   },
   "2026-12-01": {
    "equity": 4894.29,
+   "skill": {
+    "stat": null,
+    "ml": null,
+    "weather": null,
+    "crypto": null,
+    "equity": null,
+    "gemini": null,
+    "final": null,
+    "niche_baserate": null,
+    "niche_econ": null
+   },
+   "n": {
+    "stat": 0,
+    "ml": 0,
+    "weather": 0,
+    "crypto": 0,
+    "equity": 0,
+    "gemini": 0,
+    "final": 0,
+    "niche_baserate": 0,
+    "niche_econ": 0
+   },
+   "w": {
+    "stat": 0.0,
+    "ml": 0.477,
+    "gemini": 0.0,
+    "weather": 0.3,
+    "crypto": 0.15,
+    "equity": 0.15,
+    "niche_econ": 0.15,
+    "niche_baserate": 0.15
+   }
+  },
+  "2026-12-02": {
+   "equity": 4884.5,
    "skill": {
     "stat": null,
     "ml": null,
