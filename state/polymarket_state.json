@@ -51,7 +51,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5554362379975513,
    "edge": 0.12956376200244868,
-   "mark": 0.25,
+   "mark": 0.24,
    "why": "Pari coh\u00e9rent. Station EGLC, date et unit\u00e9 conformes. L'\u00e9cart entre le mod\u00e8le et le prix du march\u00e9 refl\u00e8te une estimation valide du risque sur la borne m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-02",
    "p_final": 0.23247365796850705,
    "edge": 0.18252634203149287,
-   "mark": 0.5850000000000001,
+   "mark": 0.55,
    "why": "Les observations intrajournali\u00e8res montrent un maximum d\u00e9j\u00e0 \u00e0 -3\u00b0C, incompatible avec une maximale de 0\u00b0C. Le pari NO est donc coh\u00e9rent avec les donn\u00e9es m\u00e9t\u00e9orologiques actuelles.",
    "family": "weather",
    "audit": "APPROVE",
@@ -25510,6 +25510,12 @@
    "equity": 4879.99,
    "cash": 4806.73,
    "open": 5
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 4877.01,
+   "cash": 4806.73,
+   "open": 5
   }
  ],
  "eval": {
@@ -25796,7 +25802,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 4879.99,
+   "equity": 4877.01,
    "skill": {
     "stat": null,
     "ml": null,
