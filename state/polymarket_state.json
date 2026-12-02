@@ -51,7 +51,7 @@
    "opened": "2026-12-01",
    "p_final": 0.5554362379975513,
    "edge": 0.12956376200244868,
-   "mark": 0.020000000000000018,
+   "mark": 0.0010000000000000009,
    "why": "Pari coh\u00e9rent. Station EGLC, date et unit\u00e9 conformes. L'\u00e9cart entre le mod\u00e8le et le prix du march\u00e9 refl\u00e8te une estimation valide du risque sur la borne m\u00e9t\u00e9o.",
    "family": "weather",
    "audit": "APPROVE",
@@ -70,7 +70,7 @@
    "opened": "2026-12-01",
    "p_final": 0.4981109495946168,
    "edge": 0.05688905040538328,
-   "mark": 0.18000000000000005,
+   "mark": 0.007000000000000006,
    "why": "Pari coh\u00e9rent : pr\u00e9vision m\u00e9t\u00e9o (-0.5\u00b0C) proche de z\u00e9ro, sigma coh\u00e9rent, pas de contradiction intra-day. Donn\u00e9es et r\u00e8gles v\u00e9rifi\u00e9es.",
    "family": "weather",
    "audit": "APPROVE",
@@ -89,7 +89,7 @@
    "opened": "2026-12-02",
    "p_final": 0.23247365796850705,
    "edge": 0.18252634203149287,
-   "mark": 0.22999999999999998,
+   "mark": 0.040000000000000036,
    "why": "Les observations intrajournali\u00e8res montrent un maximum d\u00e9j\u00e0 \u00e0 -3\u00b0C, incompatible avec une maximale de 0\u00b0C. Le pari NO est donc coh\u00e9rent avec les donn\u00e9es m\u00e9t\u00e9orologiques actuelles.",
    "family": "weather",
    "audit": "APPROVE",
@@ -146,7 +146,7 @@
    "opened": "2026-12-02",
    "p_final": 0.5911738218328895,
    "edge": 0.06382617816711056,
-   "mark": 0.31999999999999995,
+   "mark": 0.36,
    "why": "Pari coh\u00e9rent : l'observation intradJOURMax de 7\u00b0C rend un maximum de 10\u00b0C peu probable malgr\u00e9 une pr\u00e9vision \u00e0 9.4\u00b0C. L'edge est faible mais cr\u00e9dible.",
    "family": "weather",
    "audit": "APPROVE",
@@ -165,7 +165,7 @@
    "opened": "2026-12-02",
    "p_final": 0.2995561601172949,
    "edge": 0.105443839882705,
-   "mark": 0.22999999999999998,
+   "mark": 0.16000000000000003,
    "why": "Donn\u00e9es m\u00e9t\u00e9o coh\u00e9rentes : observ\u00e9 max 5.0\u00b0C, station LTFM, cible 6\u00b0C. L'observation intrajournali\u00e8re soutient la position 'NO' avec un bon edge.",
    "family": "weather",
    "audit": "APPROVE",
@@ -184,7 +184,7 @@
    "opened": "2026-12-02",
    "p_final": 0.08681877966978509,
    "edge": 0.05818122033021489,
-   "mark": 0.991,
+   "mark": 0.998,
    "why": "Pari coh\u00e9rent : la temp\u00e9rature observ\u00e9e maximale est d\u00e9j\u00e0 de 21\u00b0C avec un mod\u00e8le \u00e0 22\u00b0C, rendant le seuil de 24\u00b0C tr\u00e8s improbable.",
    "family": "weather",
    "audit": "APPROVE",
@@ -203,7 +203,7 @@
    "opened": "2026-12-02",
    "p_final": 0.7311323782174476,
    "edge": 0.07386762178255246,
-   "mark": 0.06000000000000005,
+   "mark": 0.0,
    "why": "Donn\u00e9es coh\u00e9rentes : obs\u00e9rvation max actuelle de 5\u00b0C inf\u00e9rieure au seuil de 7\u00b0C le jour j, avec un \u00e9cart-type faible et une liquidit\u00e9 adapt\u00e9e.",
    "family": "weather",
    "audit": "APPROVE",
@@ -30380,6 +30380,12 @@
    "equity": 4811.58,
    "cash": 4749.76,
    "open": 11
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 4795.79,
+   "cash": 4749.76,
+   "open": 11
   }
  ],
  "eval": {
@@ -30822,7 +30828,7 @@
    }
   },
   "2026-12-02": {
-   "equity": 4811.58,
+   "equity": 4795.79,
    "skill": {
     "stat": null,
     "ml": null,
