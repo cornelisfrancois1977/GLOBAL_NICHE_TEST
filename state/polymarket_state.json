@@ -222,7 +222,7 @@
    "opened": "2026-12-03",
    "p_final": 0.5903518677769172,
    "edge": 0.08464813222308287,
-   "mark": 0.21999999999999997,
+   "mark": 0.18999999999999995,
    "why": "Pari coh\u00e9rent. Station EGLC correcte, pr\u00e9vision moyenne de 10,8\u00b0C proche de la bande 11\u00b0C, \u00e9cart de prix mod\u00e9r\u00e9 et liquidit\u00e9 suffisante pour paper-trading.",
    "family": "weather",
    "audit": "APPROVE",
@@ -42009,6 +42009,156 @@
     "vol_ann": 0.852,
     "iv_ann": 0.71
    }
+  },
+  "7495230": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.9945,
+   "weather": 0.8195407097553775,
+   "gemini": null,
+   "final": 0.9835722006047845,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 17.066666666666666,
+    "lead": 0,
+    "sigma_c": 0.49891221357937215,
+    "intraday": true,
+    "obs_max_c": 17.0
+   }
+  },
+  "7495231": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.006,
+   "weather": 0.1786977232613104,
+   "gemini": null,
+   "final": 0.017386136743611495,
+   "x": null,
+   "wspec": {
+    "city": "tel aviv",
+    "icao": "LLBG",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 17.066666666666666,
+    "lead": 0,
+    "sigma_c": 0.49891221231442917,
+    "intraday": true,
+    "obs_max_c": 17.0
+   }
+  },
+  "7495286": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "milan",
+    "icao": "LIMC",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 8.0,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 9.0
+   }
+  },
+  "7495438": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.9705,
+   "weather": 0.3188718620832181,
+   "gemini": null,
+   "final": 0.9018283267863552,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 8.8,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7495493": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.11,
+   "weather": 0.1415170906171228,
+   "gemini": null,
+   "final": 0.11874772486105638,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 0.4985210879378849,
+    "intraday": true,
+    "obs_max_c": 22.0
+   }
+  },
+  "7495495": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.039,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.021225865818630753,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 21.96666666666667,
+    "lead": 0,
+    "sigma_c": 0.49852108663099787,
+    "intraday": true,
+    "obs_max_c": 22.0
+   }
+  },
+  "7537863": {
+   "ts": 1796302853.590034,
+   "p_mkt": 0.1305,
+   "crypto": 0.15218346919420145,
+   "gemini": null,
+   "final": 0.1335764440005719,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 50000.0,
+    "hi": 52000.0,
+    "strike": null,
+    "end_ts": 1796835600.0,
+    "date": "2026-12-09",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 51485.64,
+    "tau_h": 147.96,
+    "vol_ann": 0.922,
+    "iv_ann": 0.807
+   }
   }
  },
  "cooldown": {
@@ -42305,6 +42455,12 @@
   {
    "date": "2026-12-03",
    "equity": 4839.6,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 4838.49,
    "cash": 4737.74,
    "open": 12
   }
@@ -42870,7 +43026,7 @@
    }
   },
   "2026-12-03": {
-   "equity": 4839.6,
+   "equity": 4838.49,
    "skill": {
     "stat": null,
     "ml": null,
