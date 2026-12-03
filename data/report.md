@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-03 06:02 UTC
+## Polymarket paper — 2026-12-03 07:00 UTC
 
-Equity $4,842.19 (départ $5,000, -3.2%) | cash $4,737.74 | 12 paris ouverts | exposition $262.26
+Equity $4,841.08 (départ $5,000, -3.2%) | cash $4,737.74 | 12 paris ouverts | exposition $262.26
 Paris clos: 0
 
 **Poids appris:** stat 0%, ml 48%, gemini 0% (le prix garde 52%)
@@ -20,7 +20,7 @@ Paris clos: 0
 | Will the highest temperature in Munich be 0°C on December 2? | NO | $16.99 | 0.59 | $29.01 | 12-02 | Les observations intrajournalières montrent un maximum déjà à -3°C, incompatible avec une maximale de 0°C. Le pari NO est donc cohérent avec les données météorologiques actuelles. |
 | Will the highest temperature in Milan be 7°C or higher on December 2? | NO | $15.49 | 0.19 | $0.00 | 12-02 | Données cohérentes : obsérvation max actuelle de 5°C inférieure au seuil de 7°C le jour j, avec un écart-type faible et une liquidité adaptée. |
 | Will the highest temperature in Amsterdam be 10°C on December 2? | NO | $12.95 | 0.34 | $35.28 | 12-02 | Pari cohérent : l'observation intradJOURMax de 7°C rend un maximum de 10°C peu probable malgré une prévision à 9.4°C. L'edge est faible mais crédible. |
-| Will the highest temperature in London be 11°C on December 3? | NO | $12.02 | 0.32 | $10.73 | 12-03 | Pari cohérent. Station EGLC correcte, prévision moyenne de 10,8°C proche de la bande 11°C, écart de prix modéré et liquidité suffisante pour paper-trading. |
+| Will the highest temperature in London be 11°C on December 3? | NO | $12.02 | 0.32 | $9.62 | 12-03 | Pari cohérent. Station EGLC correcte, prévision moyenne de 10,8°C proche de la bande 11°C, écart de prix modéré et liquidité suffisante pour paper-trading. |
 | Will the highest temperature in Chongqing be 20°C on December 2? | YES | $10.74 | 0.82 | $13.01 | 12-02 | Les observations intraday confirment un maximum déjà atteint à 20°C pour la station ZUCK. Cohérent avec les données météo. |
 | Will the highest temperature in Warsaw be 0°C on December 2? | NO | $6.71 | 0.44 | $0.00 | 12-02 | Pari cohérent : prévision météo (-0.5°C) proche de zéro, sigma cohérent, pas de contradiction intra-day. Données et règles vérifiées. |
 | Will the highest temperature in Istanbul be 6°C on December 2? | NO | $6.13 | 0.60 | $0.01 | 12-02 | Données météo cohérentes : observé max 5.0°C, station LTFM, cible 6°C. L'observation intrajournalière soutient la position 'NO' avec un bon edge. |
