@@ -34595,6 +34595,48 @@
     "intraday": true,
     "obs_max_c": 12.0
    }
+  },
+  "7472823": {
+   "ts": 1796256054.555398,
+   "p_mkt": 0.997,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9965027968048537,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 22.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 23.0
+   }
+  },
+  "7472824": {
+   "ts": 1796256054.555398,
+   "p_mkt": 0.003,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0034972031951462186,
+   "x": null,
+   "wspec": {
+    "city": "mexico city",
+    "icao": "MMMX",
+    "unit": "C",
+    "date": "2026-12-02",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 22.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 23.0
+   }
   }
  },
  "cooldown": {
@@ -34815,6 +34857,12 @@
    "equity": 4843.48,
    "cash": 4749.76,
    "open": 11
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 4843.48,
+   "cash": 4749.76,
+   "open": 11
   }
  ],
  "eval": {
@@ -34833,7 +34881,7 @@
   "ml": "logit",
   "n_rows": 641,
   "n_markets": 250,
-  "date": "2026-12-02"
+  "date": "2026-12-03"
  },
  "journal": [
   {
@@ -35329,6 +35377,41 @@
    }
   },
   "2026-12-02": {
+   "equity": 4843.48,
+   "skill": {
+    "stat": null,
+    "ml": null,
+    "weather": null,
+    "crypto": null,
+    "equity": null,
+    "gemini": null,
+    "final": null,
+    "niche_baserate": null,
+    "niche_econ": null
+   },
+   "n": {
+    "stat": 0,
+    "ml": 0,
+    "weather": 0,
+    "crypto": 0,
+    "equity": 0,
+    "gemini": 0,
+    "final": 0,
+    "niche_baserate": 0,
+    "niche_econ": 0
+   },
+   "w": {
+    "stat": 0.0,
+    "ml": 0.477,
+    "gemini": 0.0,
+    "weather": 0.3,
+    "crypto": 0.15,
+    "equity": 0.15,
+    "niche_econ": 0.15,
+    "niche_baserate": 0.15
+   }
+  },
+  "2026-12-03": {
    "equity": 4843.48,
    "skill": {
     "stat": null,
