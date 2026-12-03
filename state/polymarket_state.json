@@ -35118,6 +35118,237 @@
     "intraday": false,
     "obs_max_c": null
    }
+  },
+  "7495150": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": null,
+    "hi": 3,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495151": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495152": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495153": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495154": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495155": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.0175,
+   "weather": 0.36944134018176356,
+   "gemini": null,
+   "final": 0.048341590101249825,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495156": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.04,
+   "weather": 0.32202112109224945,
+   "gemini": null,
+   "final": 0.07958585276558028,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495157": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.125,
+   "weather": 0.21732631900011912,
+   "gemini": null,
+   "final": 0.1484851658477355,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495158": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.455,
+   "weather": 0.07608107971563205,
+   "gemini": null,
+   "final": 0.29413414454577047,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495159": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.3,
+   "weather": 0.013780241978605723,
+   "gemini": null,
+   "final": 0.13304478527923502,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 12,
+    "hi": 12,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7495160": {
+   "ts": 1796266845.051912,
+   "p_mkt": 0.026,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.015917168217324723,
+   "x": null,
+   "wspec": {
+    "city": "paris",
+    "icao": "LFPB",
+    "unit": "C",
+    "date": "2026-12-03",
+    "lo": 13,
+    "hi": null,
+    "mu_c": 8.9,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
   }
  },
  "cooldown": {
@@ -35348,6 +35579,12 @@
   {
    "date": "2026-12-03",
    "equity": 4843.48,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 4841.82,
    "cash": 4737.74,
    "open": 12
   },
