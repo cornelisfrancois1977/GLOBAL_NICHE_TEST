@@ -49089,6 +49089,27 @@
     "intraday": true,
     "obs_max_c": 32.0
    }
+  },
+  "7525755": {
+   "ts": 1796367644.476788,
+   "p_mkt": 0.575,
+   "weather": 0.6656851735330669,
+   "gemini": null,
+   "final": 0.6030564482743225,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 24,
+    "hi": 24,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 22.0
+   }
   }
  },
  "cooldown": {
@@ -49451,6 +49472,12 @@
   {
    "date": "2026-12-03",
    "equity": 4831.83,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
   },
