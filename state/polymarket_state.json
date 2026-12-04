@@ -54324,6 +54324,237 @@
     "intraday": false,
     "obs_max_c": null
    }
+  },
+  "7526165": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 24,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526167": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526169": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526170": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526171": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526172": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.9995,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9983784012075269,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 29,
+    "hi": 29,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526173": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 30,
+    "hi": 30,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526174": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 31,
+    "hi": 31,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526175": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 32,
+    "hi": 32,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526176": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 33,
+    "hi": 33,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
+  },
+  "7526177": {
+   "ts": 1796403642.34653,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "karachi",
+    "icao": "OPKC",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 34,
+    "hi": null,
+    "mu_c": 27.866666666666664,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 29.0
+   }
   }
  },
  "cooldown": {
@@ -54686,6 +54917,12 @@
   {
    "date": "2026-12-03",
    "equity": 4831.83,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
   },
