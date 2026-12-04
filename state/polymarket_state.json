@@ -47451,6 +47451,489 @@
     "intraday": true,
     "obs_max_c": 21.0
    }
+  },
+  "7525723": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "seoul (incheon)",
+    "icao": "RKSI",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 10,
+    "hi": 10,
+    "mu_c": 9.833333333333334,
+    "lead": 0,
+    "sigma_c": 0.499076393906717,
+    "intraday": true,
+    "obs_max_c": 11.0
+   }
+  },
+  "7525724": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.9965,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9961045063492029,
+   "x": null,
+   "wspec": {
+    "city": "seoul (incheon)",
+    "icao": "RKSI",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 9.833333333333334,
+    "lead": 0,
+    "sigma_c": 0.49907639306121404,
+    "intraday": true,
+    "obs_max_c": 11.0
+   }
+  },
+  "7525750": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 19,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525751": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525752": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.007,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.006328359265897712,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525753": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0035,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0038954936507971196,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525754": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.18,
+   "weather": 0.2285427323740904,
+   "gemini": null,
+   "final": 0.19365856027884698,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525756": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.1,
+   "weather": 0.10209314317967011,
+   "gemini": null,
+   "final": 0.10062390543733296,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 25,
+    "hi": 25,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525757": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0115,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.008962700701752042,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 26,
+    "hi": 26,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525758": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 27,
+    "hi": 27,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525759": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 28,
+    "hi": 28,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525760": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "lucknow",
+    "icao": "VILK",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 29,
+    "hi": null,
+    "mu_c": 23.86666666666667,
+    "lead": 0,
+    "sigma_c": 0.5,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7525761": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.225,
+   "weather": 0.007831676821448808,
+   "gemini": null,
+   "final": 0.08962284800154609,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": -2,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": false,
+    "obs_max_c": null
+   }
+  },
+  "7525762": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.555,
+   "weather": 0.0336434217224752,
+   "gemini": null,
+   "final": 0.2988690990313197,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": -1,
+    "hi": -1,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203666245496,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525763": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.21,
+   "weather": 0.1615706217942391,
+   "gemini": null,
+   "final": 0.19443841162561568,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 0,
+    "hi": 0,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203620239541,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525764": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0225,
+   "weather": 0.3391344579552971,
+   "gemini": null,
+   "final": 0.05519093134097536,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 1,
+    "hi": 1,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203585094876,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525765": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0085,
+   "weather": 0.3123343017058894,
+   "gemini": null,
+   "final": 0.027433446464959266,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 2,
+    "hi": 2,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203550833243,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525766": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0015,
+   "weather": 0.1261563726841206,
+   "gemini": null,
+   "final": 0.005874946186154526,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 3,
+    "hi": 3,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203516483306,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525767": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.022244313305780694,
+   "gemini": null,
+   "final": 0.0025485462636787868,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.062020347436269,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525768": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.002,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.002633470663631819,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203440984088,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525769": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 6,
+    "hi": 6,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203407605489,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525770": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 7,
+    "hi": 7,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203374138584,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
+  },
+  "7525771": {
+   "ts": 1796364047.185868,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "munich",
+    "icao": "EDDM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 8,
+    "hi": null,
+    "mu_c": 1.3999999999999997,
+    "lead": 0,
+    "sigma_c": 1.0620203339170526,
+    "intraday": true,
+    "obs_max_c": -3.0
+   }
   }
  },
  "cooldown": {
@@ -47813,6 +48296,12 @@
   {
    "date": "2026-12-03",
    "equity": 4831.83,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
   },
