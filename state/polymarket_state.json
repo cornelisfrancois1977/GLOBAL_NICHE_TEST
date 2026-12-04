@@ -53733,6 +53733,135 @@
     "vol_ann": 0.821,
     "iv_ann": 0.777
    }
+  },
+  "7525998": {
+   "ts": 1796392850.89027,
+   "p_mkt": 0.9745,
+   "weather": 0.9521323048699903,
+   "gemini": null,
+   "final": 0.9691520492386894,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": -4,
+    "hi": -4,
+    "mu_c": -2.533333333333333,
+    "lead": 0,
+    "sigma_c": 0.43165830611741096,
+    "intraday": true,
+    "obs_max_c": -4.0
+   }
+  },
+  "7526052": {
+   "ts": 1796392850.89027,
+   "p_mkt": 0.985,
+   "weather": 0.683408439526728,
+   "gemini": null,
+   "final": 0.9593032134814536,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 8.266666666666666,
+    "lead": 0,
+    "sigma_c": 0.49831663498613576,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7526053": {
+   "ts": 1796392850.89027,
+   "p_mkt": 0.0125,
+   "weather": 0.31009590683112254,
+   "gemini": null,
+   "final": 0.03562217598733721,
+   "x": null,
+   "wspec": {
+    "city": "amsterdam",
+    "icao": "EHAM",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 9,
+    "hi": 9,
+    "mu_c": 8.266666666666666,
+    "lead": 0,
+    "sigma_c": 0.4983166341075191,
+    "intraday": true,
+    "obs_max_c": 8.0
+   }
+  },
+  "7526117": {
+   "ts": 1796392850.89027,
+   "p_mkt": 0.005,
+   "weather": 0.5020044389246663,
+   "gemini": null,
+   "final": 0.02405864660565548,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 21.766666666666666,
+    "lead": 0,
+    "sigma_c": 0.4649127074612512,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7526118": {
+   "ts": 1796392850.89027,
+   "p_mkt": 0.95,
+   "weather": 0.482452391462996,
+   "gemini": null,
+   "final": 0.8849374940485042,
+   "x": null,
+   "wspec": {
+    "city": "cape town",
+    "icao": "FACT",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 21.766666666666666,
+    "lead": 0,
+    "sigma_c": 0.4649127069822065,
+    "intraday": true,
+    "obs_max_c": 21.0
+   }
+  },
+  "7561353": {
+   "ts": 1796392850.89027,
+   "p_mkt": 0.115,
+   "crypto": 0.11550254124554016,
+   "gemini": null,
+   "final": 0.1150752597250129,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 54000.0,
+    "hi": 56000.0,
+    "strike": null,
+    "end_ts": 1796922000.0,
+    "date": "2026-12-10",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 51970.24,
+    "tau_h": 146.95,
+    "vol_ann": 0.878,
+    "iv_ann": 0.767
+   }
   }
  },
  "cooldown": {
@@ -54095,6 +54224,12 @@
   {
    "date": "2026-12-03",
    "equity": 4831.83,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
   },
