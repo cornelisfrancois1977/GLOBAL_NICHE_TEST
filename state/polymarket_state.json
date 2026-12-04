@@ -55806,6 +55806,491 @@
     "sigma_d": 0.06968,
     "px_source": "yahoo"
    }
+  },
+  "7527923": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 73,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.43215243870682185,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527924": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 74,
+    "hi": 75,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.43215243770678835,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527925": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 76,
+    "hi": 77,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4321524369076446,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527926": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 78,
+    "hi": 79,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4321524361460297,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527927": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 80,
+    "hi": 81,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4321524354020755,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527928": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.995,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9950000000000001,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 82,
+    "hi": 83,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.43215243465812114,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527929": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 84,
+    "hi": 85,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4321524339119594,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527930": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0025,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0030783929728872656,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 86,
+    "hi": 87,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.43215243317242025,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527931": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.001,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 88,
+    "hi": 89,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.4321524320708381,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527932": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 90,
+    "hi": 91,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.43215243127169434,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527933": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 92,
+    "hi": null,
+    "mu_c": 27.833333333333332,
+    "lead": 0,
+    "sigma_c": 0.43215243053436286,
+    "intraday": true,
+    "obs_max_c": 28.3
+   }
+  },
+  "7527934": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": null,
+    "hi": 71,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.4321508434039576,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527935": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 72,
+    "hi": 73,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.4321508423332815,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527936": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 74,
+    "hi": 75,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.4321508412979268,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527937": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 76,
+    "hi": 77,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.43215084035087514,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527938": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 78,
+    "hi": 79,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.4321508394126539,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527939": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 80,
+    "hi": 81,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.43215083849209324,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527940": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 82,
+    "hi": 83,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.4321508373198686,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527941": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 84,
+    "hi": 85,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.43215083635515644,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527942": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.9975,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9969216070271127,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 86,
+    "hi": 87,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.4321508354323882,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527943": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 88,
+    "hi": 89,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.43215083450741243,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7527944": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 90,
+    "hi": null,
+    "mu_c": 27.666666666666668,
+    "lead": 0,
+    "sigma_c": 0.43215083357581385,
+    "intraday": true,
+    "obs_max_c": 30.0
+   }
+  },
+  "7574791": {
+   "ts": 1796425247.135206,
+   "p_mkt": 0.475,
+   "equity": 0.6645430935305536,
+   "gemini": null,
+   "final": 0.5043673874039277,
+   "x": null,
+   "wspec": {
+    "kind": "equity",
+    "asset": "NVDA",
+    "atype": "stock",
+    "mode": "above",
+    "lo": 135.0,
+    "hi": null,
+    "end_ts": 1796677200.0,
+    "date": "2026-12-07",
+    "src": "",
+    "spot": 138.81,
+    "n_days": 1.0,
+    "sigma_d": 0.06968,
+    "px_source": "yahoo"
+   }
   }
  },
  "cooldown": {
@@ -56168,6 +56653,12 @@
   {
    "date": "2026-12-03",
    "equity": 4831.83,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
   },
