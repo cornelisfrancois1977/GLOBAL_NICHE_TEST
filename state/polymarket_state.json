@@ -53688,6 +53688,51 @@
     "vol_ann": 0.832,
     "iv_ann": 0.79
    }
+  },
+  "7525999": {
+   "ts": 1796389255.87723,
+   "p_mkt": 0.0285,
+   "weather": 0.7041727731359988,
+   "gemini": null,
+   "final": 0.09884880583619969,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": -3,
+    "hi": -3,
+    "mu_c": -2.3000000000000003,
+    "lead": 0,
+    "sigma_c": 0.46528092505976004,
+    "intraday": true,
+    "obs_max_c": -4.0
+   }
+  },
+  "7561370": {
+   "ts": 1796389255.87723,
+   "p_mkt": 0.18,
+   "crypto": 0.19136383405941748,
+   "gemini": null,
+   "final": 0.1816703822736779,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1400.0,
+    "hi": 1500.0,
+    "strike": null,
+    "end_ts": 1796922000.0,
+    "date": "2026-12-10",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1579.06,
+    "tau_h": 147.95,
+    "vol_ann": 0.821,
+    "iv_ann": 0.777
+   }
   }
  },
  "cooldown": {
@@ -54050,6 +54095,12 @@
   {
    "date": "2026-12-03",
    "equity": 4831.83,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
   },
