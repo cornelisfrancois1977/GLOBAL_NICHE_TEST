@@ -41,3 +41,7 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-05T15:04:28+00:00,open,3399468,Israel x Iran ceasefire continues through December 31?,YES,123.0191,0.785,,0.8101,0.0251
 2026-12-05T16:03:16+00:00,open,7425146,"Will the price of Ethereum be between $1,200 and $1,300 on December 5?",YES,190.3353,0.507,,0.5945,0.0875
 2026-12-05T18:01:28+00:00,settle,7425146,"Will the price of Ethereum be between $1,200 and $1,300 on December 5?",YES,190.3353,0.0,-96.5,,
+2026-12-05T21:31:03+00:00,open,6684984,Will FURIA Win the PGL Major Singapore 2026?,NO,12.366,0.765,,0.05,0.185
+2026-12-05T21:31:03+00:00,open,6364436,Government shutdown by December 12?,NO,11.7516,0.805,,0.05,0.145
+2026-12-05T21:31:03+00:00,open,7431440,Will Paris Saint-Germain FC win on 2026-12-08?,NO,19.1111,0.495,,0.42,0.085
+2026-12-05T21:31:03+00:00,open,7431444,Will FC Barcelona win on 2026-12-08?,NO,18.7327,0.505,,0.42,0.075

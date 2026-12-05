@@ -1,5 +1,5 @@
 {
- "cash": 4407.225926634499,
+ "cash": 4369.385926634499,
  "bankroll0": 5000.0,
  "positions": {
   "678416": {
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.84,
+   "mark": 0.85,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.73,
+   "mark": 0.74,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -84,6 +84,86 @@
     "stat": 0.8332,
     "ml": 0.8294,
     "gemini": 0.85
+   }
+  },
+  "6684984": {
+   "side": "NO",
+   "shares": 12.366013071895425,
+   "cost": 9.46,
+   "entry_price": 0.765,
+   "q": "Will FURIA Win the PGL Major Singapore 2026?",
+   "event": "1314910",
+   "end_ts": 1797310740.0,
+   "opened": "2026-12-05",
+   "p_final": 0.05,
+   "edge": 0.18499999999999994,
+   "mark": 0.765,
+   "family": "explore_gemini",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration gemini edge +0.185",
+   "srcs": {
+    "gemini": 0.05
+   }
+  },
+  "6364436": {
+   "side": "NO",
+   "shares": 11.751552795031056,
+   "cost": 9.46,
+   "entry_price": 0.805,
+   "q": "Government shutdown by December 12?",
+   "event": "1274082",
+   "end_ts": 1797137940.0,
+   "opened": "2026-12-05",
+   "p_final": 0.05,
+   "edge": 0.1449999999999999,
+   "mark": 0.805,
+   "family": "explore_gemini",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration gemini edge +0.145",
+   "srcs": {
+    "gemini": 0.05
+   }
+  },
+  "7431440": {
+   "side": "NO",
+   "shares": 19.111111111111114,
+   "cost": 9.46,
+   "entry_price": 0.495,
+   "q": "Will Paris Saint-Germain FC win on 2026-12-08?",
+   "event": "1475120",
+   "end_ts": 1796760000.0,
+   "opened": "2026-12-05",
+   "p_final": 0.42,
+   "edge": 0.08500000000000008,
+   "mark": 0.495,
+   "family": "explore_gemini",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration gemini edge +0.085",
+   "srcs": {
+    "gemini": 0.42
+   }
+  },
+  "7431444": {
+   "side": "NO",
+   "shares": 18.732673267326735,
+   "cost": 9.46,
+   "entry_price": 0.505,
+   "q": "Will FC Barcelona win on 2026-12-08?",
+   "event": "1475122",
+   "end_ts": 1796760000.0,
+   "opened": "2026-12-05",
+   "p_final": 0.42,
+   "edge": 0.07500000000000007,
+   "mark": 0.505,
+   "family": "explore_gemini",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration gemini edge +0.075",
+   "srcs": {
+    "gemini": 0.42
    }
   }
  },
@@ -10438,111 +10518,6 @@
    },
    "wspec": null
   },
-  "7552820": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": null,
-    "hi": 25,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552821": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 26,
-    "hi": 26,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552822": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 27,
-    "hi": 27,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552823": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 28,
-    "hi": 28,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552824": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 29,
-    "hi": 29,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
   "7552826": {
    "ts": 1796486446.892708,
    "p_mkt": 0.999,
@@ -10557,111 +10532,6 @@
     "date": "2026-12-05",
     "lo": 30,
     "hi": 30,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552828": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.001,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 31,
-    "hi": 31,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552830": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 32,
-    "hi": 32,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552832": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 33,
-    "hi": 33,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552834": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 34,
-    "hi": 34,
-    "mu_c": 28.766666666666666,
-    "lead": 0,
-    "sigma_c": 0.4,
-    "intraday": true,
-    "obs_max_c": 30.0
-   }
-  },
-  "7552836": {
-   "ts": 1796486446.892708,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "jeddah",
-    "icao": "OEJN",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 35,
-    "hi": null,
     "mu_c": 28.766666666666666,
     "lead": 0,
     "sigma_c": 0.4,
@@ -11218,6 +11088,68 @@
     "log_days": 1.1389897462930854
    },
    "wspec": null
+  },
+  "7580429": {
+   "ts": 1796506232.363357,
+   "p_mkt": 0.065,
+   "crypto": 0.04352972256438792,
+   "gemini": null,
+   "final": 0.06499999999999999,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1600.0,
+    "hi": 1700.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1337.03,
+    "tau_h": 139.48,
+    "vol_ann": 1.222,
+    "iv_ann": 0.976
+   },
+   "ask": 0.09,
+   "bid": 0.04
+  },
+  "7485804": {
+   "ts": 1796506232.363357,
+   "p_mkt": 0.845,
+   "stat": 0.8972696880257004,
+   "ml": 0.9191488700028808,
+   "gemini": 0.85,
+   "final": 0.8543835635130634,
+   "x": {
+    "logit_p": 1.695911510437927,
+    "chg_1d": -0.020000000000000018,
+    "chg_7d": 0.05999999999999994,
+    "std_7d": 0.02248495014539454,
+    "log_days": 2.6610489098197387
+   },
+   "wspec": null,
+   "ask": 0.85,
+   "bid": 0.84
+  },
+  "7411779": {
+   "ts": 1796506232.363357,
+   "p_mkt": 0.144,
+   "stat": 0.11228800411423986,
+   "ml": 0.12470540026875965,
+   "gemini": null,
+   "final": 0.14196406671320125,
+   "x": {
+    "logit_p": -1.7824570765657415,
+    "chg_1d": 0.087,
+    "chg_7d": 0.05899999999999998,
+    "std_7d": 0.01702231641993002,
+    "log_days": 1.3381505581779092
+   },
+   "wspec": null,
+   "ask": 0.146,
+   "bid": 0.142
   }
  },
  "cooldown": {
@@ -11921,6 +11853,12 @@
    "equity": 4729.31,
    "cash": 4407.23,
    "open": 4
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4731.67,
+   "cash": 4369.39,
+   "open": 8
   }
  ],
  "eval": {
@@ -11928,46 +11866,6 @@
   "ml": [],
   "gemini": [],
   "final": [
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    5e-06,
-    2e-06
-   ],
-   [
-    0.01648,
-    0.013225
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3.2e-05,
-    3.6e-05
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    5e-06,
-    2e-06
-   ],
    [
     0.000173,
     0.000225
@@ -13927,49 +13825,49 @@
    [
     7e-06,
     4e-06
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    1e-06
    ]
   ],
   "weather": [
-   [
-    2.5e-05,
-    4e-06
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    9e-06
-   ],
-   [
-    0.000284,
-    0.000506
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
    [
     4.5e-05,
     0.0
@@ -15929,6 +15827,56 @@
    [
     2.5e-05,
     4e-06
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    1e-06,
+    0
    ]
   ],
   "crypto": [
@@ -17442,6 +17390,12 @@
    "p": 0.05,
    "conf": "medium",
    "q": "Will Bitcoin dip to $40,000 November 30-December 6?"
+  },
+  "7485804": {
+   "date": "2026-12-05",
+   "p": 0.85,
+   "conf": "medium",
+   "q": "Israel x Iran ceasefire continues through December 18?"
   }
  },
  "model_info": {
@@ -17885,6 +17839,62 @@
    "edge": 0.0875,
    "comment": "Aucun bug de donn\u00e9es d\u00e9tect\u00e9. Le prix spot de l'ETH est coh\u00e9rent avec la fourchette vis\u00e9e.",
    "family": "crypto"
+  },
+  {
+   "ts": 1796506263.626225,
+   "kind": "open",
+   "id": "6684984",
+   "q": "Will FURIA Win the PGL Major Singapore 2026?",
+   "side": "NO",
+   "stake": 9.46,
+   "price": 0.765,
+   "p_side": 0.95,
+   "p_mkt_side": 0.755,
+   "edge": 0.185,
+   "comment": "exploration gemini edge +0.185",
+   "family": "explore_gemini"
+  },
+  {
+   "ts": 1796506263.6263,
+   "kind": "open",
+   "id": "6364436",
+   "q": "Government shutdown by December 12?",
+   "side": "NO",
+   "stake": 9.46,
+   "price": 0.805,
+   "p_side": 0.95,
+   "p_mkt_side": 0.79,
+   "edge": 0.145,
+   "comment": "exploration gemini edge +0.145",
+   "family": "explore_gemini"
+  },
+  {
+   "ts": 1796506263.626363,
+   "kind": "open",
+   "id": "7431440",
+   "q": "Will Paris Saint-Germain FC win on 2026-12-08?",
+   "side": "NO",
+   "stake": 9.46,
+   "price": 0.495,
+   "p_side": 0.58,
+   "p_mkt_side": 0.485,
+   "edge": 0.085,
+   "comment": "exploration gemini edge +0.085",
+   "family": "explore_gemini"
+  },
+  {
+   "ts": 1796506263.626414,
+   "kind": "open",
+   "id": "7431444",
+   "q": "Will FC Barcelona win on 2026-12-08?",
+   "side": "NO",
+   "stake": 9.46,
+   "price": 0.505,
+   "p_side": 0.58,
+   "p_mkt_side": 0.495,
+   "edge": 0.075,
+   "comment": "exploration gemini edge +0.075",
+   "family": "explore_gemini"
   }
  ],
  "vetoes_open": {
@@ -18193,15 +18203,15 @@
    }
   },
   "2026-12-05": {
-   "equity": 4729.31,
+   "equity": 4731.67,
    "skill": {
     "stat": null,
     "ml": null,
-    "weather": -1.2662,
+    "weather": -1.2663,
     "crypto": -0.6938,
     "equity": null,
     "gemini": null,
-    "final": -0.0436,
+    "final": -0.0435,
     "niche_baserate": null,
     "niche_econ": null
    },
@@ -18230,10 +18240,10 @@
  },
  "fam_ml": {
   "weather": {
-   "n": 4459,
+   "n": 4469,
    "n_dates": 7,
    "active": false,
-   "reason": "donn\u00e9es insuffisantes (4459/150 lignes, 7/8 dates)",
+   "reason": "donn\u00e9es insuffisantes (4469/150 lignes, 7/8 dates)",
    "b_raw": null,
    "b_ml": null,
    "b_mkt": null
@@ -19194,5 +19204,6 @@
  ],
  "equity_days": [
   "2026-11-30"
- ]
+ ],
+ "sim": {}
 }
