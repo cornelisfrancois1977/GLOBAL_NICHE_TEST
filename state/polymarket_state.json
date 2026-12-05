@@ -58286,6 +58286,237 @@
     "intraday": true,
     "obs_max_c": 18.3
    }
+  },
+  "7529153": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.01,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.008125612671360407,
+   "x": null,
+   "wspec": {
+    "city": "toronto",
+    "icao": "CYYZ",
+    "unit": "C",
+    "date": "2026-12-04",
+    "lo": 8,
+    "hi": 8,
+    "mu_c": 9.633333333333333,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 9.0
+   }
+  },
+  "7529163": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0285,
+   "weather": 0.021290695071295218,
+   "gemini": null,
+   "final": 0.02611850935842281,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 48,
+    "hi": 49,
+    "mu_c": 8.133333333333335,
+    "lead": 0,
+    "sigma_c": 0.4,
+    "intraday": true,
+    "obs_max_c": 8.3
+   }
+  },
+  "7552286": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": null,
+    "hi": -4,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552287": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -3,
+    "hi": -3,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552288": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -2,
+    "hi": -2,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552289": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -1,
+    "hi": -1,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552290": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 0,
+    "hi": 0,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552291": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 1,
+    "hi": 1,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552294": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.019,
+   "weather": 0.04390440009669205,
+   "gemini": null,
+   "final": 0.024479230081950125,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 4,
+    "hi": 4,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552295": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0025,
+   "weather": 0.006239859436996675,
+   "gemini": null,
+   "final": 0.003290452013390795,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
+  },
+  "7552296": {
+   "ts": 1796436050.193438,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.001621598792473166,
+   "x": null,
+   "wspec": {
+    "city": "warsaw",
+    "icao": "EPWA",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": 6,
+    "hi": null,
+    "mu_c": 1.5333333333333332,
+    "lead": 0,
+    "sigma_c": 1.2,
+    "intraday": true,
+    "obs_max_c": 2.0
+   }
   }
  },
  "cooldown": {
@@ -58809,6 +59040,12 @@
   },
   {
    "date": "2026-12-04",
+   "equity": 4831.5,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-05",
    "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
