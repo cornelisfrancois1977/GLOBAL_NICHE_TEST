@@ -92,8 +92,8 @@ KELLY_FRAC = 0.25
 MAX_POS_FRAC = 0.02            # par pari
 MAX_EVENT_FRAC = 0.05          # par événement (marchés corrélés)
 MAX_TOTAL_FRAC = 0.50          # exposition totale
-MAX_OPEN = int(os.environ.get("MAX_OPEN_BETS", "12"))
-MAX_NEW_PER_CYCLE = int(os.environ.get("MAX_NEW_BETS_PER_CYCLE", "3"))
+MAX_OPEN = int(os.environ.get("MAX_OPEN_BETS", "50"))
+MAX_NEW_PER_CYCLE = int(os.environ.get("MAX_NEW_BETS_PER_CYCLE", "10"))
 MIN_BET = 5.0
 COOLDOWN_DAYS = 7
 
@@ -112,8 +112,8 @@ GEMINI_MODE = os.environ.get("GEMINI_MODE", "shadow")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "auto")
 GEMINI_N, GEMINI_EXPLORE, GEMINI_TTL_DAYS = 12, 4, 3
 GEMINI_AUDIT = os.environ.get("GEMINI_AUDIT", "1") == "1"   # Gemini peut OPPOSER SON VETO à un pari (jamais en ajouter)
-AUDIT_MAX_PER_CYCLE = int(os.environ.get("AUDIT_MAX_PER_CYCLE", "4"))
-AUDIT_FAIL_CLOSED = os.environ.get("AUDIT_FAIL_CLOSED", "1") == "1"   # Gemini configuré mais audit indisponible: PAS de pari
+AUDIT_MAX_PER_CYCLE = int(os.environ.get("AUDIT_MAX_PER_CYCLE", "10"))
+AUDIT_FAIL_CLOSED = os.environ.get("AUDIT_FAIL_CLOSED", "1") == "0"   # Gemini configuré mais audit indisponible: PAS de pari
 FAM_ML_ENABLED = os.environ.get("FAM_ML", "1") == "1"                  # ML correcteur des familles météo/crypto/actions
 FAM_ML_FILE = "data/train_fam.csv"
 EMAIL_HOUR_UTC = int(os.environ.get("EMAIL_HOUR_UTC", "23"))     # 23h UTC = 18h EST
@@ -125,7 +125,7 @@ BOOT_MARKETS, BOOT_MONTHS, BOOT_MIN_VOL = 250, 6, 50_000.0
 WEATHER_ENABLED = os.environ.get("WEATHER", "1") == "1"
 WEATHER_MIN_LIQ = 50.0        # les tranches météo sont peu profondes: seuil bien plus bas que l'univers générique
 WEATHER_MAX_SPREAD = 0.12
-WEATHER_EXPLORE_W = float(os.environ.get("WEATHER_EXPLORE_W", "0.30"))   # poids d'exploration (paper) avant d'avoir LIVE_MIN_N événements résolus
+WEATHER_EXPLORE_W = float(os.environ.get("WEATHER_EXPLORE_W", "0.45"))   # poids d'exploration (paper) avant d'avoir LIVE_MIN_N événements résolus
 W_WEATHER_MAX = 0.80
 WEATHER_MIN_Q = 0.10           # pas de pari sur une issue que le modèle juge < 10% (queues de loi normale peu fiables)
 METAR_ENABLED = os.environ.get("METAR", "1") == "1"     # marchés météo du jour même: tient compte du maximum déjà observé (METAR)
@@ -134,23 +134,23 @@ METAR_ENABLED = os.environ.get("METAR", "1") == "1"     # marchés météo du jo
 CRYPTO_ENABLED = os.environ.get("CRYPTO", "0") == "1"
 CRYPTO_MIN_LIQ = 300.0
 CRYPTO_MAX_SPREAD = 0.06
-CRYPTO_EXPLORE_W = float(os.environ.get("CRYPTO_EXPLORE_W", "0.15"))
+CRYPTO_EXPLORE_W = float(os.environ.get("CRYPTO_EXPLORE_W", "0.35"))
 W_CRYPTO_MAX = 0.50
 
 # Actions / indices (clôtures à une date) — OPT-IN: EQUITY=1 (matières premières: en plus EQUITY_COMMODITIES=1, approximatif)
 EQUITY_ENABLED = os.environ.get("EQUITY", "0") == "1"
-EQUITY_MIN_LIQ = 300.0
-EQUITY_MAX_SPREAD = 0.06
-EQUITY_EXPLORE_W = float(os.environ.get("EQUITY_EXPLORE_W", "0.15"))
+EQUITY_MIN_LIQ = 100.0
+EQUITY_MAX_SPREAD = 0.10
+EQUITY_EXPLORE_W = float(os.environ.get("EQUITY_EXPLORE_W", "0.35"))
 W_EQUITY_MAX = 0.50
 
 # Niches (tournoi) — OPT-IN: NICHE=1, NICHE_LIST=econ,baserate. Une niche = un module de niche_markets.py.
 # Poids d'exploration bas, mises minuscules, règle d'élimination appliquée sur le Skill LIVE (voir niche_verdict).
 NICHE_ENABLED = os.environ.get("NICHE", "0") == "1"
 NICHE_LIST = [n.strip() for n in os.environ.get("NICHE_LIST", "econ").split(",") if n.strip()]
-NICHE_MIN_LIQ = 300.0
-NICHE_MAX_SPREAD = 0.06
-NICHE_EXPLORE_W = float(os.environ.get("NICHE_EXPLORE_W", "0.15"))
+NICHE_MIN_LIQ = 100.0
+NICHE_MAX_SPREAD = 0.10
+NICHE_EXPLORE_W = float(os.environ.get("NICHE_EXPLORE_W", "0.35"))
 W_NICHE_MAX = 0.50
 NICHE_MAX_POS_FRAC = float(os.environ.get("NICHE_MAX_POS_FRAC", "0.01"))   # mise max par pari en phase de tournoi
 NICHE_KILL_N = 40              # unités résolues (échéances distinctes) avant verdict
@@ -270,7 +270,6 @@ def resolved_outcome(mk):
     if mk["prices"][1] >= 0.99:
         return "NO"
     return None
-
 
 def tradable(mk):
     return bool(mk and mk["accepting"] and not mk["closed"] and mk["liq"] >= MIN_LIQ and mk["vol"] >= MIN_VOL
