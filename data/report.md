@@ -1,14 +1,14 @@
-## Polymarket paper — 2026-12-05 13:42 UTC
+## Polymarket paper — 2026-12-05 13:53 UTC
 
 Equity $4,831.57 (départ $5,000, -3.4%) | cash $4,831.57 | 0 paris ouverts | exposition $0.00
 Paris clos: 12 | taux de réussite 42% | ROI sur mises -64.2%
 
-**Poids appris:** stat 0%, ml 48%, gemini 0% (le prix garde 52%)
+**Poids appris:** stat 0%, ml 48%, gemini 10% (le prix garde 42%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0129, 'logit': 0.0286, 'hgb': -0.0269} sur 250 marchés
 **Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -240.1% (n=500) | crypto: -110.8% (n=264) | equity: n=4, trop tôt | final: -10.3% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
-**Météo:** poids 0% | 194 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.1/x0.92, ZGSZ +0.1/x0.90, VILK -0.1/x0.82, LFPB +0.3/x1.06, KLGA +0.2/x0.85, KHOU +0.4/x1.04, KSEA +0.1/x0.81, MPMG +0.3/x0.89, ZUCK -0.1/x0.96, MMMX +0.1/x0.83, EFHK +0.1/x0.84, KMIA +0.5/x0.93, CYYZ +0.1/x0.87, EPWA +0.2/x0.84, VHHH +0.2/x0.95, ZUUU -0.2/x1.11, LTAC +0.1/x0.89, LLBG +0.1/x0.89, KORD +0.1/x0.93, ZSQD +0.0/x0.92, LEMD -0.4/x0.95, FACT +0.1/x0.85, KAUS +0.2/x0.86, OPKC +0.3/x0.87, KLAX +0.1/x0.88, SAEZ +0.2/x0.95, RKSI +0.3/x0.93, EGLC +0.2/x0.84, EDDM -0.6/x0.98, UUWW -0.0/x0.93, KDAL +0.1/x0.92, NZWN +0.7/x1.11, KDEN -0.1/x0.94, KSFO +0.1/x0.88, EHAM -0.0/x0.83, OEJN +0.3/x0.88, LTFM -0.1/x0.88, ZHHH -0.3/x1.08, RKPK +0.3/x0.93, WMKK +0.2/x0.92, ZSPD +0.2/x1.03, KATL +0.1/x0.88, LIMC +0.3/x0.93, ZBAA +0.4/x1.04, SBGR -0.0/x0.82, ZGGG +0.4/x1.04, RCSS +0.4/x1.03, RPLL +0.2/x1.02, WSSS +0.5/x1.04
+**Météo:** poids 10% | 194 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.1/x0.92, ZGSZ +0.1/x0.90, VILK -0.1/x0.82, LFPB +0.3/x1.06, KLGA +0.2/x0.85, KHOU +0.4/x1.04, KSEA +0.1/x0.81, MPMG +0.3/x0.89, ZUCK -0.1/x0.96, MMMX +0.1/x0.83, EFHK +0.1/x0.84, KMIA +0.5/x0.93, CYYZ +0.1/x0.87, EPWA +0.2/x0.84, VHHH +0.2/x0.95, ZUUU -0.2/x1.11, LTAC +0.1/x0.89, LLBG +0.1/x0.89, KORD +0.1/x0.93, ZSQD +0.0/x0.92, LEMD -0.4/x0.95, FACT +0.1/x0.85, KAUS +0.2/x0.86, OPKC +0.3/x0.87, KLAX +0.1/x0.88, SAEZ +0.2/x0.95, RKSI +0.3/x0.93, EGLC +0.2/x0.84, EDDM -0.6/x0.98, UUWW -0.0/x0.93, KDAL +0.1/x0.92, NZWN +0.7/x1.11, KDEN -0.1/x0.94, KSFO +0.1/x0.88, EHAM -0.0/x0.83, OEJN +0.3/x0.88, LTFM -0.1/x0.88, ZHHH -0.3/x1.08, RKPK +0.3/x0.93, WMKK +0.2/x0.92, ZSPD +0.2/x1.03, KATL +0.1/x0.88, LIMC +0.3/x0.93, ZBAA +0.4/x1.04, SBGR -0.0/x0.82, ZGGG +0.4/x1.04, RCSS +0.4/x1.03, RPLL +0.2/x1.02, WSSS +0.5/x1.04
 **ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (4306 marchés, 7 dates) | crypto: ombre (528 marchés, 5 dates) | equity: ombre (8 marchés, 1 dates)
-**Crypto:** poids 15% | 5 jours d'échéance résolus (preuve requise: 25)
-**Actions/indices:** poids 15% | 1 jours d'échéance résolus (preuve requise: 25)
-**Niche baserate:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 15%
-**Niche econ:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 15%
+**Crypto:** poids 30% | 5 jours d'échéance résolus (preuve requise: 25)
+**Actions/indices:** poids 30% | 1 jours d'échéance résolus (preuve requise: 25)
+**Niche baserate:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 30%
+**Niche econ:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 30%

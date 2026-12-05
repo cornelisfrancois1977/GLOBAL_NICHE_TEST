@@ -13709,7 +13709,9 @@
   "7471127": "2026-12-03",
   "7471128": "2026-12-03",
   "7470979": "2026-12-03",
-  "7574809": "2026-12-06"
+  "7574809": "2026-12-06",
+  "7425125": "2026-12-06",
+  "7574791": "2026-12-06"
  },
  "equity_log": [
   {
@@ -14311,6 +14313,12 @@
    "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4831.57,
+   "cash": 4831.57,
+   "open": 0
   },
   {
    "date": "2026-12-05",
@@ -19764,6 +19772,30 @@
    "edge": 0.0822,
    "comment": "Alerte critique : la question porte sur le SPY (autour de 600$) mais le mod\u00e8le utilise le SPX \u00e0 7297$, cr\u00e9ant une incoh\u00e9rence majeure de niveau et une probabilit\u00e9 aberrante.",
    "family": "equity"
+  },
+  {
+   "ts": 1796478835.922574,
+   "kind": "veto",
+   "id": "7425125",
+   "q": "Will the price of Ethereum be above $1,400 on December 5?",
+   "side": "NO",
+   "stake": 96.63,
+   "price": 0.905,
+   "edge": 0.0447,
+   "comment": "Date incoh\u00e9rente : la r\u00e9solution est fix\u00e9e au 5 d\u00e9cembre 2026 alors qu'il reste seulement 3 heures et que le spot est \u00e0 1290$, soit en dessous du strike de 1400$.",
+   "family": "crypto"
+  },
+  {
+   "ts": 1796478837.469623,
+   "kind": "veto",
+   "id": "7574791",
+   "q": "Will NVIDIA (NVDA) close above $135 on December 7?",
+   "side": "YES",
+   "stake": 7.56,
+   "price": 0.435,
+   "edge": 0.0417,
+   "comment": "Date incoh\u00e9rente : r\u00e9solution pr\u00e9vue en d\u00e9cembre 2026, mais spot actuel et volatilit\u00e9 \u00e0 court terme inadapt\u00e9s pour un horizon de deux ans. Risque de mauvaise interpr\u00e9tation du calendrier.",
+   "family": "equity"
   }
  ],
  "vetoes_open": {
@@ -19771,6 +19803,18 @@
    "side": "YES",
    "cost": 0.135,
    "q": "S&P 500 (SPY) closes above $740 on December 7?",
+   "date": "2026-12-05"
+  },
+  "7425125": {
+   "side": "NO",
+   "cost": 0.905,
+   "q": "Will the price of Ethereum be above $1,400 on December 5?",
+   "date": "2026-12-05"
+  },
+  "7574791": {
+   "side": "YES",
+   "cost": 0.435,
+   "q": "Will NVIDIA (NVDA) close above $135 on December 7?",
    "date": "2026-12-05"
   }
  },
@@ -20086,12 +20130,12 @@
    "w": {
     "stat": 0.0,
     "ml": 0.477,
-    "gemini": 0.0,
-    "weather": 0.0,
-    "crypto": 0.15,
-    "equity": 0.15,
-    "niche_econ": 0.15,
-    "niche_baserate": 0.15
+    "gemini": 0.1,
+    "weather": 0.1,
+    "crypto": 0.3,
+    "equity": 0.3,
+    "niche_econ": 0.3,
+    "niche_baserate": 0.3
    }
   }
  },
