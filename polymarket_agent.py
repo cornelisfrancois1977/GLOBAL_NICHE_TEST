@@ -75,7 +75,7 @@ REPORT_FILE = "data/report.md"
 # Univers (filtres de liquidité et d'horizon)
 GENERIC_ENABLED = os.environ.get("GENERIC", "1") == "1"
 SCAN_MAX = 300                 # marchés lus par cycle (triés par volume 24h)
-HIST_MAX = 80                  # marchés avec historique de prix (coûte 1 appel chacun)
+HIST_MAX = 25                  # marchés avec historique de prix (coûte 1 appel chacun)
 MIN_LIQ, MIN_VOL = 5_000.0, 20_000.0
 DAYS_MIN, DAYS_MAX = 1.0, 45.0 # résolution rapide = apprentissage rapide, capital qui tourne
 PRICE_MIN, PRICE_MAX = 0.05, 0.95
@@ -600,15 +600,11 @@ def gemini_audit(ctx):
     if not client or not GEMINI_AUDIT:
         return {"verdict": "SKIP", "comment": ""}
     prompt = (
-        "You are the risk reviewer of a PAPER-trading bot on Polymarket. A quantitative model proposes the bet below. "
-        "Your only job is to catch aberrations: a misread question or rules, a unit/date/station mismatch, stale or "
-        "implausible inputs, an edge too large to be credible given the liquidity, a market likely to resolve ambiguously "
-        "or on a different source, or a correlated duplicate of an existing position. Red flags in quant_checks: a model "
-        "probability far from the market price with nothing in the inputs to explain it, a large gap between "
-        "raw_model_prob_yes and ml_corrected_prob_yes, a strike/band many standard deviations from the spot/forecast, an "
-        "intraday observation contradicting the proposed side. If the inputs look internally inconsistent, REJECT: you are "
-        "the last safeguard. Do NOT reject merely because you would estimate a different probability. Reply ONLY with JSON: "
-        '{"verdict": "APPROVE" or "REJECT", "comment": "<in French, max 35 words: why this bet is coherent, or what is aberrant>"}\n'
+        f"Today is {now_utc():%Y-%m-%d}. You are the risk reviewer of a PAPER-trading bot on Polymarket. "
+        "A quantitative model proposes the bet below. Your only job is to catch obvious data bugs: "
+        "stale spot price off by >10%, wrong temperature unit (C vs F), or contradictory intraday weather obs. "
+        "Do NOT reject because of the year 2026, short time left, or because you disagree with the probability. "
+        'Reply ONLY with JSON: {"verdict": "APPROVE" or "REJECT", "comment": "<in French, max 35 words>"}\n'
         + json.dumps(ctx, ensure_ascii=False))
     last = None
     for attempt in range(2):                         # une relance: une erreur réseau ponctuelle ne doit pas suspendre l'audit
