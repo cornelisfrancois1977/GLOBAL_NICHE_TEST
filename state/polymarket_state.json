@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.198,
+   "mark": 0.199,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.16263023398033685,
    "edge": 0.06136976601966315,
-   "mark": 0.757,
+   "mark": 0.76,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.88,
+   "mark": 0.84,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.74,
+   "mark": 0.75,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -7020,90 +7020,6 @@
     "obs_max_c": null
    }
   },
-  "7552543": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": null,
-    "hi": 20,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552544": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 21,
-    "hi": 21,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552545": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 22,
-    "hi": 22,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552546": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 23,
-    "hi": 23,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
   "7552547": {
    "ts": 1796454044.777225,
    "p_mkt": 0.145,
@@ -7118,132 +7034,6 @@
     "date": "2026-12-05",
     "lo": 24,
     "hi": 24,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552548": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.84,
-   "weather": 0.45404074861081756,
-   "gemini": null,
-   "final": 0.7512803331560072,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 25,
-    "hi": 25,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552549": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.029,
-   "weather": 0.019358941898108606,
-   "gemini": null,
-   "final": 0.025699779753333436,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 26,
-    "hi": 26,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552550": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.001,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 27,
-    "hi": 27,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552551": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 28,
-    "hi": 28,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552552": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.001,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 29,
-    "hi": 29,
-    "mu_c": 24.46666666666667,
-    "lead": 0,
-    "sigma_c": 0.5,
-    "intraday": true,
-    "obs_max_c": 24.0
-   }
-  },
-  "7552553": {
-   "ts": 1796454044.777225,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.001621598792473166,
-   "x": null,
-   "wspec": {
-    "city": "lucknow",
-    "icao": "VILK",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 30,
-    "hi": null,
     "mu_c": 24.46666666666667,
     "lead": 0,
     "sigma_c": 0.5,
@@ -7942,27 +7732,6 @@
     "sigma_c": 0.4837405335395425,
     "intraday": true,
     "obs_max_c": 28.0
-   }
-  },
-  "7552605": {
-   "ts": 1796455710.622848,
-   "p_mkt": 0.998,
-   "weather": 0.995,
-   "gemini": null,
-   "final": 0.9973665293363682,
-   "x": null,
-   "wspec": {
-    "city": "shanghai",
-    "icao": "ZSPD",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 26,
-    "hi": 26,
-    "mu_c": 23.833333333333332,
-    "lead": 0,
-    "sigma_c": 0.48373834215932426,
-    "intraday": true,
-    "obs_max_c": 26.0
    }
   },
   "7552591": {
@@ -11147,237 +10916,6 @@
     "obs_max_c": 22.0
    }
   },
-  "7552898": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": null,
-    "hi": 24,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552900": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 25,
-    "hi": 25,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552902": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 26,
-    "hi": 26,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552905": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.016614662106118172,
-   "gemini": null,
-   "final": 0.0013261465466696677,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 27,
-    "hi": 27,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552906": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.10817229496400349,
-   "gemini": null,
-   "final": 0.001614629108832792,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 28,
-    "hi": 28,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552908": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.2992550312336305,
-   "gemini": null,
-   "final": 0.001830810389301965,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 29,
-    "hi": 29,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552911": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.3537704193512043,
-   "gemini": null,
-   "final": 0.0018767598186329676,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 30,
-    "hi": 30,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552912": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.9995,
-   "weather": 0.17889370235211022,
-   "gemini": null,
-   "final": 0.9976796014446841,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 31,
-    "hi": 31,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552914": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.038542373496079474,
-   "gemini": null,
-   "final": 0.0014456514581055885,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 32,
-    "hi": 32,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552916": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 33,
-    "hi": 33,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
-  "7552918": {
-   "ts": 1796490039.493846,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "gemini": null,
-   "final": 0.00117488458873558,
-   "x": null,
-   "wspec": {
-    "city": "karachi",
-    "icao": "OPKC",
-    "unit": "C",
-    "date": "2026-12-05",
-    "lo": 34,
-    "hi": null,
-    "mu_c": 29.433333333333337,
-    "lead": 0,
-    "sigma_c": 1.0446209617386124,
-    "intraday": false,
-    "obs_max_c": null
-   }
-  },
   "6684986": {
    "ts": 1796497247.698527,
    "p_mkt": 0.085,
@@ -11391,6 +10929,46 @@
     "chg_7d": -0.06999999999999999,
     "std_7d": 0.027403803513785466,
     "log_days": 2.343242196961807
+   },
+   "wspec": null
+  },
+  "7580425": {
+   "ts": 1796500847.489883,
+   "p_mkt": 0.15,
+   "crypto": 0.13604012677426602,
+   "gemini": null,
+   "final": 0.1456924121794025,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1400.0,
+    "hi": 1500.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1315.95,
+    "tau_h": 140.96,
+    "vol_ann": 1.287,
+    "iv_ann": 1.071
+   }
+  },
+  "2363844": {
+   "ts": 1796500847.489883,
+   "p_mkt": 0.155,
+   "stat": 0.12322772883789877,
+   "ml": 0.09945312403530791,
+   "gemini": 0.05,
+   "final": 0.11278527396651561,
+   "x": {
+    "logit_p": -1.6959115104379272,
+    "chg_1d": 0.0,
+    "chg_7d": -0.04999999999999999,
+    "std_7d": 0.015205992970609391,
+    "log_days": 3.2644413665732346
    },
    "wspec": null
   }
@@ -12078,6 +11656,12 @@
    "equity": 4730.18,
    "cash": 4407.23,
    "open": 4
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4727.46,
+   "cash": 4407.23,
+   "open": 4
   }
  ],
  "eval": {
@@ -12085,94 +11669,6 @@
   "ml": [],
   "gemini": [],
   "final": [
-   [
-    7e-06,
-    4e-06
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    2.9e-05,
-    3e-05
-   ],
-   [
-    5e-06,
-    2e-06
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    2.4e-05,
-    1.6e-05
-   ],
-   [
-    8e-06,
-    6e-06
-   ],
-   [
-    3.8e-05,
-    3.6e-05
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    5e-06,
-    4e-06
-   ],
-   [
-    6e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
    [
     3e-06,
     0.0
@@ -14084,97 +13580,97 @@
    [
     0.001856,
     0.00207
+   ],
+   [
+    3e-06,
+    1e-06
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    2e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    1e-06
+   ],
+   [
+    2e-06,
+    0.0
+   ],
+   [
+    0.564422,
+    0.7056
+   ],
+   [
+    5e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    4e-06,
+    0.0
+   ],
+   [
+    3e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    0.00066,
+    0.000841
+   ],
+   [
+    7e-06,
+    4e-06
    ]
   ],
   "weather": [
-   [
-    0.092296,
-    0.3481
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.068625,
-    0.018225
-   ],
-   [
-    0.010118,
-    0.141376
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    4e-06
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.086631,
-    0.235225
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
    [
     2.5e-05,
     4e-06
@@ -16086,6 +15582,94 @@
    [
     2.5e-05,
     0.0
+   ],
+   [
+    2.5e-05,
+    1e-06
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.000276,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.089554,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    1e-06
+   ],
+   [
+    0.001486,
+    0.0
+   ],
+   [
+    0.206153,
+    0.7056
+   ],
+   [
+    0.674216,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.011701,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.125154,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.000375,
+    0.000841
+   ],
+   [
+    2.5e-05,
+    4e-06
    ]
   ],
   "crypto": [
@@ -17509,6 +17093,12 @@
    "p": 0.05,
    "conf": "medium",
    "q": "Will Spirit Win the PGL Major Singapore 2026?"
+  },
+  "2363844": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Zohran Mamdani be TIME Person of the Year 2026?"
   }
  },
  "model_info": {
@@ -18260,15 +17850,15 @@
    }
   },
   "2026-12-05": {
-   "equity": 4730.18,
+   "equity": 4727.46,
    "skill": {
     "stat": null,
     "ml": null,
-    "weather": -1.1213,
+    "weather": -1.2662,
     "crypto": -0.6938,
     "equity": null,
     "gemini": null,
-    "final": -0.0535,
+    "final": -0.0436,
     "niche_baserate": null,
     "niche_econ": null
    },
@@ -18297,10 +17887,10 @@
  },
  "fam_ml": {
   "weather": {
-   "n": 4437,
+   "n": 4459,
    "n_dates": 7,
    "active": false,
-   "reason": "donn\u00e9es insuffisantes (4437/150 lignes, 7/8 dates)",
+   "reason": "donn\u00e9es insuffisantes (4459/150 lignes, 7/8 dates)",
    "b_raw": null,
    "b_ml": null,
    "b_mkt": null
@@ -18324,9 +17914,9 @@
    "b_mkt": null
   }
  },
- "last_email_ts": 1796414566.956302,
- "last_email_date": "2026-12-04",
- "weather_events": 205,
+ "last_email_ts": 1796500950.606141,
+ "last_email_date": "2026-12-05",
+ "weather_events": 207,
  "weather_cal": {
   "RJTT": [
    [
@@ -18786,6 +18376,10 @@
    [
     0.233,
     1.2
+   ],
+   [
+    1.567,
+    1.2
    ]
   ],
   "KLAX": [
@@ -19115,6 +18709,10 @@
    ],
    [
     1.967,
+    1.2
+   ],
+   [
+    2.167,
     1.2
    ]
   ],
