@@ -10,12 +10,12 @@
 #   EMAIL_RECIPIENT    (optionnel) destinataire
 #
 # VARIABLES (onglet "Variables") — réglages modifiables SANS toucher au code; chacune a une valeur par défaut ci-dessous
-#   START_DAY                         1=Lun, 2=Mar, 3=Mer, 4=Jeu, 5=Ven, 6=Sam, 7=Dim (défaut: 1)    # <--- NEW
-#   START_HOUR                        heure de départ UTC 0-23 (défaut: 0)                          # <--- NEW
-#   RUN_FREQUENCY_HOURS               fréquence d'exécution en heures après le départ (défaut: 1)   # <--- NEW
-#   GEMINI_MODE=blend|shadow|off      blend = Gemini pèse dans la probabilité APRÈS preuve live (shadow = mesuré seulement)
+#   START_DAY                         1=Lun, 2=Mar, 3=Mer, 4=Jeu, 5=Ven, 6=Sam, 7=Dim (défaut: 1)
+#   START_HOUR                        heure de départ UTC 0-23 (défaut: 0)
+#   RUN_FREQUENCY_HOURS               fréquence d'exécution en heures après le départ (défaut: 1)
+#   GEMINI_MODE=blend|shadow|off      blend = Gemini pèse dans la probabilité (shadow = mesuré seulement)
 #   GEMINI_MODEL                      auto = meilleur modèle gratuit disponible
-#   GEMINI_AUDIT=1|0                  veto Gemini sur chaque pari          AUDIT_FAIL_CLOSED=1: pas d'audit => pas de pari
+#   GEMINI_AUDIT=1|0                  veto Gemini sur chaque pari          AUDIT_FAIL_CLOSED=0: filet à 50% si indisponible
 #   AUDIT_MAX_PER_CYCLE               audits par cycle (quota gratuit!)    GEMINI_MIN_INTERVAL_S: délai min entre appels
 #   FAM_ML=1|0                        ML correcteur météo/crypto/actions
 #   PAPER_BANKROLL                    capital papier de départ (ne s'applique qu'à la première création de l'état)
@@ -63,10 +63,10 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       TZ: UTC
-      # --- Planification ---                                                      # <--- NEW
-      START_DAY: ${{ vars.START_DAY || '1' }}                                      # <--- NEW
-      START_HOUR: ${{ vars.START_HOUR || '0' }}                                    # <--- NEW
-      RUN_FREQUENCY_HOURS: ${{ vars.RUN_FREQUENCY_HOURS || '1' }}                  # <--- NEW
+      # --- Planification ---
+      START_DAY: ${{ vars.START_DAY || '1' }}
+      START_HOUR: ${{ vars.START_HOUR || '0' }}
+      RUN_FREQUENCY_HOURS: ${{ vars.RUN_FREQUENCY_HOURS || '1' }}
       # --- Secrets ---
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
@@ -98,7 +98,6 @@ jobs:
       CRYPTO_EXPLORE_W: ${{ vars.CRYPTO_EXPLORE_W || '0.30' }}
       EQUITY_EXPLORE_W: ${{ vars.EQUITY_EXPLORE_W || '0.30' }}
       NICHE_EXPLORE_W: ${{ vars.NICHE_EXPLORE_W || '0.30' }}
-
       # --- Email ---
       EMAIL_HOUR_UTC: ${{ vars.EMAIL_HOUR_UTC || '23' }}
       FORCE_EMAIL: ${{ (inputs.force_email && '1') || (vars.FORCE_EMAIL || '0') }}
@@ -107,7 +106,7 @@ jobs:
       MODE: ${{ inputs.mode || 'cycle' }}
 
     steps:
-      # 1. NOUVELLE ÉTAPE : Vérifie si le jour et l'heure correspondent à la fréquence # <--- NEW
+      # 1. Vérifie si le jour et l'heure correspondent à la fréquence
       - name: Vérifier le calendrier (Schedule Gate)
         id: schedule_gate
         run: |
@@ -145,23 +144,23 @@ jobs:
               set_output("false")
           '
 
-      # 2. TOUTES LES ÉTAPES SUIVANTES ONT MAINTENANT LA CONDITION `schedule_gate`
+      # 2. Toutes les étapes suivantes ont la condition `schedule_gate`
       - uses: actions/checkout@v4
-        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.schedule_gate.outputs.should_run == 'true'
 
       - uses: actions/setup-python@v5
-        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.schedule_gate.outputs.should_run == 'true'
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: requirements.txt
 
       - name: Installer les dépendances
-        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.schedule_gate.outputs.should_run == 'true'
         run: pip install -r requirements.txt
 
       - name: Vérifier la configuration (sans afficher les secrets)
-        if: steps.schedule_gate.outputs.should_run == 'true'                        # <--- NEW
+        if: steps.schedule_gate.outputs.should_run == 'true'
         run: |
           for s in GEMINI_API_KEY FRED_API_KEY EMAIL_SENDER EMAIL_PASSWORD EMAIL_RECIPIENT; do
             if [ -n "${!s}" ]; then echo "✔ $s défini"; else echo "✘ $s absent"; fi
@@ -173,18 +172,18 @@ jobs:
           exit 0
 
       - name: Tests internes
-        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'selftest'  # <--- UPDATED
+        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'selftest'
         run: |
           python polymarket_agent.py --selftest
           python test_niche.py
 
       # Premier lancement: le ML principal a besoin de data/train.csv (marchés déjà résolus).
       - name: Bootstrap du jeu d'entraînement (si absent)
-        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'cycle' && hashFiles('data/train.csv') == ''  # <--- UPDATED
+        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'cycle' && hashFiles('data/train.csv') == ''
         run: python polymarket_agent.py --bootstrap
 
       - name: Exécuter
-        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE != 'selftest'  # <--- UPDATED
+        if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE != 'selftest'
         run: |
           case "$MODE" in
             cycle)     python polymarket_agent.py ;;
