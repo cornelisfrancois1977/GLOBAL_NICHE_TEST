@@ -86,7 +86,7 @@ SLIPPAGE = 0.005               # ajouté au prix d'achat / retiré au prix de ve
 FEE = 0.0                      # frais par part; la plupart des marchés n'en ont pas, à régler si besoin
 
 # Décision et risque
-EDGE_MIN = 0.03                # avantage minimal APRÈS slippage, en probabilité
+EDGE_MIN = 0.025               # avantage minimal APRÈS slippage, en probabilité
 EXIT_MARGIN = 0.03             # vend si la valeur estimée de la position < prix de sortie - marge
 KELLY_FRAC = 0.25
 MAX_POS_FRAC = 0.02            # par pari
@@ -667,7 +667,7 @@ def live_skill(state, src):
 
 def source_weights(state, models):
     """stat: plancher si la calibration ne dégrade pas le prix. ML: porte backtest, puis corrigé par le live.
-    Gemini: zéro tant que pas LIVE_MIN_N résolutions live avec skill positif, et seulement si GEMINI_MODE=blend."""
+    Gemini: exploration 10% tant que < LIVE_MIN_N résolutions live, puis poids selon skill positif."""
     w = {"stat": 0.0, "ml": 0.0, "gemini": 0.0}
     if models and models["skill"].get("platt", -1) >= 0:
         w["stat"] = W_STAT
@@ -681,7 +681,9 @@ def source_weights(state, models):
             w["ml"] = base
     if GEMINI_MODE == "blend":
         sk, n = live_skill(state, "gemini")
-        if n >= LIVE_MIN_N and sk is not None and sk > 0:
+        if n < LIVE_MIN_N:
+            w["gemini"] = 0.10
+        elif sk is not None and sk > 0:
             w["gemini"] = W_GEM_MAX * min(1.0, sk / SKILL_FULL)
     tot = sum(w.values())
     if tot > W_TOTAL_MAX:
@@ -691,12 +693,13 @@ def source_weights(state, models):
 
 def weather_weights(state):
     """Exploration à poids fixe tant que < LIVE_MIN_N événements météo sont résolus (paper trading uniquement),
-    puis poids proportionnel au skill LIVE de la source météo contre le prix; zéro si elle ne le bat pas."""
+    puis poids proportionnel au skill LIVE de la source météo contre le prix; plancher 0.10 tant que ML familles < 8 dates."""
     if state.get("weather_events", 0) < LIVE_MIN_N:
         return {"weather": WEATHER_EXPLORE_W}
     sk, _ = live_skill(state, "weather")
     if sk is None or sk <= 0:
-        return {"weather": 0.0}
+        w_dates = (state.get("fam_ml") or {}).get("weather", {}).get("n_dates", 0)
+        return {"weather": 0.10 if w_dates < 8 else 0.0}
     return {"weather": W_WEATHER_MAX * min(1.0, sk / SKILL_FULL)}
 
 
