@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-05 21:31 UTC
+## Polymarket paper — 2026-12-05 21:35 UTC
 
-Equity $4,731.67 (départ $5,000, -5.4%) | cash $4,369.39 | 8 paris ouverts | exposition $365.68
+Equity $4,729.39 (départ $5,000, -5.4%) | cash $4,352.86 | 10 paris ouverts | exposition $382.21
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -17,16 +17,18 @@ Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Livre principal:** 13 clos | réussite 38% | P&L $-264.93 | ROI -73.8%
 **Livre exploration:** 0 clos
-Exploration ouverte: 4 paris, $37.84 exposés
+Exploration ouverte: 6 paris, $54.37 exposés
 **ROI réalisé par edge d'entrée:** 0.05-0.10: n=7, ROI -64.1% | >=0.10: n=6, ROI -81.7%
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
 | Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $94.89 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $96.01 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
-| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $91.03 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
+| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $89.80 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
 | Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $42.51 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.46 | 12-15 | exploration gemini edge +0.185 |
-| Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.46 | 12-13 | exploration gemini edge +0.145 |
-| Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.46 | 12-08 | exploration gemini edge +0.085 |
-| Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.46 | 12-08 | exploration gemini edge +0.075 |
+| Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.27 | 12-15 | exploration gemini edge +0.185 |
+| Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.17 | 12-13 | exploration gemini edge +0.145 |
+| Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
+| Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.18 | 12-08 | exploration gemini edge +0.075 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $9.46 | 12-07 | exploration gemini edge +0.236 |
+| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $7.07 | 12-07 | exploration equity edge +0.172 |
