@@ -243,7 +243,7 @@
    },
    "why": "Pari coh\u00e9rent. Spot \u00e0 60 058$ proche du strike de 62 500$ avec volatilit\u00e9 implicite coh\u00e9rente et liquidit\u00e9 suffisante pour 1,2 jour restant.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Erreur de calibration. Malgr\u00e9 un spot proche, la probabilit\u00e9 initiale sous-estimait la r\u00e9sistance du march\u00e9. Le\u00e7on : affiner la mod\u00e9lisation de la dynamique des prix \u00e0 court terme en p\u00e9riode de forte volatilit\u00e9."
   },
   {
    "id": "7469565",
@@ -265,7 +265,7 @@
    },
    "why": "Pari coh\u00e9rent : la temp\u00e9rature observ\u00e9e maximale est d\u00e9j\u00e0 de 21\u00b0C avec un mod\u00e8le \u00e0 22\u00b0C, rendant le seuil de 24\u00b0C tr\u00e8s improbable.",
    "outcome": "NO",
-   "comment": null
+   "comment": "Bonne calibration et analyse m\u00e9t\u00e9o correcte. La temp\u00e9rature observ\u00e9e est rest\u00e9e bien en de\u00e7\u00e0 du seuil. Le\u00e7on : exploiter syst\u00e9matiquement l'\u00e9cart entre les observations en temps r\u00e9el et les seuils extr\u00eames."
   }
  ],
  "pending_eval": {
@@ -13575,6 +13575,77 @@
     "sigma_d": 0.01451,
     "px_source": "yahoo"
    }
+  },
+  "7580392": {
+   "ts": 1796477299.144603,
+   "p_mkt": 0.1,
+   "crypto": 0.11977154119323696,
+   "gemini": null,
+   "final": 0.10276894513126293,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 42000.0,
+    "hi": 44000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 41994.77,
+    "tau_h": 147.48,
+    "vol_ann": 1.338,
+    "iv_ann": 1.264
+   }
+  },
+  "7580430": {
+   "ts": 1796477299.144603,
+   "p_mkt": 0.23,
+   "crypto": 0.16730198913845507,
+   "gemini": null,
+   "final": 0.21963492702861392,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "above",
+    "lo": 48000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 41994.77,
+    "tau_h": 147.48,
+    "vol_ann": 1.338,
+    "iv_ann": 1.264
+   }
+  },
+  "7574763": {
+   "ts": 1796477299.144603,
+   "p_mkt": 0.075,
+   "equity": 0.057835759892978844,
+   "gemini": null,
+   "final": 0.07215516590311422,
+   "x": null,
+   "wspec": {
+    "kind": "equity",
+    "asset": "AMZN",
+    "atype": "stock",
+    "mode": "above",
+    "lo": 265.0,
+    "hi": null,
+    "end_ts": 1796677200.0,
+    "date": "2026-12-07",
+    "src": "",
+    "spot": 254.52,
+    "n_days": 1.0,
+    "sigma_d": 0.02713,
+    "px_source": "yahoo"
+   }
   }
  },
  "cooldown": {
@@ -14191,6 +14262,12 @@
    "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4831.57,
+   "cash": 4831.57,
+   "open": 0
   },
   {
    "date": "2026-12-05",
