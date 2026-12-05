@@ -40,3 +40,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-05T15:04:25+00:00,open,7276615,Will the average Ornn H100 rental price in December 2026 be above $3.20?,NO,112.9474,0.855,,0.0861,0.0589
 2026-12-05T15:04:28+00:00,open,3399468,Israel x Iran ceasefire continues through December 31?,YES,123.0191,0.785,,0.8101,0.0251
 2026-12-05T16:03:16+00:00,open,7425146,"Will the price of Ethereum be between $1,200 and $1,300 on December 5?",YES,190.3353,0.507,,0.5945,0.0875
+2026-12-05T18:01:28+00:00,settle,7425146,"Will the price of Ethereum be between $1,200 and $1,300 on December 5?",YES,190.3353,0.0,-96.5,,
