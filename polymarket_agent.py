@@ -77,7 +77,7 @@ GENERIC_ENABLED = os.environ.get("GENERIC", "1") == "1"
 SCAN_MAX = 300                 # marchés lus par cycle (triés par volume 24h)
 HIST_MAX = 25                  # marchés avec historique de prix (coûte 1 appel chacun)
 MIN_LIQ, MIN_VOL = 5_000.0, 20_000.0
-DAYS_MIN, DAYS_MAX = 1.0, 45.0 # résolution rapide = apprentissage rapide, capital qui tourne
+DAYS_MIN, DAYS_MAX = 1.0, 14.0 # résolution rapide = apprentissage rapide, capital qui tourne (était 45)
 PRICE_MIN, PRICE_MAX = 0.05, 0.95
 MAX_SPREAD = 0.04
 
@@ -86,8 +86,9 @@ SLIPPAGE = 0.005               # ajouté au prix d'achat / retiré au prix de ve
 FEE = 0.0                      # frais par part; la plupart des marchés n'en ont pas, à régler si besoin
 
 # Décision et risque
-EDGE_MIN = 0.025               # avantage minimal APRÈS slippage, en probabilité
-EXIT_MARGIN = 0.03             # vend si la valeur estimée de la position < prix de sortie - marge
+EDGE_MIN = 0.05                # avantage minimal APRÈS slippage (était 0.025: dans le bruit des modèles, malédiction du gagnant)
+EDGE_SUSPECT = 0.15            # crypto/actions/niche: un edge > 15 pts est presque toujours une erreur de parsing/modèle -> pas de pari
+EXIT_MARGIN = 0.08             # vend si la valeur estimée de la position < prix de sortie - marge (était 0.03: churn spread+slippage)
 KELLY_FRAC = 0.25
 MAX_POS_FRAC = 0.02            # par pari
 MAX_EVENT_FRAC = 0.05          # par événement (marchés corrélés)
@@ -95,6 +96,10 @@ MAX_TOTAL_FRAC = 0.50          # exposition totale
 MAX_OPEN = int(os.environ.get("MAX_OPEN_BETS", "30"))
 MAX_NEW_PER_CYCLE = int(os.environ.get("MAX_NEW_BETS_PER_CYCLE", "6"))
 MIN_BET = 5.0
+GENERIC_BET = os.environ.get("GENERIC_BET", "0") == "1"   # force les paris génériques même sans skill LIVE prouvé (ml/gemini)
+WEATHER_BET_LEADS = {int(x) for x in os.environ.get("WEATHER_BET_LEADS", "0").split(",") if x.strip()}   # horizons météo autorisés (0 = jour même, METAR)
+WEATHER_MIN_RECS = 50          # tranches météo (à horizon autorisé) nécessaires avant de juger le skill
+ML_UNPROVEN_CAP = 0.10         # poids max du ML tant qu'il n'a pas LIVE_MIN_N résolutions live
 COOLDOWN_DAYS = 7
 
 # Apprentissage
@@ -113,7 +118,7 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "auto")
 GEMINI_N, GEMINI_EXPLORE, GEMINI_TTL_DAYS = 12, 4, 3
 GEMINI_AUDIT = os.environ.get("GEMINI_AUDIT", "1") == "1"   # Gemini peut OPPOSER SON VETO à un pari (jamais en ajouter)
 AUDIT_MAX_PER_CYCLE = int(os.environ.get("AUDIT_MAX_PER_CYCLE", "10"))
-AUDIT_FAIL_CLOSED = os.environ.get("AUDIT_FAIL_CLOSED", "1") == "0"   # Gemini configuré mais audit indisponible: PAS de pari
+AUDIT_FAIL_CLOSED = os.environ.get("AUDIT_FAIL_CLOSED", "1") == "1"   # Gemini configuré mais audit indisponible: PAS de pari
 FAM_ML_ENABLED = os.environ.get("FAM_ML", "1") == "1"                  # ML correcteur des familles météo/crypto/actions
 FAM_ML_FILE = "data/train_fam.csv"
 EMAIL_HOUR_UTC = int(os.environ.get("EMAIL_HOUR_UTC", "23"))     # 23h UTC = 18h EST
@@ -297,19 +302,27 @@ def fetch_open_markets(n=SCAN_MAX):
     return out
 
 
+def _fetch_one_market(mid):
+    try:
+        m = http_get(f"{GAMMA}/markets/{mid}")
+        if isinstance(m, list):
+            m = m[0] if m else None
+        return parse_market(m) if m else None
+    except Exception as e:
+        print(f"[WARN] Lecture marché {mid} échouée ({e})")
+        return None
+
+
 def fetch_markets_by_ids(ids):
+    """Lecture en parallèle (6 threads): le règlement séquentiel prenait ~65 s pour ~35 marchés."""
+    ids = list(ids)
     out = {}
-    for mid in ids:
-        try:
-            m = http_get(f"{GAMMA}/markets/{mid}")
-            if isinstance(m, list):
-                m = m[0] if m else None
-            mk = parse_market(m) if m else None
+    if not ids:
+        return out
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        for mk in ex.map(_fetch_one_market, ids):
             if mk:
                 out[mk["id"]] = mk
-        except Exception as e:
-            print(f"[WARN] Lecture marché {mid} échouée ({e})")
-        time.sleep(0.05)
     return out
 
 
@@ -674,11 +687,13 @@ def source_weights(state, models):
             sk, n = live_skill(state, "ml")
             if n >= LIVE_MIN_N and sk is not None:
                 base *= max(0.0, min(1.0, sk / SKILL_FULL))
+            else:
+                base = min(base, ML_UNPROVEN_CAP)      # backtest seul = fragile: poids plafonné tant que pas de preuve live
             w["ml"] = base
     if GEMINI_MODE == "blend":
         sk, n = live_skill(state, "gemini")
         if n < LIVE_MIN_N:
-            w["gemini"] = 0.10
+            w["gemini"] = 0.0                          # mesuré (snapshots) mais ne mise pas tant que non prouvé
         elif sk is not None and sk > 0:
             w["gemini"] = W_GEM_MAX * min(1.0, sk / SKILL_FULL)
     tot = sum(w.values())
@@ -687,23 +702,40 @@ def source_weights(state, models):
     return w
 
 
+def weather_records(state):
+    """Enregistrements [brier_modèle, brier_prix, lead] dont l'horizon est autorisé à miser. Les anciens enregistrements
+    (sans horizon) sont exclus: leur skill global (-137%) est dominé par les longs horizons."""
+    arr = state.get("eval", {}).get("weather", [])[-EVAL_KEEP:]
+    return [a for a in arr if len(a) >= 3 and a[2] in WEATHER_BET_LEADS]
+
+
+def weather_lead_skill(state, lead):
+    arr = [a for a in state.get("eval", {}).get("weather", [])[-EVAL_KEEP:] if len(a) >= 3 and a[2] == lead]
+    if len(arr) < 5:
+        return None, len(arr)
+    bs, bm = sum(a[0] for a in arr), sum(a[1] for a in arr)
+    return (1 - bs / bm if bm > 0 else None), len(arr)
+
+
 def weather_weights(state):
-    """Exploration à poids fixe tant que < LIVE_MIN_N événements météo sont résolus (paper trading uniquement),
-    puis poids proportionnel au skill LIVE de la source météo contre le prix; plancher 0.10 tant que ML familles < 8 dates."""
+    """Aucune mise tant que le skill LIVE (aux horizons autorisés) n'est pas prouvé positif: l'évaluation se fait sur les
+    instantanés, pas sur les paris, donc l'exploration n'a pas besoin de miser."""
     if state.get("weather_events", 0) < LIVE_MIN_N:
-        return {"weather": WEATHER_EXPLORE_W}
-    sk, _ = live_skill(state, "weather")
+        return {"weather": 0.0}
+    arr = weather_records(state)
+    if len(arr) < WEATHER_MIN_RECS:
+        return {"weather": 0.0}
+    bs, bm = sum(a[0] for a in arr), sum(a[1] for a in arr)
+    sk = 1 - bs / bm if bm > 0 else None
     if sk is None or sk <= 0:
-        w_dates = (state.get("fam_ml") or {}).get("weather", {}).get("n_dates", 0)
-        return {"weather": 0.10 if w_dates < 8 else 0.0}
+        return {"weather": 0.0}
     return {"weather": W_WEATHER_MAX * min(1.0, sk / SKILL_FULL)}
 
 
 def _days_weights(state, src, days_key, explore, wmax):
-    if len(state.get(days_key, [])) < LIVE_MIN_N:
-        return {src: explore}
+    """Poids 0 tant que < LIVE_MIN_N jours résolus ET skill LIVE > 0. `explore` n'est plus utilisé pour miser."""
     sk, _ = live_skill(state, src)
-    if sk is None or sk <= 0:
+    if len(state.get(days_key, [])) < LIVE_MIN_N or sk is None or sk <= 0:
         return {src: 0.0}
     return {src: wmax * min(1.0, sk / SKILL_FULL)}
 
@@ -727,7 +759,7 @@ def niche_weights(state):
     for n in NICHE_LIST:
         src = "niche_" + n
         if len(state.get("niche_units", {}).get(n, [])) < LIVE_MIN_N:
-            out[src] = NICHE_EXPLORE_W
+            out[src] = 0.0
             continue
         sk, _ = live_skill(state, src)
         out[src] = 0.0 if (sk is None or sk <= 0) else W_NICHE_MAX * min(1.0, sk / SKILL_FULL)
@@ -757,12 +789,18 @@ def niche_verdict(state, name):
 def crypto_weights(state):
     """Même logique que la météo, mais l'unité de preuve est le JOUR D'ÉCHÉANCE résolu (toutes les tranches d'un même jour
     sont corrélées): exploration à poids bas tant que < LIVE_MIN_N jours, puis poids proportionnel au skill LIVE."""
-    if len(state.get("crypto_days", [])) < LIVE_MIN_N:
-        return {"crypto": CRYPTO_EXPLORE_W}
-    sk, _ = live_skill(state, "crypto")
-    if sk is None or sk <= 0:
-        return {"crypto": 0.0}
-    return {"crypto": W_CRYPTO_MAX * min(1.0, sk / SKILL_FULL)}
+    return _days_weights(state, "crypto", "crypto_days", CRYPTO_EXPLORE_W, W_CRYPTO_MAX)
+
+
+def generic_bets_allowed(state):
+    """Les marchés génériques n'ont que des variables dérivées du prix: pari seulement si ML ou Gemini a un skill LIVE > 0."""
+    if GENERIC_BET:
+        return True
+    for src in ("ml", "gemini"):
+        sk, n = live_skill(state, src)
+        if n >= LIVE_MIN_N and sk is not None and sk > 0:
+            return True
+    return False
 
 
 def blend(p_mkt, srcs, w):
@@ -938,7 +976,11 @@ def evaluate_snapshot(state, mid, outcome):
         v = snap.get(src)
         if v is not None:
             lst = state["eval"].setdefault(src, [])
-            lst.append([round((v - y) ** 2, 6), round(bm, 6)])
+            rec = [round((v - y) ** 2, 6), round(bm, 6)]
+            _ld = (snap.get("wspec") or {}).get("lead")
+            if src == "weather" and _ld is not None:
+                rec.append(int(_ld))                       # horizon: permet de mesurer le skill par lead
+            lst.append(rec)
             state["eval"][src] = lst[-EVAL_KEEP:]
     ws = snap.get("wspec")
     if ws and ws.get("kind") == "niche":                  # unité de preuve = échéance résolue (marchés d'une même échéance corrélés)
@@ -1353,9 +1395,19 @@ def run_cycle():
     opened = 0
     entry_ids = {c["id"] for c in cands} | set(wmks)
     ranked = []
+    gen_ok = generic_bets_allowed(state)
+    print(f"[GATE] paris génériques {'autorisés' if gen_ok else 'bloqués (ml/gemini sans skill LIVE prouvé)'} | "
+          f"météo: horizons {sorted(WEATHER_BET_LEADS)} | edge min {EDGE_MIN} | edge suspect > {EDGE_SUSPECT}", flush=True)
     for mid, mk in pool.items():
         if mid in state["positions"] or mid not in finals or mid not in entry_ids:
             continue
+        kind_ = ((wspec[mid].get("kind") or "weather") if mid in wspec else "generic")
+        if kind_ == "generic" and not gen_ok:
+            continue
+        if kind_ == "weather":
+            ld_ = (scored[mid].get("wspec") or {}).get("lead")
+            if ld_ is None or int(ld_) not in WEATHER_BET_LEADS:
+                continue
         if state["cooldown"].get(mid, "0") > today:
             continue
         wts = w_weights if mid in wspec else weights
@@ -1368,6 +1420,9 @@ def run_cycle():
         srcs = {**scored[mid]["srcs"], "gemini": None if mid in wspec else g.get(mid)}
         sign = 1 if si[0] == "YES" else -1
         if any(v is not None and wts.get(k, 0) > 0 and sign * (v - mk["p"]) <= 0 for k, v in srcs.items()):
+            continue
+        if kind_ in ("crypto", "equity", "niche") and si[3] > EDGE_SUSPECT:
+            print(f"[SKIP-EDGE] {mk['q'][:60]} | edge {si[3]:+.3f} > {EDGE_SUSPECT}: probable erreur de parsing/modèle")
             continue
         ranked.append((si[3], mid, si))
     ranked_sorted = sorted(ranked, reverse=True)
@@ -1522,6 +1577,14 @@ def build_report(state, equity, weights):
     lines.append(f"**Météo:** poids {weather_weights(state)['weather']:.0%} | {state.get('weather_events', 0)} événements résolus "
                  f"(preuve requise: {LIVE_MIN_N})" + (" | biais °C / échelle sigma: " + ", ".join(
                      f"{c} {b:+.1f}/x{k:.2f}" for c, (b, k) in ((c, wm.calibration(v)) for c, v in cal.items())) if cal else ""))
+    _pl = []
+    for _ld in (0, 1, 2, 3):
+        _sk, _n = weather_lead_skill(state, _ld)
+        if _n:
+            _pl.append(f"lead {_ld}: " + (f"{_sk:+.1%} (n={_n})" if _sk is not None else f"n={_n}, trop tôt"))
+    lines.append("**Météo skill par horizon:** " + (" | ".join(_pl) if _pl else "n/a (collecte en cours)") +
+                 f" | mise autorisée aux horizons {sorted(WEATHER_BET_LEADS)}")
+    lines.append(f"**Paris génériques:** {'autorisés' if generic_bets_allowed(state) else 'bloqués (ml/gemini sans skill LIVE prouvé)'}")
     if FAM_ML_ENABLED and state.get("fam_ml"):
         parts = [f"{k}: {'ACTIF' if v['active'] else 'ombre'} ({v['n']} marchés, {v['n_dates']} dates)"
                  for k, v in state["fam_ml"].items() if v["n"]]
@@ -1805,9 +1868,12 @@ def selftest():
            "wspec": {"city": "nyc", "icao": "KLGA", "unit": "F", "lo": 76, "hi": 77, "mu_c": 26.0, "lead": 1}}}}
     evaluate_snapshot(sw_, "w1", "YES")
     assert sw_["weather_events"] == 1 and len(sw_["eval"]["weather"]) == 1 and abs(sw_["weather_cal"]["KLGA"][0][0] + 1.28) < 0.01
-    assert weather_weights({}) == {"weather": WEATHER_EXPLORE_W}
-    assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.0, 0.25]] * 40}})["weather"] == W_WEATHER_MAX
-    assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.25, 0.0]] * 40}})["weather"] == 0.0
+    assert weather_weights({}) == {"weather": 0.0}
+    assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.0, 0.25, 0]] * 60}})["weather"] == W_WEATHER_MAX
+    assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.25, 0.0, 0]] * 60}})["weather"] == 0.0
+    assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.0, 0.25, 2]] * 60}})["weather"] == 0.0   # horizon non autorisé
+    assert weather_weights({"weather_events": 30, "eval": {"weather": [[0.0, 0.25]] * 60}})["weather"] == 0.0      # anciens records sans lead
+    assert not generic_bets_allowed({"eval": {}}) and generic_bets_allowed({"eval": {"ml": [[0.0, 0.25]] * 30}})
 
     # --- Crypto + METAR (modules autonomes + branchement dans l'agent) ---
     cm.selftest()
@@ -1818,7 +1884,7 @@ def selftest():
     evaluate_snapshot(sc_, "c1", "YES")
     evaluate_snapshot(sc_, "c2", "NO")
     assert sc_["crypto_days"] == ["2026-11-30"] and len(sc_["eval"]["crypto"]) == 2 and "weather_events" not in sc_   # 1 jour, 2 marchés
-    assert crypto_weights({}) == {"crypto": CRYPTO_EXPLORE_W}
+    assert crypto_weights({}) == {"crypto": 0.0}
     assert crypto_weights({"crypto_days": [str(i) for i in range(30)], "eval": {"crypto": [[0.0, 0.25]] * 40}})["crypto"] == W_CRYPTO_MAX
     assert crypto_weights({"crypto_days": [str(i) for i in range(30)], "eval": {"crypto": [[0.25, 0.0]] * 40}})["crypto"] == 0.0
     ctx_ = audit_context({"positions": {}}, {"q": "q", "desc": "d", "p": 0.4, "spread": 0.02, "liq": 1000.0, "days_left": 1.0, "event": "E"},
@@ -1830,7 +1896,7 @@ def selftest():
            "wspec": {"kind": "equity", "asset": "SPX", "date": "2026-11-30"}}}}
     evaluate_snapshot(se_, "e1", "NO")
     assert se_["equity_days"] == ["2026-11-30"] and len(se_["eval"]["equity"]) == 1 and "crypto_days" not in se_ and "weather_events" not in se_
-    assert equity_weights({}) == {"equity": EQUITY_EXPLORE_W}
+    assert equity_weights({}) == {"equity": 0.0}
     assert equity_weights({"equity_days": [str(i) for i in range(30)], "eval": {"equity": [[0.0, 0.25]] * 40}})["equity"] == W_EQUITY_MAX
     assert equity_weights({"equity_days": [str(i) for i in range(30)], "eval": {"equity": [[0.25, 0.0]] * 40}})["equity"] == 0.0
     ce_ = audit_context({"positions": {}}, {"q": "q", "desc": "d", "p": 0.4, "spread": 0.02, "liq": 1000.0, "days_left": 1.0, "event": "E"},
