@@ -13646,6 +13646,54 @@
     "sigma_d": 0.02713,
     "px_source": "yahoo"
    }
+  },
+  "7580417": {
+   "ts": 1796477979.718403,
+   "p_mkt": 0.027,
+   "crypto": 0.018938570463899906,
+   "gemini": null,
+   "final": 0.025606217970988072,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "above",
+    "lo": 60000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 41900.0,
+    "tau_h": 147.3,
+    "vol_ann": 1.331,
+    "iv_ann": 1.257
+   }
+  },
+  "7580434": {
+   "ts": 1796477979.718403,
+   "p_mkt": 0.12,
+   "crypto": 0.07628991737983637,
+   "gemini": null,
+   "final": 0.11228163120133824,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "above",
+    "lo": 52000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 41900.0,
+    "tau_h": 147.3,
+    "vol_ann": 1.331,
+    "iv_ann": 1.257
+   }
   }
  },
  "cooldown": {
@@ -13660,7 +13708,8 @@
   "7471126": "2026-12-03",
   "7471127": "2026-12-03",
   "7471128": "2026-12-03",
-  "7470979": "2026-12-03"
+  "7470979": "2026-12-03",
+  "7574809": "2026-12-06"
  },
  "equity_log": [
   {
@@ -14262,6 +14311,12 @@
    "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4831.57,
+   "cash": 4831.57,
+   "open": 0
   },
   {
    "date": "2026-12-05",
@@ -19697,9 +19752,28 @@
    "edge": 0.0846,
    "comment": "Pari coh\u00e9rent. Station EGLC correcte, pr\u00e9vision moyenne de 10,8\u00b0C proche de la bande 11\u00b0C, \u00e9cart de prix mod\u00e9r\u00e9 et liquidit\u00e9 suffisante pour paper-trading.",
    "family": "weather"
+  },
+  {
+   "ts": 1796478163.912934,
+   "kind": "veto",
+   "id": "7574809",
+   "q": "S&P 500 (SPY) closes above $740 on December 7?",
+   "side": "YES",
+   "stake": 9.19,
+   "price": 0.135,
+   "edge": 0.0822,
+   "comment": "Alerte critique : la question porte sur le SPY (autour de 600$) mais le mod\u00e8le utilise le SPX \u00e0 7297$, cr\u00e9ant une incoh\u00e9rence majeure de niveau et une probabilit\u00e9 aberrante.",
+   "family": "equity"
   }
  ],
- "vetoes_open": {},
+ "vetoes_open": {
+  "7574809": {
+   "side": "YES",
+   "cost": 0.135,
+   "q": "S&P 500 (SPY) closes above $740 on December 7?",
+   "date": "2026-12-05"
+  }
+ },
  "veto_results": [
   {
    "id": "7469401",
