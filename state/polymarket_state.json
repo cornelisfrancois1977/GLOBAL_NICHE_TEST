@@ -1,7 +1,50 @@
 {
- "cash": 4831.565926634498,
+ "cash": 4696.8659266344985,
  "bankroll0": 5000.0,
- "positions": {},
+ "positions": {
+  "678416": {
+   "side": "YES",
+   "shares": 193.248730964467,
+   "cost": 38.07,
+   "entry_price": 0.197,
+   "q": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+   "event": "79831",
+   "end_ts": 1799384340.0,
+   "opened": "2026-12-05",
+   "p_final": 0.26068387509927027,
+   "edge": 0.06368387509927026,
+   "mark": 0.197,
+   "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
+   "family": "generic",
+   "audit": "APPROVE",
+   "srcs": {
+    "stat": 0.1583,
+    "ml": 0.2215,
+    "gemini": 0.85
+   }
+  },
+  "2363845": {
+   "side": "NO",
+   "shares": 124.52319587628865,
+   "cost": 96.63,
+   "entry_price": 0.776,
+   "q": "Will James Talarico be TIME Person of the Year 2026?",
+   "event": "528018",
+   "end_ts": 1798675200.0,
+   "opened": "2026-12-05",
+   "p_final": 0.16263023398033685,
+   "edge": 0.06136976601966315,
+   "mark": 0.776,
+   "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
+   "family": "generic",
+   "audit": "APPROVE",
+   "srcs": {
+    "stat": 0.2023,
+    "ml": 0.1487,
+    "gemini": 0.05
+   }
+  }
+ },
  "closed": [
   {
    "id": "7233749",
@@ -13694,6 +13737,584 @@
     "vol_ann": 1.331,
     "iv_ann": 1.257
    }
+  },
+  "7552749": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.98,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9825698291187829,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -5,
+    "hi": -5,
+    "mu_c": -5.633333333333334,
+    "lead": 0,
+    "sigma_c": 0.40623964357155345,
+    "intraday": true,
+    "obs_max_c": -5.0
+   }
+  },
+  "7552750": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.0195,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.017036500710904092,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-05",
+    "lo": -4,
+    "hi": -4,
+    "mu_c": -5.633333333333334,
+    "lead": 0,
+    "sigma_c": 0.40623964250087735,
+    "intraday": true,
+    "obs_max_c": -5.0
+   }
+  },
+  "7580389": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.47,
+   "crypto": 0.48335520258045606,
+   "gemini": null,
+   "final": 0.4740029252329278,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "below",
+    "lo": null,
+    "hi": 42000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580395": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.105,
+   "crypto": 0.11376551850476468,
+   "gemini": null,
+   "final": 0.10756513251606784,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 44000.0,
+    "hi": 46000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580398": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.095,
+   "crypto": 0.08630381831120615,
+   "gemini": null,
+   "final": 0.09231188655317828,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 46000.0,
+    "hi": 48000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580401": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.075,
+   "crypto": 0.06064882305958086,
+   "gemini": null,
+   "final": 0.07039479315086125,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 48000.0,
+    "hi": 50000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580407": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.06,
+   "crypto": 0.026666255794438043,
+   "gemini": null,
+   "final": 0.04718821775466627,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 52000.0,
+    "hi": 54000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580410": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.04,
+   "crypto": 0.01736858675886821,
+   "gemini": null,
+   "final": 0.031210011210411347,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 54000.0,
+    "hi": 56000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580415": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.0285,
+   "crypto": 0.007521743468539066,
+   "gemini": null,
+   "final": 0.01917139939090415,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 58000.0,
+    "hi": 60000.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580432": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.19,
+   "crypto": 0.12154369546813182,
+   "gemini": null,
+   "final": 0.16681437021048684,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "above",
+    "lo": 50000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "7580436": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.095,
+   "crypto": 0.05419585310011832,
+   "gemini": null,
+   "final": 0.08049281201750168,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "above",
+    "lo": 54000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 42780.17,
+    "tau_h": 146.19,
+    "vol_ann": 1.235,
+    "iv_ann": 1.089
+   }
+  },
+  "2363845": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.2295,
+   "stat": 0.20229505231933897,
+   "ml": 0.14871296415799623,
+   "gemini": 0.05,
+   "final": 0.16263023398033685,
+   "x": {
+    "logit_p": -1.2111366252595706,
+    "chg_1d": -0.0010000000000000009,
+    "chg_7d": -0.06349999999999997,
+    "std_7d": 0.02445153247346142,
+    "log_days": 3.2727352033134873
+   },
+   "wspec": null
+  },
+  "701503": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.421,
+   "stat": 0.4291170304619103,
+   "ml": 0.539340340497651,
+   "gemini": 0.05,
+   "final": 0.4123625484347113,
+   "x": {
+    "logit_p": -0.31866964389061386,
+    "chg_1d": 0.2935,
+    "chg_7d": 0.3725,
+    "std_7d": 0.09189475892029261,
+    "log_days": 3.317516382662053
+   },
+   "wspec": null
+  },
+  "1339769": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.2445,
+   "stat": 0.21908698661634773,
+   "ml": 0.2633901413852779,
+   "gemini": 0.05,
+   "final": 0.22058628097029842,
+   "x": {
+    "logit_p": -1.1281644727978677,
+    "chg_1d": 0.1765,
+    "chg_7d": 0.2085,
+    "std_7d": 0.05234091779764926,
+    "log_days": 3.317516382655352
+   },
+   "wspec": null
+  },
+  "7287077": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.158,
+   "stat": 0.12624845913749239,
+   "ml": 0.1433456499231622,
+   "gemini": 0.05,
+   "final": 0.13529554933822188,
+   "x": {
+    "logit_p": -1.6731849812153599,
+    "chg_1d": 0.062,
+    "chg_7d": 0.0885,
+    "std_7d": 0.03925735286466462,
+    "log_days": 3.31749121375423
+   },
+   "wspec": null
+  },
+  "1144471": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.2215,
+   "stat": 0.19344422923243984,
+   "ml": 0.2413933052845107,
+   "gemini": null,
+   "final": 0.23083229262086058,
+   "x": {
+    "logit_p": -1.2569464017888625,
+    "chg_1d": 0.1725,
+    "chg_7d": 0.199,
+    "std_7d": 0.03549796734810775,
+    "log_days": 3.3174912138192383
+   },
+   "wspec": null
+  },
+  "678416": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.189,
+   "stat": 0.15832273246442619,
+   "ml": 0.221453415169922,
+   "gemini": 0.85,
+   "final": 0.26068387509927027,
+   "x": {
+    "logit_p": -1.4565210390557706,
+    "chg_1d": -0.04050000000000001,
+    "chg_7d": 0.07,
+    "std_7d": 0.04519081203160325,
+    "log_days": 3.543594793761465
+   },
+   "wspec": null
+  },
+  "1105742": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.055,
+   "stat": 0.033575626566791736,
+   "ml": 0.03302355946156781,
+   "gemini": 0.15,
+   "final": 0.0480161248201086,
+   "x": {
+    "logit_p": -2.843851742261272,
+    "chg_1d": -0.010000000000000002,
+    "chg_7d": -0.030000000000000006,
+    "std_7d": 0.010370568995898988,
+    "log_days": 3.317491212876212
+   },
+   "wspec": null
+  },
+  "1057916": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.057,
+   "stat": 0.035102912586392976,
+   "ml": 0.03999560679390081,
+   "gemini": null,
+   "final": 0.04818196056504729,
+   "x": {
+    "logit_p": -2.8060150147989074,
+    "chg_1d": 0.0455,
+    "chg_7d": 0.0425,
+    "std_7d": 0.012352099082546874,
+    "log_days": 3.3175163825915455
+   },
+   "wspec": null
+  },
+  "6975336": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.15,
+   "stat": 0.11822818534182054,
+   "ml": 0.13619506622589106,
+   "gemini": 0.05,
+   "final": 0.12906183714219185,
+   "x": {
+    "logit_p": -1.7346010553881064,
+    "chg_1d": -0.05499999999999999,
+    "chg_7d": 0.014999999999999986,
+    "std_7d": 0.05657778722037555,
+    "log_days": 3.317491213346075
+   },
+   "wspec": null
+  },
+  "1339768": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.7555,
+   "stat": 0.813972333561874,
+   "ml": 0.8957786534211493,
+   "gemini": 0.05,
+   "final": 0.7700313005650906,
+   "x": {
+    "logit_p": 1.1281644727978672,
+    "chg_1d": 0.5319999999999999,
+    "chg_7d": 0.6719999999999999,
+    "std_7d": 0.17278467767924396,
+    "log_days": 3.3175163826691536
+   },
+   "wspec": null
+  },
+  "2363842": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.069,
+   "stat": 0.04455128898179714,
+   "ml": 0.05007803723316673,
+   "gemini": 0.05,
+   "final": 0.05739240890364064,
+   "x": {
+    "logit_p": -2.6021527726798075,
+    "chg_1d": -0.0010000000000000009,
+    "chg_7d": 0.0040000000000000036,
+    "std_7d": 0.009391170265061135,
+    "log_days": 3.272735203337543
+   },
+   "wspec": null
+  },
+  "1343219": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.0715,
+   "stat": 0.046577736842332934,
+   "ml": 0.05569385725520241,
+   "gemini": null,
+   "final": 0.06350711067388361,
+   "x": {
+    "logit_p": -2.5638729310927983,
+    "chg_1d": 0.04649999999999999,
+    "chg_7d": 0.06,
+    "std_7d": 0.01834050216458595,
+    "log_days": 3.3175163826033467
+   },
+   "wspec": null
+  },
+  "701504": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.153,
+   "stat": 0.12122261217495238,
+   "ml": 0.14751005404547649,
+   "gemini": 0.05,
+   "final": 0.13527801958729999,
+   "x": {
+    "logit_p": -1.7112627732596188,
+    "chg_1d": 0.11449999999999999,
+    "chg_7d": 0.137,
+    "std_7d": 0.03144893308795158,
+    "log_days": 3.317516382615448
+   },
+   "wspec": null
+  },
+  "6723714": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.185,
+   "stat": 0.1541006530936918,
+   "ml": 0.14102665439518786,
+   "gemini": 0.02,
+   "final": 0.1326033499978608,
+   "x": {
+    "logit_p": -1.4828322881625378,
+    "chg_1d": 0.01999999999999999,
+    "chg_7d": -0.010000000000000009,
+    "std_7d": 0.010502964965064443,
+    "log_days": 3.3174912131018424
+   },
+   "wspec": null
+  },
+  "1105744": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.946,
+   "stat": 0.973102759351995,
+   "ml": 0.9710141143603597,
+   "gemini": 0.85,
+   "final": 0.9551853485269031,
+   "x": {
+    "logit_p": 2.863258522487603,
+    "chg_1d": 0.016999999999999904,
+    "chg_7d": 0.03649999999999998,
+    "std_7d": 0.012000197358141998,
+    "log_days": 3.3174912131740517
+   },
+   "wspec": null
+  },
+  "4393420": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.06,
+   "stat": 0.0374200804455007,
+   "ml": 0.024824642589403357,
+   "gemini": 0.85,
+   "final": 0.06059418537628766,
+   "x": {
+    "logit_p": -2.751535313041949,
+    "chg_1d": -0.010000000000000009,
+    "chg_7d": -0.10500000000000001,
+    "std_7d": 0.04165356990119957,
+    "log_days": 1.4778257537006074
+   },
+   "wspec": null
+  },
+  "3128886": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.0845,
+   "stat": 0.05741153786089622,
+   "ml": 0.041947890722751166,
+   "gemini": 0.05,
+   "final": 0.05763135900408231,
+   "x": {
+    "logit_p": -2.382718829751437,
+    "chg_1d": 0.018500000000000003,
+    "chg_7d": -0.0485,
+    "std_7d": 0.02862776024245762,
+    "log_days": 3.31749121345849
+   },
+   "wspec": null
+  },
+  "6684992": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.1515,
+   "stat": 0.11972339873208068,
+   "ml": 0.19997539117795765,
+   "gemini": 0.05,
+   "final": 0.1564755659678298,
+   "x": {
+    "logit_p": -1.7228844597248574,
+    "chg_1d": 0.0050000000000000044,
+    "chg_7d": 0.1215,
+    "std_7d": 0.0430472377276327,
+    "log_days": 2.360008702594045
+   },
+   "wspec": null
+  },
+  "7277632": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.105,
+   "stat": 0.07541308466910326,
+   "ml": 0.009348391945324386,
+   "gemini": 0.5,
+   "final": 0.041895034974301075,
+   "x": {
+    "logit_p": -2.142863368117332,
+    "chg_1d": -0.030000000000000013,
+    "chg_7d": -0.36000000000000004,
+    "std_7d": 0.11345917540265053,
+    "log_days": 3.3174912127771985
+   },
+   "wspec": null
+  },
+  "701554": {
+   "ts": 1796481967.592078,
+   "p_mkt": 0.1645,
+   "stat": 0.13284600581195294,
+   "ml": 0.15614184937328052,
+   "gemini": null,
+   "final": 0.16047238332618402,
+   "x": {
+    "logit_p": -1.625119777830022,
+    "chg_1d": 0.11350000000000002,
+    "chg_7d": 0.129,
+    "std_7d": 0.030091417223820374,
+    "log_days": 3.317516382066388
+   },
+   "wspec": null
   }
  },
  "cooldown": {
@@ -14343,6 +14964,12 @@
    "equity": 4831.57,
    "cash": 4831.57,
    "open": 0
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4831.57,
+   "cash": 4696.87,
+   "open": 2
   }
  ],
  "eval": {
@@ -19430,7 +20057,104 @@
    ]
   ]
  },
- "gemini_cache": {},
+ "gemini_cache": {
+  "1339768": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Bitcoin dip to $40,000 by December 31, 2026?"
+  },
+  "701503": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Bitcoin dip to $35,000 by December 31, 2026?"
+  },
+  "7277632": {
+   "date": "2026-12-05",
+   "p": 0.5,
+   "conf": "low",
+   "q": "Will the average Ornn B200 rental price in December 2026 be above $9.60?"
+  },
+  "2363845": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will James Talarico be TIME Person of the Year 2026?"
+  },
+  "6684992": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "medium",
+   "q": "Will FUT Win the PGL Major Singapore 2026?"
+  },
+  "6723714": {
+   "date": "2026-12-05",
+   "p": 0.02,
+   "conf": "high",
+   "q": "Will Abdul El-Sayed be TIME Person of the Year 2026?"
+  },
+  "3128886": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "medium",
+   "q": "US announces end of Iranian blockade by December 31, 2026?"
+  },
+  "4393420": {
+   "date": "2026-12-05",
+   "p": 0.85,
+   "conf": "medium",
+   "q": "Will the Bank of Canada make no change to the target for the overnight rate at the December interest rate announcement?"
+  },
+  "678416": {
+   "date": "2026-12-05",
+   "p": 0.85,
+   "conf": "high",
+   "q": "Will Avengers: Doomsday be the top grossing movie of 2026?"
+  },
+  "701504": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Bitcoin dip to $25,000 by December 31, 2026?"
+  },
+  "6975336": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Kimberly Powell announced resignation or removal by December 31, 2026?"
+  },
+  "7287077": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Jensen Huang announced resignation or removal again by December 31, 2026?"
+  },
+  "1105742": {
+   "date": "2026-12-05",
+   "p": 0.15,
+   "conf": "medium",
+   "q": "Will Delcy Rodr\u00edguez be the leader of Venezuela end of 2026?"
+  },
+  "1339769": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Bitcoin dip to $30,000 by December 31, 2026?"
+  },
+  "2363842": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "medium",
+   "q": "Will Donald Trump be TIME Person of the Year 2026?"
+  },
+  "1105744": {
+   "date": "2026-12-05",
+   "p": 0.85,
+   "conf": "medium",
+   "q": "Will Nicol\u00e1s Maduro be the leader of Venezuela end of 2026?"
+  }
+ },
  "model_info": {
   "skill": {
    "platt": -0.0129,
@@ -19802,6 +20526,34 @@
    "edge": 0.0417,
    "comment": "Date incoh\u00e9rente : r\u00e9solution pr\u00e9vue en d\u00e9cembre 2026, mais spot actuel et volatilit\u00e9 \u00e0 court terme inadapt\u00e9s pour un horizon de deux ans. Risque de mauvaise interpr\u00e9tation du calendrier.",
    "family": "equity"
+  },
+  {
+   "ts": 1796482333.813944,
+   "kind": "open",
+   "id": "678416",
+   "q": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+   "side": "YES",
+   "stake": 38.07,
+   "price": 0.197,
+   "p_side": 0.2607,
+   "p_mkt_side": 0.189,
+   "edge": 0.0637,
+   "comment": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
+   "family": "generic"
+  },
+  {
+   "ts": 1796482335.310723,
+   "kind": "open",
+   "id": "2363845",
+   "q": "Will James Talarico be TIME Person of the Year 2026?",
+   "side": "NO",
+   "stake": 96.63,
+   "price": 0.776,
+   "p_side": 0.8374,
+   "p_mkt_side": 0.7705,
+   "edge": 0.0614,
+   "comment": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
+   "family": "generic"
   }
  ],
  "vetoes_open": {

@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-05 14:03 UTC
+## Polymarket paper — 2026-12-05 14:52 UTC
 
-Equity $4,831.57 (départ $5,000, -3.4%) | cash $4,831.57 | 0 paris ouverts | exposition $0.00
+Equity $4,831.57 (départ $5,000, -3.4%) | cash $4,696.87 | 2 paris ouverts | exposition $134.70
 Paris clos: 12 | taux de réussite 42% | ROI sur mises -64.2%
 
 **Poids appris:** stat 0%, ml 48%, gemini 10% (le prix garde 42%)
@@ -12,3 +12,8 @@ Paris clos: 12 | taux de réussite 42% | ROI sur mises -64.2%
 **Actions/indices:** poids 30% | 1 jours d'échéance résolus (preuve requise: 25)
 **Niche baserate:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 30%
 **Niche econ:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 30%
+
+| Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
+|---|---|---|---|---|---|---|
+| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $96.63 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $38.07 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
