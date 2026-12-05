@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-05 14:52 UTC
+## Polymarket paper — 2026-12-05 15:04 UTC
 
-Equity $4,831.57 (départ $5,000, -3.4%) | cash $4,696.87 | 2 paris ouverts | exposition $134.70
+Equity $4,828.69 (départ $5,000, -3.4%) | cash $4,503.73 | 4 paris ouverts | exposition $327.84
 Paris clos: 12 | taux de réussite 42% | ROI sur mises -64.2%
 
 **Poids appris:** stat 0%, ml 48%, gemini 10% (le prix garde 42%)
@@ -15,5 +15,7 @@ Paris clos: 12 | taux de réussite 42% | ROI sur mises -64.2%
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $96.63 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $38.07 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $95.88 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
+| Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $96.57 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
+| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $96.57 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $35.94 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
