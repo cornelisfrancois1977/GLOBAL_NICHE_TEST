@@ -94,6 +94,8 @@ MAX_EVENT_FRAC = 0.05          # par événement (marchés corrélés)
 MAX_TOTAL_FRAC = 0.50          # exposition totale
 MAX_OPEN = int(os.environ.get("MAX_OPEN_BETS", "30"))
 MAX_NEW_PER_CYCLE = int(os.environ.get("MAX_NEW_BETS_PER_CYCLE", "6"))
+MIN_BET = 5.0
+COOLDOWN_DAYS = 7
 
 # Apprentissage
 FEATURES = ["logit_p", "chg_1d", "chg_7d", "std_7d", "log_days"]   # uniquement des variables reconstruisibles à l'identique en historique
