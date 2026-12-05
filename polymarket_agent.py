@@ -1007,10 +1007,17 @@ def settle_all(state):
 # 7. CYCLE
 # ==========================================
 def score_market(mk, models, now_ts):
-    hist = fetch_history(mk["yes_token"], now_ts - 8 * 86400, now_ts)
+    try:
+        d = http_get(f"{CLOB}/prices-history",
+                     {"market": mk["yes_token"], "startTs": int(now_ts - 8 * 86400), "endTs": int(now_ts), "fidelity": 60},
+                     retries=1, timeout=6)
+        hist = sorted((int(x["t"]), float(x["p"])) for x in (d or {}).get("history", []))
+    except Exception:
+        hist = []
     x = feature_vector(hist, now_ts, mk["days_left"], mk["p"])
     if x is None:
-        return None
+        # Repli minimal si CLOB/prices-history est bloqué/lent : utilise uniquement logit_p (suffisant pour Platt / Gemini)
+        x = {"logit_p": logit(mk["p"]), "chg_1d": 0.0, "chg_7d": 0.0, "std_7d": 0.0, "log_days": math.log1p(max(mk["days_left"], 0.0))}
     out = {"x": x, "srcs": {"stat": None, "ml": None}}
     if models:
         out["srcs"]["stat"] = predict(models, "platt", x)
@@ -1363,8 +1370,12 @@ def run_cycle():
         if any(v is not None and wts.get(k, 0) > 0 and sign * (v - mk["p"]) <= 0 for k, v in srcs.items()):
             continue
         ranked.append((si[3], mid, si))
+    ranked_sorted = sorted(ranked, reverse=True)
+    print(f"[RANKED] {len(ranked_sorted)} candidats passent EDGE_MIN ({EDGE_MIN}): " +
+          ", ".join(f"{pool[m]['q'][:35]} ({s[0]} edge={s[3]:+.3f})" for _, m, s in ranked_sorted[:5]), flush=True)
     audits = 0
-    for _, mid, si in sorted(ranked, reverse=True):
+    for _, mid, si in ranked_sorted:
+
         if opened >= MAX_NEW_PER_CYCLE or len(state["positions"]) >= MAX_OPEN:
             break
         mk, is_w = pool[mid], mid in wspec
