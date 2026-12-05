@@ -86,16 +86,14 @@ SLIPPAGE = 0.005               # ajouté au prix d'achat / retiré au prix de ve
 FEE = 0.0                      # frais par part; la plupart des marchés n'en ont pas, à régler si besoin
 
 # Décision et risque
-EDGE_MIN = 0.05                # avantage minimal APRÈS slippage, en probabilité
+EDGE_MIN = 0.03                # avantage minimal APRÈS slippage, en probabilité
 EXIT_MARGIN = 0.03             # vend si la valeur estimée de la position < prix de sortie - marge
 KELLY_FRAC = 0.25
 MAX_POS_FRAC = 0.02            # par pari
 MAX_EVENT_FRAC = 0.05          # par événement (marchés corrélés)
 MAX_TOTAL_FRAC = 0.50          # exposition totale
-MAX_OPEN = int(os.environ.get("MAX_OPEN_BETS", "50"))
-MAX_NEW_PER_CYCLE = int(os.environ.get("MAX_NEW_BETS_PER_CYCLE", "10"))
-MIN_BET = 5.0
-COOLDOWN_DAYS = 7
+MAX_OPEN = int(os.environ.get("MAX_OPEN_BETS", "30"))
+MAX_NEW_PER_CYCLE = int(os.environ.get("MAX_NEW_BETS_PER_CYCLE", "6"))
 
 # Apprentissage
 FEATURES = ["logit_p", "chg_1d", "chg_7d", "std_7d", "log_days"]   # uniquement des variables reconstruisibles à l'identique en historique
@@ -299,16 +297,17 @@ def fetch_open_markets(n=SCAN_MAX):
 
 def fetch_markets_by_ids(ids):
     out = {}
-    ids = list(ids)
-    for i in range(0, len(ids), 40):
+    for mid in ids:
         try:
-            for m in http_get(f"{GAMMA}/markets", {"id": ids[i:i + 40], "limit": 100}) or []:
-                mk = parse_market(m)
-                if mk:
-                    out[mk["id"]] = mk
+            m = http_get(f"{GAMMA}/markets/{mid}")
+            if isinstance(m, list):
+                m = m[0] if m else None
+            mk = parse_market(m) if m else None
+            if mk:
+                out[mk["id"]] = mk
         except Exception as e:
-            print(f"[WARN] Lecture marchés par id échouée ({e})")
-        time.sleep(0.2)
+            print(f"[WARN] Lecture marché {mid} échouée ({e})")
+        time.sleep(0.05)
     return out
 
 
