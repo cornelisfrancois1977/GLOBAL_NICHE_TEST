@@ -191,15 +191,18 @@ jobs:
             report)    python polymarket_agent.py --report ;;
           esac
 
-      - name: Commit de l'état et des journaux
-        if: always() && steps.schedule_gate.outputs.should_run == 'true' && env.DRY_RUN != '1' && (env.MODE == 'cycle' || env.MODE == 'bootstrap')
+      - name: Commit état et données
+        if: ${{ always() && !inputs.dry_run }}
         run: |
           git config user.name "polymarket-agent[bot]"
-          git config user.email "polymarket-agent@users.noreply.github.com"
-          mkdir -p data state
-          git add data state
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A state/ data/
           if ! git diff --cached --quiet; then
             git commit -m "chore: update state [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin main && break
+              sleep 2
+            done
           fi
+
 
