@@ -11,3 +11,15 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-02T08:02:43+00:00,open,7469565,Will the highest temperature in Cape Town be 24°C on December 2?,NO,7.0058,0.855,,0.0868,0.0582
 2026-12-02T11:03:38+00:00,open,7469352,Will the highest temperature in Milan be 7°C or higher on December 2?,NO,79.4359,0.195,,0.7311,0.0739
 2026-12-03T01:02:41+00:00,open,7495145,Will the highest temperature in London be 11°C on December 3?,NO,36.9846,0.325,,0.5904,0.0846
+2026-12-05T12:47:59+00:00,settle,7233749,"Will Ethereum dip to $1,600 in November?",YES,200.0,0.0,-71.0,,
+2026-12-05T12:47:59+00:00,settle,7469038,Will the highest temperature in Warsaw be 0°C on December 2?,NO,15.0787,0.0,-6.71,,
+2026-12-05T12:47:59+00:00,settle,7469489,Will the highest temperature in Amsterdam be 10°C on December 2?,NO,37.5362,1.0,24.5862,,
+2026-12-05T12:47:59+00:00,settle,7495145,Will the highest temperature in London be 11°C on December 3?,NO,36.9846,0.0,-12.02,,
+2026-12-05T12:47:59+00:00,settle,7469430,Will the highest temperature in Chengdu be 21°C on December 2?,YES,7.2229,1.0,1.5529,,
+2026-12-05T12:47:59+00:00,settle,7469282,Will the highest temperature in Munich be 0°C on December 2?,NO,29.0427,1.0,12.0527,,
+2026-12-05T12:47:59+00:00,settle,7469565,Will the highest temperature in Cape Town be 24°C on December 2?,NO,7.0058,1.0,1.0158,,
+2026-12-05T12:47:59+00:00,settle,7288834,"Will Bitcoin reach $62,500 in November?",YES,199.4595,0.0,-36.9,,
+2026-12-05T12:47:59+00:00,settle,7469352,Will the highest temperature in Milan be 7°C or higher on December 2?,NO,79.4359,0.0,-15.49,,
+2026-12-05T12:47:59+00:00,settle,7469213,Will the highest temperature in London be 14°C on December 2?,NO,195.7778,0.0,-61.67,,
+2026-12-05T12:47:59+00:00,settle,7469462,Will the highest temperature in Istanbul be 6°C on December 2?,NO,10.3025,0.0,-6.13,,
+2026-12-05T12:47:59+00:00,settle,7469385,Will the highest temperature in Chongqing be 20°C on December 2?,YES,13.0182,1.0,2.2782,,
