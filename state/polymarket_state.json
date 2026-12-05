@@ -11179,6 +11179,45 @@
     "log_days": 0.8494834905783398
    },
    "wspec": null
+  },
+  "7574745": {
+   "ts": 1796504450.526539,
+   "p_mkt": 0.875,
+   "equity": 0.8953335015551739,
+   "gemini": null,
+   "final": 0.875,
+   "x": null,
+   "wspec": {
+    "kind": "equity",
+    "asset": "AAPL",
+    "atype": "stock",
+    "mode": "above",
+    "lo": 340.0,
+    "hi": null,
+    "end_ts": 1796677200.0,
+    "date": "2026-12-07",
+    "src": "",
+    "spot": 345.87,
+    "n_days": 1.0,
+    "sigma_d": 0.01481,
+    "px_source": "yahoo"
+   }
+  },
+  "6618794": {
+   "ts": 1796504450.526539,
+   "p_mkt": 0.1075,
+   "stat": 0.07767867369858365,
+   "ml": 0.02846912705314211,
+   "gemini": 0.05,
+   "final": 0.09467128370937092,
+   "x": {
+    "logit_p": -2.116535666086077,
+    "chg_1d": 0.0535,
+    "chg_7d": -0.15750000000000003,
+    "std_7d": 0.06218431105236037,
+    "log_days": 1.1389897462930854
+   },
+   "wspec": null
   }
  },
  "cooldown": {
@@ -11868,6 +11907,12 @@
   {
    "date": "2026-12-05",
    "equity": 4727.46,
+   "cash": 4407.23,
+   "open": 4
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 4729.31,
    "cash": 4407.23,
    "open": 4
   },
@@ -17385,6 +17430,18 @@
    "p": 0.15,
    "conf": "low",
    "q": "Will Elon Musk post 320-339 tweets from December 1 to December 8, 2026?"
+  },
+  "6618794": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "low",
+   "q": "Will Kevin Davis win the 2026 Brantford\u2014Brant South by-election?"
+  },
+  "7581272": {
+   "date": "2026-12-05",
+   "p": 0.05,
+   "conf": "medium",
+   "q": "Will Bitcoin dip to $40,000 November 30-December 6?"
   }
  },
  "model_info": {
