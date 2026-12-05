@@ -58223,6 +58223,69 @@
     "intraday": true,
     "obs_max_c": 33.0
    }
+  },
+  "7529162": {
+   "ts": 1796432449.3257,
+   "p_mkt": 0.94,
+   "weather": 0.9425182365528608,
+   "gemini": null,
+   "final": 0.940766124930984,
+   "x": null,
+   "wspec": {
+    "city": "seattle",
+    "icao": "KSEA",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 46,
+    "hi": 47,
+    "mu_c": 8.200000000000001,
+    "lead": 0,
+    "sigma_c": 0.4323877768251631,
+    "intraday": true,
+    "obs_max_c": 8.3
+   }
+  },
+  "7529183": {
+   "ts": 1796432449.3257,
+   "p_mkt": 0.9965,
+   "weather": 0.995,
+   "gemini": null,
+   "final": 0.9961045063492029,
+   "x": null,
+   "wspec": {
+    "city": "los angeles",
+    "icao": "KLAX",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 64,
+    "hi": 65,
+    "mu_c": 18.166666666666668,
+    "lead": 0,
+    "sigma_c": 0.43238563809350683,
+    "intraday": true,
+    "obs_max_c": 18.3
+   }
+  },
+  "7529184": {
+   "ts": 1796432449.3257,
+   "p_mkt": 0.0015,
+   "weather": 0.005,
+   "gemini": null,
+   "final": 0.0021534167388035015,
+   "x": null,
+   "wspec": {
+    "city": "los angeles",
+    "icao": "KLAX",
+    "unit": "F",
+    "date": "2026-12-04",
+    "lo": 66,
+    "hi": 67,
+    "mu_c": 18.166666666666668,
+    "lead": 0,
+    "sigma_c": 0.4323856375990091,
+    "intraday": true,
+    "obs_max_c": 18.3
+   }
   }
  },
  "cooldown": {
@@ -58746,6 +58809,12 @@
   },
   {
    "date": "2026-12-04",
+   "equity": 4831.5,
+   "cash": 4737.74,
+   "open": 12
+  },
+  {
+   "date": "2026-12-05",
    "equity": 4831.5,
    "cash": 4737.74,
    "open": 12
