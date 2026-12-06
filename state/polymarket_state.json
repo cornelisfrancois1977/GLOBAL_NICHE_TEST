@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.229,
+   "mark": 0.23,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.23599999999999988,
-   "mark": 0.752,
+   "mark": 0.773,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42677407360531827,
    "edge": 0.17177407360531827,
-   "mark": 0.17,
+   "mark": 0.19,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-05",
    "p_final": 0.15,
    "edge": 0.07499999999999996,
-   "mark": 0.76,
+   "mark": 0.78,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-05",
    "p_final": 0.029260826359283506,
    "edge": 0.06073917364071646,
-   "mark": 0.858,
+   "mark": 0.857,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-06",
    "p_final": 0.05,
    "edge": 0.12299999999999989,
-   "mark": 0.869,
+   "mark": 0.901,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -12405,6 +12405,32 @@
    "wspec": null,
    "ask": 0.051,
    "bid": 0.05
+  },
+  "7580433": {
+   "ts": 1796526044.567916,
+   "p_mkt": 0.0385,
+   "crypto": 0.010976885609099263,
+   "gemini": null,
+   "final": 0.038500000000000006,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1800.0,
+    "hi": 1900.0,
+    "strike": null,
+    "end_ts": 1797008400.0,
+    "date": "2026-12-11",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1367.01,
+    "tau_h": 133.98,
+    "vol_ann": 1.133,
+    "iv_ann": 0.921
+   },
+   "ask": 0.067,
+   "bid": 0.01
   }
  },
  "cooldown": {
@@ -13160,6 +13186,12 @@
   {
    "date": "2026-12-06",
    "equity": 4734.3,
+   "cash": 4324.48,
+   "open": 13
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 4735.92,
    "cash": 4324.48,
    "open": 13
   }
@@ -19786,7 +19818,7 @@
    }
   },
   "2026-12-06": {
-   "equity": 4734.3,
+   "equity": 4735.92,
    "skill": {
     "stat": null,
     "ml": null,
