@@ -2083,9 +2083,10 @@ def selftest():
     # comparaison live brut/ML à la résolution (aucun fichier écrit en dry-run)
     sl_ = {"eval": {}, "pending_eval": {"w9": {"p_mkt": 0.5, "weather": 0.8, "weather_raw": 0.9, "weather_ml": 0.7, "final": 0.6,
                                               "wspec": {**wsp_, "icao": "KLGA"}}}}
+    _fam_sz0 = os.path.getsize(FAM_ML_FILE) if os.path.exists(FAM_ML_FILE) else None   # le fichier peut exister (versionné): on vérifie qu'il ne change pas
     evaluate_snapshot(sl_, "w9", "YES")
     assert sl_["fam_live"]["weather"] == [[0.01, 0.09, 0.25]] and sl_["eval"]["weather_raw"] == [[0.01, 0.25]]
-    assert not os.path.exists(FAM_ML_FILE) or DRY_RUN is False
+    assert (os.path.getsize(FAM_ML_FILE) if os.path.exists(FAM_ML_FILE) else None) == _fam_sz0 or DRY_RUN is False
     # contexte d'audit: vérifications de cohérence pour Gemini
     mk_ = {"q": "q", "desc": "d", "p": 0.4, "spread": 0.02, "liq": 1000.0, "days_left": 1.0, "event": "E"}
     qc_ = audit_context({"positions": {"a": {"event": "Z", "family": "weather"}}}, mk_, ("NO", 0.6, 0.8, 0.2), 5.0,
