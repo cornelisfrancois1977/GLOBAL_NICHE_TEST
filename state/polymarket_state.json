@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.23,
+   "mark": 0.229,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.87,
+   "mark": 0.88,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.23599999999999988,
-   "mark": 0.827,
+   "mark": 0.8160000000000001,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42677407360531827,
    "edge": 0.17177407360531827,
-   "mark": 0.19,
+   "mark": 0.17,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-05",
    "p_final": 0.029260826359283506,
    "edge": 0.06073917364071646,
-   "mark": 0.857,
+   "mark": 0.86,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-06",
    "p_final": 0.05,
    "edge": 0.12299999999999989,
-   "mark": 0.925,
+   "mark": 0.897,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -12712,6 +12712,12 @@
    "equity": 4737.04,
    "cash": 4324.48,
    "open": 13
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 4736.98,
+   "cash": 4324.48,
+   "open": 13
   }
  ],
  "eval": {
@@ -19364,7 +19370,7 @@
    }
   },
   "2026-12-06": {
-   "equity": 4737.04,
+   "equity": 4736.98,
    "skill": {
     "stat": null,
     "ml": null,
