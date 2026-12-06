@@ -1216,7 +1216,8 @@ def score_weather(mk, spec, state, fc_cache):
     if icao not in fc_cache:
         fc_cache[icao] = wm.fetch_forecast(http_get, icao)
     fc = fc_cache[icao]
-    cal = wm.calibration(state.get("weather_cal", {}).get(icao, []))
+    lead_est = (datetime.fromisoformat(spec["date"]).date() - datetime.fromisoformat(fc["today"]).date()).days if fc and fc.get("today") else None
+    cal = wm.calibration(state.get("weather_cal", {}).get(icao, []), lead=lead_est)
     r = wm.weather_prob(spec, fc, cal)
     if r is None:
         return None
