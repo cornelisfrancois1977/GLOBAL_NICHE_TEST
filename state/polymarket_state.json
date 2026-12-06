@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.171,
+   "mark": 0.176,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -9550,6 +9550,12 @@
    "equity": 4742.4,
    "cash": 4324.48,
    "open": 13
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 4743.36,
+   "cash": 4324.48,
+   "open": 13
   }
  ],
  "eval": {
@@ -16618,7 +16624,7 @@
    }
   },
   "2026-12-06": {
-   "equity": 4742.4,
+   "equity": 4743.36,
    "skill": {
     "stat": null,
     "ml": null,
