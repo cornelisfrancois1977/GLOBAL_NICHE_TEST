@@ -1,27 +1,5 @@
 """
 ML correcteur pour les familles spécialisées (météo, crypto, actions): apprend sur les marchés RÉSOLUS puis AGIT.
-
-Principe: chaque famille a un modèle déterministe (prévision météo, loi de prix...) qui donne p_raw. Une régression logistique
-(un modèle par famille) apprend, sur les résolutions réelles, à recalibrer cette probabilité en regardant aussi le prix du marché
-et quelques variables propres à la famille (horizon, volatilité, distance du seuil en écarts-types, ...):
-    y ~ logit^-1( a*logit(p_raw) + b*logit(p_marché) + c . features + d )
-Elle peut donc apprendre que le modèle est trop confiant (a < 1), qu'il faut davantage suivre le prix (b grand), ou qu'il
-se trompe sur un type de tranche.
-
-Quand le ML AGIT (tous les critères, sinon p_raw reste utilisé et le ML tourne seulement dans l'ombre):
-  1. assez de données: >= MIN_ROWS marchés résolus répartis sur >= MIN_DATES dates d'échéance;
-  2. validation hors échantillon par fenêtre extensible SUR LES DATES (aucune date à cheval entre apprentissage et test):
-     Brier(ML) < Brier(p_raw) * (1 - MIN_REL_GAIN);
-  3. coupe-circuit LIVE: sur les LIVE_WINDOW derniers marchés où les deux prédictions existaient (même en mode ombre), le ML ne
-     doit pas être pire que p_raw (tolérance LIVE_TOL).
-Quand il agit, la probabilité utilisée est mélangée en espace logit: z = z_raw + ACT_SHARE * (z_ml - z_raw). Elle passe ensuite par
-les mêmes poids de famille, garde-fous, audit Gemini et sizing que d'habitude: le ML n'a aucun accès direct aux mises.
-
-Limites connues (à lire avant d'interpréter les résultats):
- - Les tranches d'un même événement (11 tranches météo, plusieurs strikes crypto d'un même jour) sont corrélées: la validation
-   est donc faite par date, mais 150 lignes ne valent pas 150 observations indépendantes. Les seuils par défaut sont prudents.
- - Le ML n'apprend que sur les marchés pour lesquels l'agent a pris un instantané: pas d'historique antérieur à son lancement.
- - Il corrige une probabilité, pas une erreur de parsing (mauvaise station, unité...): c'est le rôle du veto Gemini.
 """
 import csv
 import math
@@ -38,7 +16,7 @@ LIVE_TOL = 1.02
 N_FEATS = 8
 COLS = ["kind", "mid", "date", "t_snap", "y", "p_raw", "p_mkt"] + [f"f{i}" for i in range(1, N_FEATS + 1)]
 FEATURE_NAMES = {
-    "weather": ["lead_days", "intraday", "sigma_c", "open_band", "dist_sigma", "abs_dist_sigma"],
+    "weather": ["lead_days", "intraday", "sigma_c", "open_band", "dist_sigma", "abs_dist_sigma", "obs_gap_c", "ens_spread_c"],
     "crypto": ["ln_tau_h", "vol_ann", "has_iv", "is_between", "is_touch", "dist_sigma"],
     "equity": ["n_days", "sigma_d", "is_stock", "is_between", "dist_sigma"],
 }
@@ -79,9 +57,13 @@ def feats(kind, ws):
             else:
                 c = conv(hi + 0.5)
             sig = max(float(ws["sigma_c"]), 0.3)
-            d = (c - float(ws["mu_c"])) / sig
-            return [float(ws["lead"]), 1.0 if ws.get("intraday") else 0.0, sig, 1.0 if (lo is None or hi is None) else 0.0,
-                    d, abs(d)]
+            mu_c = float(ws["mu_c"])
+            d = (c - mu_c) / sig
+            intraday = 1.0 if ws.get("intraday") else 0.0
+            obs_gap = (float(ws["obs_max_c"]) - mu_c) if (ws.get("intraday") and ws.get("obs_max_c") is not None) else 0.0
+            ens_spread = float(ws.get("spread_c") or 0.0)
+            return [float(ws["lead"]), intraday, sig, 1.0 if (lo is None or hi is None) else 0.0,
+                    d, abs(d), obs_gap, ens_spread]
         if kind == "crypto":
             S, tau, vol = float(ws["spot"]), float(ws["tau_h"]), float(ws["vol_ann"])
             K = _strike(ws)
@@ -134,6 +116,11 @@ def load_rows(path):
     if not os.path.exists(path):
         return None
     df = pd.read_csv(path)
+    for col in [f"f{i + 1}" for i in range(N_FEATS)]:
+        if col not in df.columns:
+            df[col] = 0.0
+        else:
+            df[col] = df[col].fillna(0.0)
     return df.dropna(subset=["kind", "date", "y", "p_raw", "p_mkt"]) if len(df) else None
 
 
@@ -156,8 +143,7 @@ def _brier(y, p):
 
 
 def fit(kind, df):
-    """Apprend et valide le correcteur d'une famille. Retourne un dict (jamais d'exception):
-    {'model', 'n', 'n_dates', 'b_raw', 'b_ml', 'b_mkt', 'oof_ok', 'reason'}."""
+    """Apprend et valide le correcteur d'une famille. Retourne un dict (jamais d'exception)."""
     out = {"model": None, "n": 0, "n_dates": 0, "b_raw": None, "b_ml": None, "b_mkt": None, "oof_ok": False, "reason": ""}
     if df is None:
         out["reason"] = "aucune donnée"
@@ -175,7 +161,6 @@ def fit(kind, df):
         return out
     d["date"] = d["date"].astype(str)
     X, y = _X(d, kind), d["y"].astype(int).values
-    # fenêtre extensible sur les dates: 5 blocs de dates, test sur les blocs 1..4
     chunks = np.array_split(np.array(dates), 5)
     pr, pm, pk, yy = [], [], [], []
     for i in range(1, 5):
@@ -194,9 +179,9 @@ def fit(kind, df):
     yy = np.concatenate(yy)
     out["b_ml"], out["b_raw"], out["b_mkt"] = (_brier(yy, np.concatenate(pr)), _brier(yy, np.concatenate(pm)),
                                                 _brier(yy, np.concatenate(pk)))
-    out["oof_ok"] = out["b_ml"] < out["b_raw"] * (1.0 - MIN_REL_GAIN)
+    out["oof_ok"] = bool(out["b_ml"] < out["b_raw"] * (1.0 - MIN_REL_GAIN) and out["b_ml"] < out["b_mkt"])
     out["model"] = _new_model().fit(X, y)
-    out["reason"] = "validé hors échantillon" if out["oof_ok"] else "ML pas meilleur que le modèle brut hors échantillon"
+    out["reason"] = "validé hors échantillon" if out["oof_ok"] else "ML pas meilleur que brut + prix hors échantillon"
     return out
 
 
@@ -255,10 +240,12 @@ def summary(fits):
 def selftest():
     import tempfile
     rng = np.random.default_rng(11)
-    ws = {"unit": "C", "lo": 12, "hi": 12, "mu_c": 10.5, "sigma_c": 1.5, "lead": 1, "intraday": False}
+    ws = {"unit": "C", "lo": 12, "hi": 12, "mu_c": 10.5, "sigma_c": 1.5, "lead": 1, "intraday": False, "spread_c": 0.4}
     f = feats("weather", ws)
-    assert len(f) == 6 and abs(f[4] - 1.0) < 1e-9 and f[3] == 0.0                              # (12-10.5)/1.5 = 1
-    assert feats("weather", {**ws, "unit": "F", "lo": 54, "hi": 55})[4] < 1.5                    # °F converti
+    assert len(f) == 8 and abs(f[4] - 1.0) < 1e-9 and f[3] == 0.0 and f[6] == 0.0 and abs(f[7] - 0.4) < 1e-9
+    f_in = feats("weather", {**ws, "intraday": True, "obs_max_c": 11.2})
+    assert abs(f_in[6] - 0.7) < 1e-9
+    assert feats("weather", {**ws, "unit": "F", "lo": 54, "hi": 55})[4] < 1.5
     assert feats("weather", {**ws, "hi": None})[3] == 1.0 and feats("weather", {"unit": "C"}) is None
     fc = feats("crypto", {"spot": 90000, "tau_h": 24, "vol_ann": 0.5, "mode": "above", "lo": 95000, "iv_ann": 0.5})
     assert len(fc) == 6 and fc[5] > 0 and fc[2] == 1.0 and fc[3] == 0.0
@@ -277,27 +264,29 @@ def selftest():
         rows.append(r)
     assert row_from_snapshot("weather", "x", {"wspec": None, "p_mkt": 0.5, "weather": 0.5}, 1) is None
     assert row_from_snapshot("weather", "x", {"wspec": {"unit": "C"}, "p_mkt": 0.5, "weather": 0.5}, 1) is None
+
     with tempfile.TemporaryDirectory() as td:
         path = os.path.join(td, "sub", "train_fam.csv")
         append_rows(rows[:240], path)
         append_rows(rows[240:], path)
-        append_rows(rows, path, dry=True)                                                      # dry-run: n'écrit rien
+        append_rows(rows, path, dry=True)
         df = load_rows(path)
         assert len(df) == 480 and list(df.columns) == COLS
         small = fit("weather", df.iloc[:60])
         assert small["model"] is None and "insuffisantes" in small["reason"]
-        assert fit("crypto", df)["model"] is None                                              # aucune ligne crypto
+        assert fit("crypto", df)["model"] is None
         r = fit("weather", df)
         assert r["model"] is not None and r["n"] == 480 and r["n_dates"] == 20
-        assert r["b_ml"] < r["b_raw"] and r["oof_ok"], r                                      # le ML corrige la sur-confiance
+        assert r["b_ml"] < r["b_raw"] and r["oof_ok"], r
         res = fit_all(path, {})
         assert res["weather"]["active"] and not res["crypto"]["active"] and not res["equity"]["active"]
         assert summary(res)["weather"]["active"] is True
-        p_ml = predict(res["weather"], "weather", rows[0] and {**ws, "mu_c": 10.0}, 0.99, 0.5)
-        assert p_ml is not None and p_ml < 0.99                                                 # ramène la confiance excessive
+        p_ml = predict(res["weather"], "weather", {**ws, "mu_c": 10.0}, 0.99, 0.5)
+        assert p_ml is not None and p_ml < 0.99
         assert predict(None, "weather", ws, 0.5, 0.5) is None and predict(res["weather"], "weather", {"unit": "C"}, 0.5, 0.5) is None
+
         # un modèle brut déjà calibré: le ML ne doit pas s'activer
-        rows_n = [dict(r_, y=int(rng.random() < r_["p_raw"])) for r_ in rows]                           # modèle brut déjà calibré
+        rows_n = [dict(r_, y=int(rng.random() < r_["p_raw"])) for r_ in rows]
         pn = os.path.join(td, "noise.csv")
         append_rows(rows_n, pn)
         assert not fit("weather", load_rows(pn))["oof_ok"]
@@ -310,10 +299,10 @@ def selftest():
 
     # coupe-circuit live
     st = {"fam_live": {"weather": [[0.20, 0.10, 0.2]] * LIVE_WINDOW}}
-    assert live_ok(st, "weather")                                                              # ML meilleur
+    assert live_ok(st, "weather")
     st = {"fam_live": {"weather": [[0.10, 0.20, 0.2]] * LIVE_WINDOW}}
     assert not live_ok(st, "weather") and live_ok(st, "crypto")
-    assert live_ok({"fam_live": {"weather": [[0.10, 0.90, 0.2]] * (LIVE_WINDOW - 1)}}, "weather")   # pas assez de recul
+    assert live_ok({"fam_live": {"weather": [[0.10, 0.90, 0.2]] * (LIVE_WINDOW - 1)}}, "weather")
     print("family_ml selftest OK")
 
 
