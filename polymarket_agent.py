@@ -108,7 +108,7 @@ SIM_MIN_ROI = 0.03             # ROI contrefactuel minimal pour déclarer une ce
 SIM_MIN_T = 1.0                # et t-stat minimal (les tranches d'un même événement sont corrélées: rester prudent)
 EXPLORE_ENABLED = os.environ.get("EXPLORE_BETS", "1") == "1"
 EXPLORE_FRAC = float(os.environ.get("EXPLORE_FRAC", "0.002"))   # mise = 0.2% de l'equity (min MIN_BET)
-EXPLORE_EDGE_MIN = 0.06        # seuil tant que la cellule (source, seuil) n'est pas prouvée par SIM
+EXPLORE_EDGE_MIN = 0.14        # seuil tant que la cellule (source, seuil) n'est pas prouvée par SIM
 EXPLORE_EDGE_MAX = 0.25        # au-delà: probable erreur de données, pas un edge
 EXPLORE_MAX_OPEN = 12
 EXPLORE_MAX_NEW = 4            # par cycle
@@ -151,7 +151,7 @@ WEATHER_MIN_LIQ = 50.0        # les tranches météo sont peu profondes: seuil b
 WEATHER_MAX_SPREAD = 0.12
 WEATHER_EXPLORE_W = float(os.environ.get("WEATHER_EXPLORE_W", "0.45"))   # poids d'exploration (paper) avant d'avoir LIVE_MIN_N événements résolus
 W_WEATHER_MAX = 0.80
-WEATHER_MIN_Q = 0.10           # pas de pari sur une issue que le modèle juge < 10% (queues de loi normale peu fiables)
+WEATHER_MIN_Q = 0.25           # pas de pari sur une issue que le modèle juge < 10% (queues de loi normale peu fiables)
 METAR_ENABLED = os.environ.get("METAR", "1") == "1"     # marchés météo du jour même: tient compte du maximum déjà observé (METAR)
 
 # Crypto (marchés de prix BTC/ETH/SOL/XRP/DOGE) — OPT-IN: CRYPTO=1. Les marchés les plus arbitrés: poids bas au départ.
@@ -1082,7 +1082,7 @@ def evaluate_snapshot(state, mid, outcome):
         obs_c = wm.band_mid_c(ws)
         if obs_c is not None:
             cal = state.setdefault("weather_cal", {}).setdefault(ws["icao"], [])
-            cal.append([round(obs_c - ws["mu_c"], 3), round(wm.prior_sigma_c(ws["lead"]), 3)])
+            cal.append([round(obs_c - ws["mu_c"], 3), round(wm.prior_sigma_c(ws["lead"]), 3), int(ws["lead"])])
             state["weather_cal"][ws["icao"]] = cal[-60:]
     if ws:
         kind_ = ws.get("kind") or "weather"
