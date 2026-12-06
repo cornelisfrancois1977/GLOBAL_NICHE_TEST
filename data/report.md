@@ -1,15 +1,15 @@
-## Polymarket paper — 2026-12-06 03:01 UTC
+## Polymarket paper — 2026-12-06 04:01 UTC
 
-Equity $4,735.92 (départ $5,000, -5.3%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
+Equity $4,737.04 (départ $5,000, -5.3%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0129, 'logit': 0.0286, 'hgb': -0.0269} sur 250 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -72.6% (n=500) | crypto: -69.4% (n=308) | equity: n=4, trop tôt | final: -1.8% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
-**Météo:** poids 0% | 222 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.1/x0.88, ZGSZ -0.1/x0.91, VILK -0.1/x0.75, LFPB +0.2/x1.06, KLGA +0.3/x0.81, KHOU +0.4/x1.03, KSEA +0.1/x0.77, MPMG +0.3/x0.87, ZUCK +0.0/x0.95, MMMX +0.1/x0.80, EFHK +0.2/x0.77, KMIA +0.6/x0.89, CYYZ +0.2/x0.84, EPWA +0.3/x0.80, VHHH +0.3/x0.93, ZUUU -0.1/x1.12, LTAC +0.3/x0.98, LLBG +0.0/x0.93, KORD +0.1/x0.91, ZSQD +0.0/x0.90, LEMD -0.8/x1.22, FACT +0.1/x0.81, KAUS +0.2/x0.83, OPKC +0.4/x0.83, KLAX +0.1/x0.85, SAEZ +0.2/x0.94, RKSI +0.4/x0.87, EGLC +0.2/x0.78, EDDM -0.7/x0.90, UUWW +0.0/x0.89, KDAL +0.1/x0.91, NZWN +0.8/x1.08, KDEN -0.2/x0.92, KSFO +0.1/x0.85, EHAM -0.1/x0.77, OEJN +0.4/x0.82, LTFM -0.1/x0.82, ZHHH -0.0/x1.25, RKPK -0.1/x1.42, WMKK +0.2/x0.86, ZSPD +0.5/x1.07, KATL +0.1/x0.86, LIMC +0.5/x0.86, ZBAA +0.5/x1.00, SBGR -0.0/x0.78, ZGGG +0.4/x1.04, RCSS +0.7/x1.00, RPLL +0.2/x1.02, WSSS +0.6/x0.97
-**Météo skill par horizon:** lead 0: -46.9% (n=155) | mise autorisée aux horizons [0]
+**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -62.6% (n=500) | crypto: -69.4% (n=308) | equity: n=4, trop tôt | final: -1.8% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Météo:** poids 0% | 224 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.1/x0.88, ZGSZ -0.1/x0.91, VILK -0.1/x0.75, LFPB +0.2/x1.06, KLGA +0.3/x0.81, KHOU +0.4/x1.03, KSEA +0.1/x0.77, MPMG +0.3/x0.87, ZUCK +0.0/x0.95, MMMX +0.1/x0.80, EFHK +0.2/x0.77, KMIA +0.6/x0.89, CYYZ +0.2/x0.84, EPWA +0.3/x0.80, VHHH +0.3/x0.93, ZUUU -0.1/x1.12, LTAC +0.3/x0.98, LLBG +0.0/x0.93, KORD +0.1/x0.91, ZSQD +0.0/x0.90, LEMD -0.8/x1.22, FACT +0.1/x0.81, KAUS +0.2/x0.83, OPKC +0.4/x0.83, KLAX +0.1/x0.85, SAEZ +0.1/x0.97, RKSI +0.4/x0.87, EGLC +0.2/x0.78, EDDM -0.7/x0.90, UUWW +0.0/x0.89, KDAL +0.1/x0.91, NZWN +0.8/x1.08, KDEN -0.2/x0.92, KSFO +0.1/x0.85, EHAM -0.1/x0.77, OEJN +0.4/x0.82, LTFM -0.1/x0.82, ZHHH -0.0/x1.25, RKPK -0.1/x1.42, WMKK +0.2/x0.86, ZSPD +0.5/x1.07, KATL +0.1/x0.86, LIMC +0.5/x0.86, ZBAA +0.5/x1.00, SBGR -0.1/x0.77, ZGGG +0.4/x1.04, RCSS +0.7/x1.00, RPLL +0.2/x1.02, WSSS +0.6/x0.97
+**Météo skill par horizon:** lead 0: -46.9% (n=177) | mise autorisée aux horizons [0]
 **Paris génériques:** bloqués (ml/gemini sans skill LIVE prouvé)
-**ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (4614 marchés, 7 dates) | crypto: ombre (572 marchés, 6 dates) | equity: ombre (8 marchés, 1 dates)
+**ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (4636 marchés, 7 dates) | crypto: ombre (572 marchés, 6 dates) | equity: ombre (8 marchés, 1 dates)
 **Crypto:** poids 0% | 6 jours d'échéance résolus (preuve requise: 25)
 **Actions/indices:** poids 0% | 1 jours d'échéance résolus (preuve requise: 25)
 **Niche baserate:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 0%
@@ -54,12 +54,12 @@ Exploration ouverte: 9 paris, $82.75 exposés
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $98.26 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $93.49 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
 | Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $44.45 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $10.32 | 12-07 | exploration gemini edge +0.123 |
+| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $10.59 | 12-07 | exploration gemini edge +0.123 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.03 | 12-15 | exploration gemini edge +0.185 |
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.17 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $8.99 | 12-08 | exploration gemini edge +0.075 |
-| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $10.24 | 12-07 | exploration gemini edge +0.236 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $10.96 | 12-07 | exploration gemini edge +0.236 |
 | Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $8.91 | 12-07 | exploration ml edge +0.061 |
-| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.51 | 12-08 | exploration gemini edge +0.075 |
+| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.63 | 12-08 | exploration gemini edge +0.075 |
 | Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $5.27 | 12-07 | exploration equity edge +0.172 |
