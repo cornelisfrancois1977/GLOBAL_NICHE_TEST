@@ -41,6 +41,13 @@ class BotProfile:
     weather_signal_edge: float = 0.25    # edge à partir duquel un signal météo L0 entre dans la poche dédiée
     weather_signal_max_edge: float = 0.35   # au-delà: donnée aberrante, pas un signal (bot 1: 0.25)
     weather_signal_stake: float = 2.0
+    # quarantaine automatique d'une famille/poche qui perd (ACTIVE -> QUARANTINED -> PROBATION -> ACTIVE)
+    q_min_closed: int = 12               # clos (fenêtre récente) avant de juger
+    q_min_roi: float = -0.20             # ROI réalisé sous ce seuil => quarantaine
+    q_max_loss_frac: float = 0.04        # perte cumulée > 4% de l'equity de départ => quarantaine
+    q_hours: float = 48.0                # durée d'exclusion (les règlements sont lents: 6 h ne laisse rien changer)
+    q_probation_trials: int = 5          # paris clos sous probation avant réintégration
+    q_probation_stake: float = 2.0       # mise plafonnée sous probation
 
 
 BOT_1_PROFILE = BotProfile("bot1_weather_generic", 1000.0, weather_signal_edge=0.12, weather_signal_max_edge=0.25)
@@ -235,6 +242,238 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
 
 
 # ---------------------------------------------------------------------------
+# 4b. Quarantaine automatique (état persisté dans state["quarantine"])
+# ---------------------------------------------------------------------------
+
+
+def _recent_family_stats(state: dict, key: str, since_ts: float, window: int = 30):
+    cs = [c for c in state.get("closed", []) if c.get("family") == key and c.get("ts", 0) > since_ts][-window:]
+    stake = sum(c.get("cost", 0.0) for c in cs)
+    pnl = sum(c.get("pnl", 0.0) for c in cs)
+    return len(cs), pnl, (pnl / stake if stake > 1e-9 else 0.0)
+
+
+def quarantine_gate(state: dict, key: str, profile: BotProfile, now: float):
+    """(autorisé, plafond_de_mise ou None, raison). Ne bloque QUE les mises réelles: le labo contrefactuel continue,
+    sinon une famille exclue ne pourrait jamais prouver qu'elle mérite de revenir."""
+    q = state.get("quarantine", {}).get(key)
+    if not q:
+        return True, None, ""
+    if q["status"] == "QUARANTINED":
+        if now < q["until"]:
+            return False, None, f"QUARANTAINE {key} ({max(1, int((q['until'] - now) / 60))} min)"
+        q.update(status="PROBATION", left=profile.q_probation_trials, since=now)
+        print(f"[QUARANTINE-EXIT] {key} -> PROBATION ({profile.q_probation_trials} paris, mise <= ${profile.q_probation_stake:.2f})")
+    return True, profile.q_probation_stake, f"PROBATION {key}"
+
+
+def quarantine_update(state: dict, closed_rec: dict, profile: BotProfile, now: float, equity0: float) -> None:
+    """À appeler après chaque clôture. Ne regarde que les paris clos APRÈS la dernière libération (pas de rechute sur l'ancien)."""
+    key = closed_rec.get("family")
+    if not key:
+        return
+    qs = state.setdefault("quarantine", {})
+    q = qs.get(key)
+    since = q["since"] if q and "since" in q else 0.0
+    n, pnl, roi = _recent_family_stats(state, key, since)
+    if q and q["status"] == "PROBATION":
+        q["left"] = q.get("left", 0) - 1
+        if q["left"] <= 0 and roi >= profile.q_min_roi:
+            del qs[key]
+            print(f"[PROBATION-PASS] {key} réintégré (ROI {roi:+.1%} sur {n}).")
+            return
+    reasons = []
+    if n >= profile.q_min_closed and roi < profile.q_min_roi:
+        reasons.append(f"ROI {roi:+.1%} < {profile.q_min_roi:+.0%} sur {n} clos")
+    if pnl < -profile.q_max_loss_frac * equity0:
+        reasons.append(f"perte ${pnl:+.2f} > {profile.q_max_loss_frac:.0%} du capital")
+    if reasons:
+        qs[key] = {"status": "QUARANTINED", "until": now + profile.q_hours * 3600.0, "since": now, "why": "; ".join(reasons)}
+        print(f"[QUARANTINE-ON] {key}: {'; '.join(reasons)} -> exclu {profile.q_hours:.0f} h")
+
+
+def quarantine_report(state: dict, now: float) -> list:
+    qs = state.get("quarantine", {})
+    if not qs:
+        return []
+    out = ["", "**Quarantaine:** famille/poche exclue après des pertes (le labo contrefactuel continue de tourner)", "",
+           "| Poche | État | Détail |", "|---|---|---|"]
+    for k, q in sorted(qs.items()):
+        det = (f"encore {max(1, int((q['until'] - now) / 60))} min — {q.get('why', '')}" if q["status"] == "QUARANTINED"
+               else f"{q.get('left', 0)} paris restants, mise <= ${BOT_2_PROFILE.q_probation_stake:.0f}")
+        out.append(f"| {k} | {q['status']} | {det} |")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# 4c. Laboratoire de niches: où le bot gagne-t-il VRAIMENT ?
+#     Chaque pari contrefactuel résolu est rangé dans des cellules (source × dimension). Une cellule est une « niche »
+#     seulement si sa borne basse de ROI (corrigée du nombre de cellules testées) est > 0 ET si les deux moitiés
+#     chronologiques sont positives. Les cellules très négatives deviennent des « zones à éviter ».
+# ---------------------------------------------------------------------------
+
+NICHE_KEEP = 60          # dernières observations conservées par cellule (fenêtre glissante: suit aussi les changements de régime)
+NICHE_MIN_N = 15
+
+
+def _bucket(v, edges, labels):
+    if v is None:
+        return None
+    for e, lab in zip(edges, labels):
+        if v < e:
+            return lab
+    return labels[-1]
+
+
+def niche_features(side, cost, edge, liq=None, spread=None, dl=None, lead=None, intraday=False) -> dict:
+    """Dimensions de segmentation (identiques à l'enregistrement et à la décision)."""
+    return {
+        "side": side,
+        "px": _bucket(cost, (0.15, 0.30, 0.50, 0.70, 1.01), ("px<.15", "px.15-.30", "px.30-.50", "px.50-.70", "px>.70")),
+        "edge": _bucket(edge, (0.05, 0.08, 0.12, 0.25, 9.0), ("e<.05", "e.05-.08", "e.08-.12", "e.12-.25", "e>.25")),
+        "liq": _bucket(liq, (500, 2000, 10000, 1e12), ("liq<500", "liq<2k", "liq<10k", "liq>=10k")),
+        "spr": _bucket(spread, (0.01, 0.03, 0.06, 9.0), ("spr<.01", "spr<.03", "spr<.06", "spr>=.06")),
+        "dl": _bucket(dl, (1, 3, 7, 30, 1e9), ("dl<1j", "dl<3j", "dl<7j", "dl<30j", "dl>=30j")),
+        "lead": None if lead is None else f"L{min(int(lead), 3)}",
+        "intra": "metar" if intraday else None,
+    }
+
+
+def candidate_features(src: str, si, mk: dict, wspec: Optional[dict]) -> dict:
+    """Dimensions d'un candidat à l'entrée. si = (côté, prix payé, proba côté, edge); mk = marché de l'agent."""
+    w = wspec if src == "weather" else None
+    return niche_features(si[0], si[1], si[3], mk.get("liq"), mk.get("spread"), mk.get("days_left", mk.get("dl")),   # marché (days_left) ou snapshot (dl)
+                          (w or {}).get("lead"), bool(w and w.get("intraday")))
+
+
+def cell_keys(src: str, wspec: Optional[dict]) -> list:
+    """Mêmes clés que le labo contrefactuel (source + horizon météo + intraday)."""
+    keys = [src]
+    if src == "weather" and wspec and wspec.get("lead") is not None:
+        keys.append(f"weather_L{min(int(wspec['lead']), 3)}")
+        if wspec.get("intraday"):
+            keys.append("weather_intraday")
+    return keys
+
+
+def _cells_for(keys, feats) -> list:
+    cells = []
+    for k in keys:
+        for dim, b in feats.items():
+            if b is not None:
+                cells.append(f"{k}|{b}")
+        if feats.get("side") and feats.get("px"):
+            cells.append(f"{k}|{feats['side']}&{feats['px']}")          # paire côté × prix (les « longshots » vs favoris)
+    return cells
+
+
+def niche_record(state: dict, keys, feats: dict, ret: float, event=None) -> None:
+    """Enregistre le rendement par $ (contrefactuel, au prix d'achat) dans chaque cellule. Un seul pari par (cellule, événement):
+    les tranches d'un même événement sont corrélées et gonfleraient artificiellement n."""
+    lab = state.setdefault("niche_lab", {})
+    ev = (hash(str(event)) % 1_000_003) if event is not None else None
+    for cell in _cells_for(keys, feats):
+        d = lab.setdefault(cell, {"r": [], "e": []})
+        if ev is not None and ev in d["e"]:
+            continue
+        d["r"].append(int(round(ret * 100)))
+        d["e"].append(ev if ev is not None else 0)
+        if len(d["r"]) > NICHE_KEEP:
+            d["r"], d["e"] = d["r"][-NICHE_KEEP:], d["e"][-NICHE_KEEP:]
+
+
+def _cell_stats(r: list):
+    n = len(r)
+    xs = [v / 100.0 for v in r]
+    mean = sum(xs) / n
+    var = sum((x - mean) ** 2 for x in xs) / (n - 1) if n > 1 else 0.0
+    se = (var / n) ** 0.5
+    h = n // 2
+    m1, m2 = sum(xs[:h]) / max(1, h), sum(xs[h:]) / max(1, n - h)
+    return n, mean, se, m1, m2
+
+
+def discover_niches(state: dict, min_n: int = NICHE_MIN_N) -> dict:
+    """{'niches': [...], 'anti': [...], 'n_cells': int}. Seuil de confiance corrigé du nombre de cellules évaluées (Bonferroni, unilatéral 5%)."""
+    from statistics import NormalDist
+    lab = state.get("niche_lab", {})
+    eligible = {c: d for c, d in lab.items() if len(d["r"]) >= min_n}
+    m = max(1, len(eligible))
+    z = NormalDist().inv_cdf(1.0 - 0.05 / m)
+    niches, anti = [], []
+    for cell, d in eligible.items():
+        n, mean, se, m1, m2 = _cell_stats(d["r"])
+        lcb, ucb = mean - z * se, mean + z * se
+        row = {"cell": cell, "n": n, "roi": mean, "lcb": lcb, "t": (mean / se if se > 0 else None), "h1": m1, "h2": m2,
+               "win": sum(1 for v in d["r"] if v > 0) / n}
+        if mean > 0 and m1 > 0 and m2 > 0:
+            if n >= 30 and lcb > 0:
+                row["status"] = "CONFIRMÉE"
+                niches.append(row)
+            elif row["t"] is not None and row["t"] >= 1.5 and mean >= 0.10:
+                row["status"] = "CANDIDATE"
+                niches.append(row)
+        if n >= 20 and ucb < 0 and mean <= -0.15:
+            anti.append({**row, "status": "À ÉVITER"})
+    niches.sort(key=lambda r: (r["status"] != "CONFIRMÉE", -r["lcb"]))
+    anti.sort(key=lambda r: r["roi"])
+    return {"niches": niches, "anti": anti, "n_cells": len(eligible), "z": z}
+
+
+def _match(cells: set, found: Iterable[dict]) -> bool:
+    return any(r["cell"] in cells for r in found)
+
+
+def niche_priority(state: dict, src: str, wspec, feats: dict, found: Optional[dict] = None) -> int:
+    """2 = cellule CONFIRMÉE, 1 = CANDIDATE, 0 sinon (sert à ordonner l'exploration, jamais à relever une mise)."""
+    found = found or discover_niches(state)
+    cells = set(_cells_for(cell_keys(src, wspec), feats))
+    if any(r["cell"] in cells and r["status"] == "CONFIRMÉE" for r in found["niches"]):
+        return 2
+    return 1 if any(r["cell"] in cells for r in found["niches"]) else 0
+
+
+def in_anti_niche(state: dict, src: str, wspec, feats: dict, found: Optional[dict] = None) -> Optional[str]:
+    """Cellule « à éviter » touchée par ce candidat (str) sinon None. Ne s'applique qu'à l'exploration."""
+    found = found or discover_niches(state)
+    cells = set(_cells_for(cell_keys(src, wspec), feats))
+    for r in found["anti"]:
+        if r["cell"] in cells:
+            return f"{r['cell']} (ROI {r['roi']:+.0%}, n={r['n']})"
+    return None
+
+
+def niche_report(state: dict, top: int = 8) -> list:
+    """Lignes Markdown: niches détectées, zones à éviter, et edge prédit vs ROI réalisé par famille (paris réels)."""
+    found = discover_niches(state)
+    out = ["", f"**Niches détectées** (labo contrefactuel, {found['n_cells']} cellules évaluées; ROI par $ au prix d'achat; "
+           f"confiance corrigée des tests multiples z={found['z']:.2f}; 2 moitiés chronologiques positives requises)", ""]
+    if found["niches"]:
+        out += ["| Cellule | n | Réussite | ROI | Borne basse | 1re moitié | 2e moitié | Statut |", "|---|---|---|---|---|---|---|---|"]
+        for r in found["niches"][:top]:
+            out.append(f"| {r['cell']} | {r['n']} | {r['win']:.0%} | {r['roi']:+.1%} | {r['lcb']:+.1%} | {r['h1']:+.1%} | {r['h2']:+.1%} | {r['status']} |")
+    else:
+        out.append("Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut ≥15 événements par cellule).")
+    if found["anti"]:
+        out += ["", "**Zones à éviter** (exploration bloquée):", "", "| Cellule | n | ROI | Statut |", "|---|---|---|---|"]
+        for r in found["anti"][:5]:
+            out.append(f"| {r['cell']} | {r['n']} | {r['roi']:+.1%} | {r['status']} |")
+    # edge prédit vs réalisé (paris réels clos)
+    fam = {}
+    for c in state.get("closed", []):
+        f = fam.setdefault(c.get("family", "generic"), {"n": 0, "e": 0.0, "pnl": 0.0, "cost": 0.0})
+        f["n"] += 1; f["e"] += c.get("edge") or 0.0; f["pnl"] += c.get("pnl", 0.0); f["cost"] += c.get("cost", 0.0)
+    rows = [(k, v) for k, v in sorted(fam.items()) if v["n"] >= 5 and v["cost"] > 0]
+    if rows:
+        out += ["", "**Edge prédit vs ROI réalisé** (paris réels; ratio < 0 = le modèle voit un avantage qui n'existe pas):", "",
+                "| Famille | n | Edge moyen prédit | ROI réalisé | Ratio |", "|---|---|---|---|---|"]
+        for k, v in rows:
+            pe, roi = v["e"] / v["n"], v["pnl"] / v["cost"]
+            out.append(f"| {k} | {v['n']} | {pe:+.1%} | {roi:+.1%} | {roi / pe if abs(pe) > 1e-9 else float('nan'):+.1f} |")
+    return out
+
+
+# ---------------------------------------------------------------------------
 # 5. Badge du rapport contrefactuel
 # ---------------------------------------------------------------------------
 
@@ -314,6 +553,40 @@ def selftest() -> None:
     assert sim_badge("weather_L0", "0.05", 8, 0.40, 1.2, False) == ""
     assert sim_badge("final", "0.05", 8, 0.40, 1.2, False) == "" and sim_badge("final", "0.08", 8, 0.40, 1.2, False).startswith("⚡")
     assert sim_badge("final", "0.03", 40, 0.05, 1.5, True) == "✔ VALIDÉ"
+    # Quarantaine
+    st = {"closed": [], "quarantine": {}}
+    P = BOT_2_PROFILE
+    for i in range(12):
+        st["closed"].append({"family": "explore_weather", "cost": 2.0, "pnl": -1.0, "ts": 1000.0 + i})
+        quarantine_update(st, st["closed"][-1], P, 1000.0 + i, 1000.0)
+    ok, cap, why = quarantine_gate(st, "explore_weather", P, 1100.0)
+    assert not ok and "QUARANTAINE" in why
+    assert quarantine_gate(st, "explore_crypto", P, 1100.0)[0]                      # les autres familles ne sont pas touchées
+    ok, cap, why = quarantine_gate(st, "explore_weather", P, 1100.0 + 49 * 3600)
+    assert ok and cap == P.q_probation_stake and st["quarantine"]["explore_weather"]["status"] == "PROBATION"
+    for i in range(5):                                                               # probation gagnante => réintégration
+        st["closed"].append({"family": "explore_weather", "cost": 2.0, "pnl": 1.0, "ts": 2e6 + i})
+        quarantine_update(st, st["closed"][-1], P, 2e6 + i, 1000.0)
+    assert "explore_weather" not in st["quarantine"]
+    # Niches: une cellule gagnante stable est confirmée, une cellule perdante est à éviter, un bruit n'est rien
+    import random
+    random.seed(7)
+    lab = {"niche_lab": {}}
+    for i in range(60):
+        win = random.random() < 0.62
+        niche_record(lab, ["weather", "weather_L0"], niche_features("YES", 0.40, 0.15, 1500, 0.02, 0.5, 0, True), (1 / 0.40 - 1) if win else -1.0, event=f"w{i}")
+        lose = random.random() < 0.08
+        niche_record(lab, ["crypto"], niche_features("NO", 0.20, 0.06, 300, 0.07, 20), (1 / 0.20 - 1) if lose else -1.0, event=f"c{i}")
+    niche_record(lab, ["weather"], niche_features("YES", 0.40, 0.15, 1500, 0.02, 0.5, 0, True), 1.0, event="w0")   # même événement: ignoré
+    assert len(lab["niche_lab"]["weather|px.30-.50"]["r"]) == 60 and "weather|dl<1j" in lab["niche_lab"]
+    f = discover_niches(lab)
+    assert any(r["cell"] == "weather_L0|metar" and r["status"] == "CONFIRMÉE" for r in f["niches"]), f["niches"][:3]
+    assert any(r["cell"] == "crypto|NO&px.15-.30" for r in f["anti"])
+    feats_w = niche_features("YES", 0.40, 0.15, 1500, 0.02, 0.5, 0, True)
+    assert niche_priority(lab, "weather", {"lead": 0, "intraday": True}, feats_w, f) == 2
+    assert in_anti_niche(lab, "crypto", None, niche_features("NO", 0.20, 0.06, 300, 0.07, 20), f)
+    assert in_anti_niche(lab, "weather", {"lead": 0}, feats_w, f) is None
+    assert any("Niches détectées" in l for l in niche_report(lab))
     print("shared_bot_rules: tous les tests passent.")
 
 

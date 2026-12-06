@@ -987,6 +987,7 @@ def close_position(state, mid, price, kind, outcome=None):
                             "ts": now_utc().timestamp(), "family": pos.get("family", "generic"), "entry": round(pos["entry_price"], 3),
                             "exit": round(price, 3), "srcs": pos.get("srcs"), "why": pos.get("why"), "outcome": outcome,
                             "comment": None})
+    sbr.quarantine_update(state, state["closed"][-1], PROFILE, now_utc().timestamp(), state.get("bankroll0", BANKROLL0))
     log_trade(kind, mid, pos["q"], pos["side"], pos["shares"], price, pnl=pnl)
     return pnl
 
@@ -1032,6 +1033,8 @@ def sim_record(state, snap, y):
                 d["w"] += int(win)
                 d["pnl"] += ret
                 d["sq"] += ret * ret
+        if edge >= SIM_EDGES[0]:                      # labo de niches: cellules (source × côté/prix/edge/liquidité/spread/échéance/horizon)
+            sbr.niche_record(state, keys, sbr.candidate_features(src, (side, cost, q, edge), snap, ws), ret, event=snap.get("ev"))
 
 
 def sim_stats(d):
@@ -1416,7 +1419,8 @@ def run_cycle():
                       "final": round(p_final, 4), "x": s["x"], "wspec": s.get("wspec")})
         if mid not in state["pending_eval"] and mid not in held:
             state["pending_eval"][mid] = {"ts": now_ts, "p_mkt": mk["p"], **srcs, "final": p_final, "x": s["x"],
-                                          "wspec": s.get("wspec"), "ask": mk["ask"], "bid": mk["bid"]}
+                                          "wspec": s.get("wspec"), "ask": mk["ask"], "bid": mk["bid"],
+                                          "liq": mk.get("liq"), "spread": mk.get("spread"), "dl": mk.get("days_left"), "ev": mk.get("event")}
     log_snapshots(snaps)
 
     # --- Sorties: on vend si la valeur estimée de la position est sous le prix de sortie moins une marge ---
@@ -1496,6 +1500,13 @@ def run_cycle():
         if corr_:
             print(f"[SKIP-CORR] {mk['q'][:60]} ({corr_})")
             continue
+        fam = fam_of(scored[mid].get("wspec")) if is_w else "generic"
+        q_ok, q_cap, q_why = sbr.quarantine_gate(state, fam, PROFILE, now_utc().timestamp())
+        if not q_ok:
+            print(f"[SKIP-QUARANTINE] {mk['q'][:60]} | {q_why}")
+            continue
+        if q_cap:
+            stake = min(stake, q_cap)
         wts = w_weights if is_w else weights
         srcs_m = {**scored[mid]["srcs"], "gemini": None if is_w else g.get(mid)}
         audit = {"verdict": "SKIP", "comment": ""}
@@ -1503,7 +1514,6 @@ def run_cycle():
             audits += 1
             audit = gemini_audit(audit_context(state, mk, si, stake, srcs_m, wts, scored[mid].get("wspec")))
             time.sleep(0.5)
-        fam = fam_of(scored[mid].get("wspec")) if is_w else "generic"
         if audit["verdict"] == "REJECT":
             journal(state, "veto", id=mid, q=mk["q"], side=si[0], stake=stake, price=round(si[1], 3), edge=round(si[3], 4),
                     comment=audit["comment"], family=fam)
@@ -1596,13 +1606,25 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
         if best:
             cands.append((best[0], mid, best[1], best[2], best[3], best[4], best[5]))
     opened = 0
-    for edge, mid, src, p, si, proven, wsig in sorted(cands, reverse=True):
+    niche_found = sbr.discover_niches(state)      # niches confirmées d'abord, puis edge décroissant
+    for edge, mid, src, p, si, proven, wsig in sorted(
+            cands, reverse=True,
+            key=lambda c: (sbr.niche_priority(state, c[2], scored[c[1]].get("wspec"), sbr.candidate_features(c[2], c[4], pool[c[1]], scored[c[1]].get("wspec")), niche_found), c[0])):
         if opened >= EXPLORE_MAX_NEW or len(open_x) + opened >= EXPLORE_MAX_OPEN:
             break
         mk = pool[mid]
         if any(q.get("event") == mk["event"] for q in state["positions"].values()):
             continue
+        _w = scored[mid].get("wspec")
+        anti = sbr.in_anti_niche(state, src, _w, sbr.candidate_features(src, si, mk, _w), niche_found)
+        if anti:
+            print(f"[SKIP-NICHE] {mk['q'][:60]} | zone à éviter: {anti}")
+            continue
+        q_ok, q_cap, _ = sbr.quarantine_gate(state, f"explore_{src}", PROFILE, now_utc().timestamp())
+        if not q_ok:
+            continue
         stake = sbr.explore_stake(PROFILE, equity, EXPLORE_MIN_BET, EXPLORE_FRAC, proven, wsig)
+        stake = min(stake, q_cap) if q_cap else stake
         stake = round(min(stake, state["cash"], 0.02 * mk["liq"]), 2)
         if stake < EXPLORE_MIN_BET or exp_x + stake > EXPLORE_MAX_FRAC * equity:
             continue
@@ -1705,6 +1727,8 @@ def _report_books_and_lab(state):
             n, wr, roi, t = sim_stats(sim[key])
             ok = n >= SIM_MIN_N and roi >= SIM_MIN_ROI and t is not None and t >= SIM_MIN_T
             out.append(f"| {name} | {thr} | {n} | {wr:.0%} | {roi:+.1%} | {'n/a' if t is None else format(t, '.1f')} | {sbr.sim_badge(name, thr, n, roi, t, ok, SIM_MIN_N, SIM_MIN_T)} |")
+    out += sbr.quarantine_report(state, now_utc().timestamp())
+    out += sbr.niche_report(state)
     return out
 
 
