@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-06 14:01 UTC
+## Polymarket paper — 2026-12-06 15:01 UTC
 
-Equity $4,748.77 (départ $5,000, -5.0%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
+Equity $4,753.79 (départ $5,000, -4.9%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -25,8 +25,8 @@ Exploration ouverte: 9 paris, $82.75 exposés
 | Source | Edge ≥ | n | Réussite | ROI | t | |
 |---|---|---|---|---|---|---|
 | final | 0.02 | 14 | 50% | +1.8% | 0.0 |  |
-| final | 0.03 | 12 | 58% | +18.7% | 0.4 | ⚡ SIGNAL (n=12/30, t=0.4/1.0) |
-| final | 0.05 | 8 | 50% | +32.0% | 0.4 | ⚡ SIGNAL (n=8/30, t=0.4/1.0) |
+| final | 0.03 | 12 | 58% | +18.7% | 0.4 |  |
+| final | 0.05 | 8 | 50% | +32.0% | 0.4 |  |
 | final | 0.08 | 5 | 40% | -37.0% | -0.9 |  |
 | final | 0.12 | 2 | 50% | -33.3% | -0.5 |  |
 | weather_L0 | 0.02 | 23 | 39% | -22.8% | -0.8 |  |
@@ -51,15 +51,15 @@ Exploration ouverte: 9 paris, $82.75 exposés
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
 | Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $94.64 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
-| Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $105.04 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
+| Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $103.91 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $95.95 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $42.71 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $10.92 | 12-07 | exploration gemini edge +0.123 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $40.20 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $11.14 | 12-07 | exploration gemini edge +0.123 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $10.02 | 12-15 | exploration gemini edge +0.185 |
-| Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.93 | 12-13 | exploration gemini edge +0.145 |
+| Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.05 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.55 | 12-08 | exploration gemini edge +0.075 |
-| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $12.39 | 12-07 | exploration gemini edge +0.236 |
-| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.48 | 12-07 | exploration ml edge +0.061 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $12.43 | 12-07 | exploration gemini edge +0.236 |
+| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.72 | 12-07 | exploration ml edge +0.061 |
 | Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.39 | 12-08 | exploration gemini edge +0.075 |
-| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $6.10 | 12-07 | exploration equity edge +0.172 |
+| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $14.14 | 12-07 | exploration equity edge +0.172 |
