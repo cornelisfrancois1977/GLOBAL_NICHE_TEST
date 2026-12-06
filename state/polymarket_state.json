@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.226,
+   "mark": 0.222,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -97,7 +97,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.18499999999999994,
-   "mark": 0.8200000000000001,
+   "mark": 0.81,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -157,7 +157,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42,
    "edge": 0.07500000000000007,
-   "mark": 0.5,
+   "mark": 0.51,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.23599999999999988,
-   "mark": 0.955,
+   "mark": 0.959,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-06",
    "p_final": 0.05,
    "edge": 0.12299999999999989,
-   "mark": 0.959,
+   "mark": 0.956,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -9888,6 +9888,12 @@
    "equity": 4750.27,
    "cash": 4324.48,
    "open": 13
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 4749.58,
+   "cash": 4324.48,
+   "open": 13
   }
  ],
  "eval": {
@@ -16723,7 +16729,7 @@
    }
   },
   "2026-12-06": {
-   "equity": 4750.27,
+   "equity": 4749.58,
    "skill": {
     "stat": null,
     "ml": null,
