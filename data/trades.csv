@@ -50,3 +50,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-05T22:01:25+00:00,open,7411777,"Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026?",NO,12.1935,0.775,,0.15,0.075
 2026-12-05T23:08:06+00:00,open,6618794,Will Kevin Davis win the 2026 Brantford—Brant South by-election?,NO,10.3956,0.91,,0.0293,0.0607
 2026-12-06T02:01:20+00:00,open,7468940,"Will Ethereum dip to $1,200 November 30-December 6?",NO,11.451,0.827,,0.05,0.123
+2026-12-06T23:15:25+00:00,open,7574830,S&P 500 (SPY) closes above $725 on December 7?,YES,3.9735,0.755,,0.995,0.24
