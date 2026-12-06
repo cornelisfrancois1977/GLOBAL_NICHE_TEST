@@ -15,7 +15,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -37,11 +39,11 @@ class BotProfile:
     max_explore_stake: float = 2.0       # plafond dur d'une mise d'exploration ($)
     max_asset_exposure_frac: float = 0.02   # 2% d'equity max cumulé par sous-jacent (BTC, ETH, NVDA...)
     weather_signal_edge: float = 0.25    # edge à partir duquel un signal météo L0 entre dans la poche dédiée
-    weather_signal_max_edge: float = 0.60   # au-delà: donnée aberrante, pas un signal
+    weather_signal_max_edge: float = 0.35   # au-delà: donnée aberrante, pas un signal (bot 1: 0.25)
     weather_signal_stake: float = 2.0
 
 
-BOT_1_PROFILE = BotProfile("bot1_weather_generic", 1000.0, weather_signal_edge=0.12)
+BOT_1_PROFILE = BotProfile("bot1_weather_generic", 1000.0, weather_signal_edge=0.12, weather_signal_max_edge=0.25)
 BOT_2_PROFILE = BotProfile("bot2_multifamily", 1000.0)
 BOT_3_PROFILE = BotProfile("bot3_niches_intraday", 5000.0, max_explore_stake=10.0)
 
@@ -179,11 +181,13 @@ def explore_stake(profile: BotProfile, equity: float, floor: float, frac: float,
 
 
 def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int = 1800, stale_s: int = 21600,
-                  hosts: tuple = ("open-meteo.com",)) -> Callable:
+                  hosts: tuple = ("open-meteo.com",), min_interval_s: Optional[float] = None) -> Callable:
     """Enveloppe `http_get(url, params=None, **kw)` (déjà avec retries) pour les hôtes de `hosts` uniquement:
-    cache disque frais (`ttl_s`), et en cas d'échec / corps vide / JSON invalide, repli sur le cache jusqu'à `stale_s`.
+    pacing (4 req/s), cache disque frais (`ttl_s`), et en cas d'échec / corps vide / JSON invalide, repli sur le cache jusqu'à `stale_s`.
     Les autres URL (Polymarket, METAR, CLOB...) passent sans cache: leur fraîcheur compte."""
     root = Path(cache_dir)
+    gap = float(os.getenv("METEO_MIN_INTERVAL_S", "0.25")) if min_interval_s is None else min_interval_s   # pacing: 4 req/s max
+    lock, last = threading.Lock(), [0.0]
 
     def _get(url, params=None, **kw):
         if not any(h in url for h in hosts):
@@ -203,9 +207,16 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
             if data:
                 return data
         try:
+            with lock:                       # cadence les appels réels (les hits de cache ne sont pas ralentis)
+                wait = gap - (time.time() - last[0])
+                if wait > 0:
+                    time.sleep(wait)
+                last[0] = time.time()
             data = http_get(url, params, **kw)
             if not data:
                 raise ValueError("réponse vide")
+            if isinstance(data, dict) and data.get("error"):
+                raise ValueError(f"payload d'erreur: {data.get('reason', data['error'])}")
             try:
                 root.mkdir(parents=True, exist_ok=True)
                 path.write_text(json.dumps(data), encoding="utf-8")
@@ -231,14 +242,14 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
 def sim_badge(name: str, thr, n: int, roi: float, t: Optional[float], validated: bool,
               min_n: int = 30, min_t: float = 1.0) -> str:
     """✔ VALIDÉ si la cellule passe les seuils; ⚡ SIGNAL si pas encore validée mais ROI >= 15% sur n >= 5 et
-    (seuil d'edge >= 0.12 ou source « final »)."""
+    (seuil d'edge >= 0.08)."""
     if validated:
         return "✔ VALIDÉ"
     try:
         thr_f = float(thr)
     except (TypeError, ValueError):
         thr_f = 0.0
-    if roi >= 0.15 and n >= 5 and (thr_f >= 0.12 or name == "final"):
+    if roi >= 0.15 and n >= 5 and thr_f >= 0.08:      # < 0.08: bruit de fond (ex. « final » à 0.02/0.05), pas un signal
         return f"⚡ SIGNAL (n={n}/{min_n}, t={'n/a' if t is None else format(t, '.1f')}/{min_t:.1f})"
     return ""
 
@@ -278,7 +289,8 @@ def selftest() -> None:
     assert is_weather_signal(["weather_L0", "weather"], 0.30, BOT_2_PROFILE)
     assert not is_weather_signal(["weather_L1", "weather"], 0.30, BOT_2_PROFILE)
     assert not is_weather_signal(["weather_L0"], 0.20, BOT_2_PROFILE) and is_weather_signal(["weather_L0"], 0.20, BOT_1_PROFILE)
-    assert not is_weather_signal(["weather_L0"], 0.90, BOT_2_PROFILE)
+    assert not is_weather_signal(["weather_L0"], 0.90, BOT_2_PROFILE) and not is_weather_signal(["weather_L0"], 0.30, BOT_1_PROFILE)
+    assert is_weather_signal(["weather_L0"], 0.30, BOT_2_PROFILE) and not is_weather_signal(["weather_L0"], 0.40, BOT_3_PROFILE)
     # http résilient
     import tempfile
     calls = {"n": 0, "fail": False}
@@ -288,7 +300,7 @@ def selftest() -> None:
         if calls["fail"]:
             raise json.JSONDecodeError("vide", "", 0)
         return {"ok": calls["n"]}
-    g = resilient_get(fake, cache_dir=tempfile.mkdtemp(), ttl_s=0)
+    g = resilient_get(fake, cache_dir=tempfile.mkdtemp(), ttl_s=0, min_interval_s=0.0)
     assert g("https://api.open-meteo.com/v1/forecast", {"a": 1}) == {"ok": 1}
     calls["fail"] = True
     assert g("https://api.open-meteo.com/v1/forecast", {"a": 1}) == {"ok": 1}                    # repli sur cache périmé
@@ -300,6 +312,7 @@ def selftest() -> None:
     # Badge
     assert sim_badge("weather_L0", "0.25", 8, 0.40, 1.2, False).startswith("⚡")
     assert sim_badge("weather_L0", "0.05", 8, 0.40, 1.2, False) == ""
+    assert sim_badge("final", "0.05", 8, 0.40, 1.2, False) == "" and sim_badge("final", "0.08", 8, 0.40, 1.2, False).startswith("⚡")
     assert sim_badge("final", "0.03", 40, 0.05, 1.5, True) == "✔ VALIDÉ"
     print("shared_bot_rules: tous les tests passent.")
 
