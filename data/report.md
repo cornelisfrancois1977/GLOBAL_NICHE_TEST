@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-06 16:59 UTC
+## Polymarket paper — 2026-12-06 17:01 UTC
 
-Equity $4,741.52 (départ $5,000, -5.2%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
+Equity $4,732.95 (départ $5,000, -5.3%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -59,7 +59,7 @@ Exploration ouverte: 9 paris, $82.75 exposés
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.93 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.74 | 12-08 | exploration gemini edge +0.075 |
-| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $12.73 | 12-07 | exploration gemini edge +0.236 |
-| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.68 | 12-07 | exploration ml edge +0.061 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $12.72 | 12-07 | exploration gemini edge +0.236 |
+| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.71 | 12-07 | exploration ml edge +0.061 |
 | Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $10.00 | 12-08 | exploration gemini edge +0.075 |
-| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $13.31 | 12-07 | exploration equity edge +0.172 |
+| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $4.71 | 12-07 | exploration equity edge +0.172 |
