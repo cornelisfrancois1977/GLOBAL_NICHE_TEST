@@ -1,15 +1,15 @@
-## Polymarket paper — 2026-12-06 01:01 UTC
+## Polymarket paper — 2026-12-06 02:01 UTC
 
-Equity $4,731.98 (départ $5,000, -5.4%) | cash $4,333.95 | 12 paris ouverts | exposition $401.12
+Equity $4,732.52 (départ $5,000, -5.3%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0129, 'logit': 0.0286, 'hgb': -0.0269} sur 250 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -75.9% (n=500) | crypto: -69.4% (n=308) | equity: n=4, trop tôt | final: -1.8% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
-**Météo:** poids 0% | 220 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.0/x0.90, ZGSZ -0.1/x0.93, VILK -0.1/x0.79, LFPB +0.2/x1.06, KLGA +0.2/x0.85, KHOU +0.4/x1.04, KSEA +0.1/x0.81, MPMG +0.3/x0.89, ZUCK +0.0/x0.96, MMMX +0.1/x0.83, EFHK +0.2/x0.81, KMIA +0.5/x0.93, CYYZ +0.1/x0.87, EPWA +0.2/x0.84, VHHH +0.2/x0.95, ZUUU -0.1/x1.10, LTAC +0.2/x0.98, LLBG +0.0/x0.94, KORD +0.1/x0.93, ZSQD +0.0/x0.92, LEMD -0.7/x1.22, FACT +0.1/x0.84, KAUS +0.2/x0.86, OPKC +0.4/x0.87, KLAX +0.1/x0.88, SAEZ +0.2/x0.95, RKSI +0.3/x0.90, EGLC +0.2/x0.82, EDDM -0.6/x0.94, UUWW +0.0/x0.90, KDAL +0.1/x0.92, NZWN +0.7/x1.11, KDEN -0.1/x0.94, KSFO +0.1/x0.88, EHAM -0.1/x0.81, OEJN +0.4/x0.86, LTFM -0.1/x0.88, ZHHH -0.0/x1.22, RKPK -0.1/x1.36, WMKK +0.2/x0.89, ZSPD +0.4/x1.07, KATL +0.1/x0.88, LIMC +0.4/x0.90, ZBAA +0.4/x1.01, SBGR -0.0/x0.82, ZGGG +0.4/x1.04, RCSS +0.6/x1.03, RPLL +0.2/x1.02, WSSS +0.5/x1.00
-**Météo skill par horizon:** lead 0: -47.0% (n=153) | mise autorisée aux horizons [0]
+**Skill LIVE vs prix (résolutions réelles):** stat: n=0, trop tôt | ml: n=0, trop tôt | gemini: n=0, trop tôt | weather: -72.6% (n=500) | crypto: -69.4% (n=308) | equity: n=4, trop tôt | final: -1.8% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Météo:** poids 0% | 222 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.0/x0.90, ZGSZ -0.1/x0.93, VILK -0.1/x0.79, LFPB +0.2/x1.06, KLGA +0.2/x0.85, KHOU +0.4/x1.04, KSEA +0.1/x0.81, MPMG +0.3/x0.89, ZUCK +0.0/x0.96, MMMX +0.1/x0.83, EFHK +0.2/x0.81, KMIA +0.5/x0.93, CYYZ +0.1/x0.87, EPWA +0.2/x0.83, VHHH +0.2/x0.95, ZUUU -0.1/x1.10, LTAC +0.2/x0.98, LLBG +0.0/x0.94, KORD +0.1/x0.93, ZSQD +0.0/x0.92, LEMD -0.7/x1.22, FACT +0.1/x0.84, KAUS +0.2/x0.86, OPKC +0.4/x0.87, KLAX +0.1/x0.88, SAEZ +0.2/x0.95, RKSI +0.3/x0.90, EGLC +0.2/x0.82, EDDM -0.6/x0.94, UUWW +0.0/x0.90, KDAL +0.1/x0.92, NZWN +0.7/x1.11, KDEN -0.1/x0.94, KSFO +0.1/x0.88, EHAM -0.1/x0.81, OEJN +0.4/x0.86, LTFM -0.1/x0.85, ZHHH -0.0/x1.22, RKPK -0.1/x1.36, WMKK +0.2/x0.89, ZSPD +0.4/x1.07, KATL +0.1/x0.88, LIMC +0.4/x0.90, ZBAA +0.4/x1.01, SBGR -0.0/x0.82, ZGGG +0.4/x1.04, RCSS +0.6/x1.03, RPLL +0.2/x1.02, WSSS +0.5/x1.00
+**Météo skill par horizon:** lead 0: -46.9% (n=155) | mise autorisée aux horizons [0]
 **Paris génériques:** bloqués (ml/gemini sans skill LIVE prouvé)
-**ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (4612 marchés, 7 dates) | crypto: ombre (572 marchés, 6 dates) | equity: ombre (8 marchés, 1 dates)
+**ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (4614 marchés, 7 dates) | crypto: ombre (572 marchés, 6 dates) | equity: ombre (8 marchés, 1 dates)
 **Crypto:** poids 0% | 6 jours d'échéance résolus (preuve requise: 25)
 **Actions/indices:** poids 0% | 1 jours d'échéance résolus (preuve requise: 25)
 **Niche baserate:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 0%
@@ -17,7 +17,7 @@ Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Livre principal:** 13 clos | réussite 38% | P&L $-264.93 | ROI -73.8%
 **Livre exploration:** 0 clos
-Exploration ouverte: 8 paris, $73.28 exposés
+Exploration ouverte: 9 paris, $82.75 exposés
 **ROI réalisé par edge d'entrée:** 0.05-0.10: n=7, ROI -64.1% | >=0.10: n=6, ROI -81.7%
 
 **Laboratoire contrefactuel** (1$ par marché résolu, premier instantané, jusqu'au règlement; ✔ = n≥30, ROI≥3%, t≥1.0)
@@ -53,12 +53,13 @@ Exploration ouverte: 8 paris, $73.28 exposés
 | Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $94.64 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $98.26 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $93.49 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $43.67 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $43.29 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $9.47 | 12-07 | exploration gemini edge +0.123 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.03 | 12-15 | exploration gemini edge +0.185 |
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.05 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $8.99 | 12-08 | exploration gemini edge +0.075 |
-| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $8.56 | 12-07 | exploration gemini edge +0.236 |
-| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.06 | 12-07 | exploration ml edge +0.061 |
-| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.39 | 12-08 | exploration gemini edge +0.075 |
-| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $4.71 | 12-07 | exploration equity edge +0.172 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $9.34 | 12-07 | exploration gemini edge +0.236 |
+| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.05 | 12-07 | exploration ml edge +0.061 |
+| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.27 | 12-08 | exploration gemini edge +0.075 |
+| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $4.99 | 12-07 | exploration equity edge +0.172 |
