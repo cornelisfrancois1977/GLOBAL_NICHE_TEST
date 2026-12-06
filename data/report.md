@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-06 07:01 UTC
+## Polymarket paper — 2026-12-06 07:16 UTC
 
-Equity $4,740.27 (départ $5,000, -5.2%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
+Equity $4,739.70 (départ $5,000, -5.2%) | cash $4,324.48 | 13 paris ouverts | exposition $410.59
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -54,12 +54,12 @@ Exploration ouverte: 9 paris, $82.75 exposés
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $103.91 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $93.49 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
 | Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $43.09 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $10.71 | 12-07 | exploration gemini edge +0.123 |
+| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $10.66 | 12-07 | exploration gemini edge +0.123 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.03 | 12-15 | exploration gemini edge +0.185 |
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.17 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $8.99 | 12-08 | exploration gemini edge +0.075 |
-| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $10.55 | 12-07 | exploration gemini edge +0.236 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $10.27 | 12-07 | exploration gemini edge +0.236 |
 | Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $8.94 | 12-07 | exploration ml edge +0.061 |
-| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.39 | 12-08 | exploration gemini edge +0.075 |
+| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $9.15 | 12-08 | exploration gemini edge +0.075 |
 | Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $4.71 | 12-07 | exploration equity edge +0.172 |

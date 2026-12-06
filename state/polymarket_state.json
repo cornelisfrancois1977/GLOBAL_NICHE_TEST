@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.23599999999999988,
-   "mark": 0.796,
+   "mark": 0.775,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-05",
    "p_final": 0.15,
    "edge": 0.07499999999999996,
-   "mark": 0.77,
+   "mark": 0.75,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-06",
    "p_final": 0.05,
    "edge": 0.12299999999999989,
-   "mark": 0.935,
+   "mark": 0.931,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -11501,6 +11501,12 @@
    "equity": 4740.27,
    "cash": 4324.48,
    "open": 13
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 4739.7,
+   "cash": 4324.48,
+   "open": 13
   }
  ],
  "eval": {
@@ -18220,7 +18226,7 @@
    }
   },
   "2026-12-06": {
-   "equity": 4740.27,
+   "equity": 4739.7,
    "skill": {
     "stat": null,
     "ml": null,
