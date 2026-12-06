@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.23599999999999988,
-   "mark": 0.985,
+   "mark": 0.986,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -10042,6 +10042,12 @@
    "equity": 4741.18,
    "cash": 4324.48,
    "open": 13
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 4741.2,
+   "cash": 4324.48,
+   "open": 13
   }
  ],
  "eval": {
@@ -17110,7 +17116,7 @@
    }
   },
   "2026-12-06": {
-   "equity": 4741.18,
+   "equity": 4741.2,
    "skill": {
     "stat": null,
     "ml": null,
