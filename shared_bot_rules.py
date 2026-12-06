@@ -52,7 +52,7 @@ class BotProfile:
 
 BOT_1_PROFILE = BotProfile("bot1_weather_generic", 1000.0, weather_signal_edge=0.12, weather_signal_max_edge=0.25)
 BOT_2_PROFILE = BotProfile("bot2_multifamily", 1000.0)
-BOT_3_PROFILE = BotProfile("bot3_niches_intraday", 5000.0, max_explore_stake=10.0)
+BOT_3_PROFILE = BotProfile("bot3_niches_intraday", 5000.0, max_explore_stake=3.0)
 
 
 # ---------------------------------------------------------------------------
@@ -523,7 +523,7 @@ def selftest() -> None:
     assert main_pos_frac({"closed": [{**c, "pnl": -1.0} for c in cl]}, P, 0.02) == 0.01
     # Exploration
     assert explore_stake(BOT_2_PROFILE, 1000.0, 2.0, 0.002, proven=True) == 2.0                       # plafond 2$
-    assert explore_stake(BOT_3_PROFILE, 5000.0, 2.0, 0.002) == 10.0
+    assert explore_stake(BOT_3_PROFILE, 5000.0, 2.0, 0.002) == 3.0
     assert explore_stake(BOT_3_PROFILE, 5000.0, 2.0, 0.002, weather_signal=True) == 2.0
     assert is_weather_signal(["weather_L0", "weather"], 0.30, BOT_2_PROFILE)
     assert not is_weather_signal(["weather_L1", "weather"], 0.30, BOT_2_PROFILE)
