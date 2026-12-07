@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.218,
+   "mark": 0.211,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.23599999999999988,
-   "mark": 0.992,
+   "mark": 0.993,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42677407360531827,
    "edge": 0.17177407360531827,
-   "mark": 0.3,
+   "mark": 0.28,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-05",
    "p_final": 0.15,
    "edge": 0.07499999999999996,
-   "mark": 0.9359999999999999,
+   "mark": 0.9319999999999999,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-05",
    "p_final": 0.029260826359283506,
    "edge": 0.06073917364071646,
-   "mark": 0.898,
+   "mark": 0.94,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-06",
    "p_final": 0.05,
    "edge": 0.12299999999999989,
-   "mark": 0.999,
+   "mark": 0.992,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -9405,6 +9405,50 @@
    "spread": 0.009000000000000008,
    "dl": 1.5826997204732012,
    "ev": "1471365"
+  },
+  "7494400": {
+   "ts": 1796619652.642105,
+   "p_mkt": 0.085,
+   "stat": 0.057643496585661744,
+   "ml": 0.0698343395426505,
+   "gemini": 0.15,
+   "final": 0.08335824414292581,
+   "x": {
+    "logit_p": -2.3762728087852047,
+    "chg_1d": -0.039999999999999994,
+    "chg_7d": -0.024999999999999994,
+    "std_7d": 0.013930699180880583,
+    "log_days": 1.704615077670578
+   },
+   "wspec": null,
+   "ask": 0.09,
+   "bid": 0.08,
+   "liq": 35048.3268,
+   "spread": 0.009999999999999995,
+   "dl": 4.49926846853009,
+   "ev": "1487974"
+  },
+  "7472924": {
+   "ts": 1796619652.642105,
+   "p_mkt": 0.86,
+   "stat": 0.9100465032708331,
+   "ml": 0.9539977614432946,
+   "gemini": 0.15,
+   "final": 0.8740175778031989,
+   "x": {
+    "logit_p": 1.815289966638249,
+    "chg_1d": 0.03500000000000003,
+    "chg_7d": 0.235,
+    "std_7d": 0.08432489252883753,
+    "log_days": 2.707955131560184
+   },
+   "wspec": null,
+   "ask": 0.87,
+   "bid": 0.85,
+   "liq": 27550.465,
+   "spread": 0.020000000000000018,
+   "dl": 13.998574024654097,
+   "ev": "34051"
   }
  },
  "cooldown": {
@@ -10358,6 +10402,12 @@
   {
    "date": "2026-12-07",
    "equity": 4749.24,
+   "cash": 4321.48,
+   "open": 14
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 4747.65,
    "cash": 4321.48,
    "open": 14
   }
@@ -16549,6 +16599,18 @@
    "p": 0.15,
    "conf": "low",
    "q": "Will Elon Musk post 400-419 tweets from December 1 to December 8, 2026?"
+  },
+  "7472924": {
+   "date": "2026-12-07",
+   "p": 0.15,
+   "conf": "medium",
+   "q": "Netanyahu out by December 20, 2026?"
+  },
+  "7494400": {
+   "date": "2026-12-07",
+   "p": 0.15,
+   "conf": "low",
+   "q": "Will Elon Musk post 300-319 tweets from December 4 to December 11, 2026?"
   }
  },
  "model_info": {
@@ -17510,7 +17572,7 @@
    }
   },
   "2026-12-07": {
-   "equity": 4749.24,
+   "equity": 4747.65,
    "skill": {
     "stat": null,
     "ml": null,

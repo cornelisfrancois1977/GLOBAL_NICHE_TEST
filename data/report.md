@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-07 04:01 UTC
+## Polymarket paper — 2026-12-07 05:01 UTC
 
-Equity $4,749.24 (départ $5,000, -5.0%) | cash $4,321.48 | 14 paris ouverts | exposition $413.59
+Equity $4,747.65 (départ $5,000, -5.0%) | cash $4,321.48 | 14 paris ouverts | exposition $413.59
 Paris clos: 13 | taux de réussite 38% | ROI sur mises -73.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -66,14 +66,14 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 | Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $88.54 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $101.65 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $102.11 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $42.13 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $11.44 | 12-07 | exploration gemini edge +0.123 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $40.78 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Ethereum dip to $1,200 November 30-December 6? | NO | $9.47 | 0.83 | $11.36 | 12-07 | exploration gemini edge +0.123 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.77 | 12-15 | exploration gemini edge +0.185 |
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.93 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.17 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.55 | 12-08 | exploration gemini edge +0.075 |
-| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $13.14 | 12-07 | exploration gemini edge +0.236 |
-| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.34 | 12-07 | exploration ml edge +0.061 |
-| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $11.41 | 12-08 | exploration gemini edge +0.075 |
-| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $8.32 | 12-07 | exploration equity edge +0.172 |
+| Will Bitcoin dip to $40,000 November 30-December 6? | NO | $9.46 | 0.71 | $13.16 | 12-07 | exploration gemini edge +0.236 |
+| Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.77 | 12-07 | exploration ml edge +0.061 |
+| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $11.36 | 12-08 | exploration gemini edge +0.075 |
+| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $7.76 | 12-07 | exploration equity edge +0.172 |
 | S&P 500 (SPY) closes above $725 on December 7? | YES | $3.00 | 0.76 | $2.26 | 12-07 | exploration equity edge +0.240 |
