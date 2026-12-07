@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.207,
+   "mark": 0.215,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.16263023398033685,
    "edge": 0.06136976601966315,
-   "mark": 0.722,
+   "mark": 0.72,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.9,
+   "mark": 0.89,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -157,7 +157,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42,
    "edge": 0.07500000000000007,
-   "mark": 0.51,
+   "mark": 0.5,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42677407360531827,
    "edge": 0.17177407360531827,
-   "mark": 0.28,
+   "mark": 0.29,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-05",
    "p_final": 0.15,
    "edge": 0.07499999999999996,
-   "mark": 0.955,
+   "mark": 0.994,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-05",
    "p_final": 0.029260826359283506,
    "edge": 0.06073917364071646,
-   "mark": 0.91,
+   "mark": 0.921,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-06",
    "p_final": 0.995,
    "edge": 0.24,
-   "mark": 0.54,
+   "mark": 0.59,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -10323,6 +10323,12 @@
    "equity": 4748.28,
    "cash": 4346.18,
    "open": 12
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 4749.33,
+   "cash": 4346.18,
+   "open": 12
   }
  ],
  "eval": {
@@ -17542,7 +17548,7 @@
    }
   },
   "2026-12-07": {
-   "equity": 4748.28,
+   "equity": 4749.33,
    "skill": {
     "stat": 0.0989,
     "ml": 0.2926,
