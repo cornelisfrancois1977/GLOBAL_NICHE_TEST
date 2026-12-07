@@ -57,3 +57,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-07T10:01:20+00:00,open,7574767,Will Google (GOOGL) close above $285 on December 7?,NO,10.1695,0.295,,0.5115,0.1935
 2026-12-07T12:01:32+00:00,open,7574776,Will Meta (META) close above $630 on December 7?,NO,8.2192,0.365,,0.3971,0.2379
 2026-12-07T12:01:32+00:00,open,7574747,Will Apple (AAPL) close above $345 on December 7?,NO,10.9091,0.275,,0.5756,0.1494
+2026-12-07T20:01:02+00:00,settle,7411777,"Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026?",NO,12.1935,1.0,2.7435,,
+2026-12-07T20:01:59+00:00,open,7580425,"Will the price of Ethereum be between $1,400 and $1,500 on December 11?",YES,9.5238,0.315,,0.5638,0.2488
