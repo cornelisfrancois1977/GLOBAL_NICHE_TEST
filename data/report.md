@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-07 11:01 UTC
+## Polymarket paper — 2026-12-07 12:01 UTC
 
-Equity $4,743.60 (départ $5,000, -5.1%) | cash $4,340.18 | 14 paris ouverts | exposition $400.66
+Equity $4,742.22 (départ $5,000, -5.2%) | cash $4,334.18 | 16 paris ouverts | exposition $406.66
 Paris clos: 15 | taux de réussite 47% | ROI sur mises -68.6%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -17,7 +17,7 @@ Paris clos: 15 | taux de réussite 47% | ROI sur mises -68.6%
 
 **Livre principal:** 13 clos | réussite 38% | P&L $-264.93 | ROI -73.8%
 **Livre exploration:** 2 clos | réussite 100% | P&L $+5.77 | ROI +30.5%
-Exploration ouverte: 10 paris, $72.82 exposés
+Exploration ouverte: 12 paris, $78.82 exposés
 **ROI réalisé par edge d'entrée:** 0.05-0.10: n=7, ROI -64.1% | >=0.10: n=8, ROI -71.9%
 
 **Laboratoire contrefactuel** (1$ par marché résolu, premier instantané, jusqu'au règlement; ✔ VALIDÉ = n≥30, ROI≥3%, t≥1.0; ⚡ SIGNAL = ROI≥15%, n≥5, edge≥0.12)
@@ -71,14 +71,15 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 | Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $89.78 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $100.52 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $102.11 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $40.97 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $40.39 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.77 | 12-15 | exploration gemini edge +0.185 |
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.05 | 12-13 | exploration gemini edge +0.145 |
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $8.98 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.37 | 12-08 | exploration gemini edge +0.075 |
 | Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.46 | 12-07 | exploration ml edge +0.061 |
-| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $12.07 | 12-08 | exploration gemini edge +0.075 |
-| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $2.77 | 12-07 | exploration equity edge +0.172 |
-| S&P 500 (SPY) closes above $725 on December 7? | YES | $3.00 | 0.76 | $2.34 | 12-07 | exploration equity edge +0.240 |
-| Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $3.38 | 12-10 | exploration ml edge +0.160 |
-| Will Google (GOOGL) close above $285 on December 7? | NO | $3.00 | 0.30 | $2.85 | 12-07 | exploration equity edge +0.194 |
+| Will Elon Musk post 300-319 tweets from December 1 to December 8, 2026? | NO | $9.45 | 0.78 | $12.06 | 12-08 | exploration gemini edge +0.075 |
+| Will NVIDIA (NVDA) close above $140 on December 7? | YES | $7.07 | 0.26 | $3.60 | 12-07 | exploration equity edge +0.172 |
+| S&P 500 (SPY) closes above $725 on December 7? | YES | $3.00 | 0.76 | $2.26 | 12-07 | exploration equity edge +0.240 |
+| Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $2.86 | 12-10 | exploration ml edge +0.160 |
+| Will Google (GOOGL) close above $285 on December 7? | NO | $3.00 | 0.30 | $1.83 | 12-07 | exploration equity edge +0.194 |
+| Will Meta (META) close above $630 on December 7? | NO | $3.00 | 0.36 | $3.00 | 12-07 | exploration equity edge +0.238 |
