@@ -1,11 +1,11 @@
-## Polymarket paper — 2026-12-07 21:44 UTC
+## Polymarket paper — 2026-12-07 22:01 UTC
 
-Equity $4,724.09 (départ $5,000, -5.5%) | cash $4,331.37 | 15 paris ouverts | exposition $393.14
+Equity $4,721.16 (départ $5,000, -5.6%) | cash $4,328.37 | 16 paris ouverts | exposition $396.14
 Paris clos: 21 | taux de réussite 38% | ROI sur mises -67.8%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
-**Skill backtest vs prix (Brier):** {'platt': -0.0109, 'logit': 0.0169, 'hgb': -0.0447} sur 258 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: +13.6% (n=8) | ml: +13.0% (n=8) | gemini: +75.0% (n=7) | weather: -90.8% (n=500) | crypto: -40.0% (n=396) | equity: -114.5% (n=50) | final: -1.1% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Skill backtest vs prix (Brier):** {'platt': -0.0062, 'logit': 0.0195, 'hgb': -0.0387} sur 259 marchés
+**Skill LIVE vs prix (résolutions réelles):** stat: +14.8% (n=9) | ml: +9.2% (n=9) | gemini: +71.1% (n=8) | weather: -90.8% (n=500) | crypto: -40.0% (n=396) | equity: -114.5% (n=50) | final: -1.1% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
 **Météo:** poids 0% | 240 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.1/x0.88, ZGSZ -0.1/x0.91, VILK -0.1/x0.75, LFPB +0.2/x1.06, KLGA +0.3/x0.78, KHOU +0.4/x0.99, KSEA +0.2/x0.73, MPMG +0.3/x0.83, ZUCK +0.0/x0.95, MMMX +0.1/x0.77, EFHK +0.2/x0.77, KMIA +0.6/x0.85, CYYZ +0.2/x0.81, EPWA +0.3/x0.80, VHHH +0.1/x0.94, ZUUU -0.1/x1.12, LTAC +0.3/x0.98, LLBG +0.0/x0.93, KORD +0.2/x0.89, ZSQD +0.0/x0.90, LEMD -0.8/x1.22, FACT +0.1/x0.81, KAUS +0.3/x0.87, OPKC +0.4/x0.83, KLAX +0.1/x0.82, SAEZ +0.1/x0.97, RKSI +0.4/x0.87, EGLC +0.2/x0.78, EDDM -0.7/x0.90, UUWW +0.0/x0.89, KDAL +0.2/x0.96, NZWN +0.8/x1.08, KDEN -0.3/x0.95, KSFO +0.2/x0.83, EHAM -0.1/x0.77, OEJN +0.4/x0.82, LTFM -0.1/x0.82, ZHHH -0.0/x1.25, RKPK -0.1/x1.42, WMKK +0.2/x0.86, ZSPD +0.5/x1.07, KATL +0.2/x0.87, LIMC +0.5/x0.86, ZBAA +0.5/x1.00, SBGR -0.1/x0.77, ZGGG +0.4/x1.04, RCSS +0.7/x1.00, RPLL +0.2/x1.02, WSSS +0.6/x0.97
 **Météo skill par horizon:** lead 0: -152.7% (n=352) | mise autorisée aux horizons [0]
 **Paris génériques:** bloqués (ml/gemini sans skill LIVE prouvé)
@@ -17,7 +17,7 @@ Paris clos: 21 | taux de réussite 38% | ROI sur mises -67.8%
 
 **Livre principal:** 13 clos | réussite 38% | P&L $-264.93 | ROI -73.8%
 **Livre exploration:** 8 clos | réussite 38% | P&L $-10.56 | ROI -22.3%
-Exploration ouverte: 11 paris, $65.30 exposés
+Exploration ouverte: 12 paris, $68.30 exposés
 **ROI réalisé par edge d'entrée:** 0.05-0.10: n=8, ROI -58.9% | >=0.10: n=13, ROI -74.2%
 
 **Laboratoire contrefactuel** (1$ par marché résolu, premier instantané, jusqu'au règlement; ✔ VALIDÉ = n≥30, ROI≥3%, t≥1.0; ⚡ SIGNAL = ROI≥15%, n≥5, edge≥0.12)
@@ -36,9 +36,9 @@ Exploration ouverte: 11 paris, $65.30 exposés
 | final | 0.05 | 9 | 44% | +17.3% | 0.3 |  |
 | final | 0.08 | 6 | 33% | -47.5% | -1.4 |  |
 | final | 0.12 | 3 | 33% | -55.6% | -1.3 |  |
-| gemini | 0.02 | 4 | 100% | +22.7% | 3.1 |  |
-| gemini | 0.03 | 4 | 100% | +22.7% | 3.1 |  |
-| gemini | 0.05 | 3 | 100% | +26.9% | 3.2 |  |
+| gemini | 0.02 | 5 | 100% | +23.5% | 4.1 |  |
+| gemini | 0.03 | 5 | 100% | +23.5% | 4.1 |  |
+| gemini | 0.05 | 4 | 100% | +26.8% | 4.5 |  |
 | gemini | 0.08 | 1 | 100% | +40.4% | n/a |  |
 | gemini | 0.12 | 1 | 100% | +40.4% | n/a |  |
 | ml | 0.02 | 6 | 67% | -22.4% | -0.9 |  |
@@ -85,9 +85,9 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 | Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.56 | 12-08 | exploration gemini edge +0.085 |
 | Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.37 | 12-08 | exploration gemini edge +0.075 |
 | Will Kevin Davis win the 2026 Brantford—Brant South by-election? | NO | $9.46 | 0.91 | $9.16 | 12-07 | exploration ml edge +0.061 |
-| Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $3.22 | 12-10 | exploration ml edge +0.160 |
-| Will the price of Ethereum be between $1,400 and $1,500 on December 11? | YES | $3.00 | 0.32 | $2.57 | 12-11 | exploration crypto edge +0.249 |
-| Will the price of Bitcoin be between $50,000 and $52,000 on December 9? | YES | $3.00 | 0.14 | $3.00 | 12-09 | exploration crypto edge +0.248 |
-| Will the price of Ethereum be between $1,200 and $1,300 on December 10? | YES | $3.00 | 0.12 | $3.00 | 12-10 | exploration crypto edge +0.242 |
-| Will the price of Bitcoin be between $48,000 and $50,000 on December 10? | YES | $3.00 | 0.23 | $3.00 | 12-10 | exploration crypto edge +0.239 |
-| Will the price of Bitcoin be between $46,000 and $48,000 on December 11? | YES | $3.00 | 0.20 | $3.00 | 12-11 | exploration crypto edge +0.229 |
+| Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $3.18 | 12-10 | exploration ml edge +0.160 |
+| Will the price of Ethereum be between $1,400 and $1,500 on December 11? | YES | $3.00 | 0.32 | $2.67 | 12-11 | exploration crypto edge +0.249 |
+| Will the price of Bitcoin be between $50,000 and $52,000 on December 9? | YES | $3.00 | 0.14 | $2.68 | 12-09 | exploration crypto edge +0.248 |
+| Will the price of Ethereum be between $1,200 and $1,300 on December 10? | YES | $3.00 | 0.12 | $1.46 | 12-10 | exploration crypto edge +0.242 |
+| Will the price of Bitcoin be between $48,000 and $50,000 on December 10? | YES | $3.00 | 0.23 | $2.40 | 12-10 | exploration crypto edge +0.239 |
+| Will the price of Bitcoin be between $46,000 and $48,000 on December 11? | YES | $3.00 | 0.20 | $2.46 | 12-11 | exploration crypto edge +0.229 |
