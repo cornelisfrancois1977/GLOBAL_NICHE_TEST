@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.203,
+   "mark": 0.212,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -137,7 +137,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42,
    "edge": 0.08500000000000008,
-   "mark": 0.47,
+   "mark": 0.48,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42677407360531827,
    "edge": 0.17177407360531827,
-   "mark": 0.06,
+   "mark": 0.01,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-05",
    "p_final": 0.15,
    "edge": 0.07499999999999996,
-   "mark": 0.99,
+   "mark": 0.993,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-05",
    "p_final": 0.029260826359283506,
    "edge": 0.06073917364071646,
-   "mark": 0.915,
+   "mark": 0.849,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-06",
    "p_final": 0.995,
    "edge": 0.24,
-   "mark": 0.47,
+   "mark": 0.44,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-07",
    "p_final": 0.0947965306883271,
    "edge": 0.16020346931167295,
-   "mark": 0.79,
+   "mark": 0.8,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -277,7 +277,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5114855065279673,
    "edge": 0.19351449347203264,
-   "mark": 0.18000000000000005,
+   "mark": 0.18999999999999995,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3970849229683404,
    "edge": 0.2379150770316596,
-   "mark": 0.18000000000000005,
+   "mark": 0.22999999999999998,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5756342279760844,
    "edge": 0.14936577202391554,
-   "mark": 0.20999999999999996,
+   "mark": 0.18999999999999995,
    "family": "explore_equity",
    "explore": true,
    "audit": "NONE",
@@ -10812,6 +10812,58 @@
    "spread": 0.009999999999999995,
    "dl": 4.207585985276986,
    "ev": "1487974"
+  },
+  "7638287": {
+   "ts": 1796652053.338278,
+   "p_mkt": 0.235,
+   "crypto": 0.26075477913332407,
+   "gemini": null,
+   "final": 0.23499999999999996,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1400.0,
+    "hi": 1500.0,
+    "strike": null,
+    "end_ts": 1797181200.0,
+    "date": "2026-12-13",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1458.48,
+    "tau_h": 146.98,
+    "vol_ann": 0.935,
+    "iv_ann": 0.869
+   },
+   "ask": 0.26,
+   "bid": 0.21,
+   "liq": 11948.44,
+   "spread": 0.05000000000000002,
+   "dl": 6.124247822731181,
+   "ev": "1517890"
+  },
+  "7431446": {
+   "ts": 1796652053.338278,
+   "p_mkt": 0.295,
+   "stat": 0.2739243577807062,
+   "ml": 0.3690522970531244,
+   "gemini": 0.42,
+   "final": 0.3020133691998348,
+   "x": {
+    "logit_p": -0.871222446472449,
+    "chg_1d": -0.010000000000000009,
+    "chg_7d": 0.04999999999999999,
+    "std_7d": 0.02042747677448627,
+    "log_days": 0.8106093245144743
+   },
+   "wspec": null,
+   "ask": 0.3,
+   "bid": 0.29,
+   "liq": 122253.1261,
+   "spread": 0.010000000000000009,
+   "dl": 1.2492781095013574,
+   "ev": "1475122"
   }
  },
  "cooldown": {
@@ -11825,6 +11877,12 @@
   {
    "date": "2026-12-07",
    "equity": 4735.88,
+   "cash": 4334.18,
+   "open": 16
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 4735.99,
    "cash": 4334.18,
    "open": 16
   }
@@ -18127,6 +18185,12 @@
    "p": 0.15,
    "conf": "low",
    "q": "Will Elon Musk post 320-339 tweets from December 4 to December 11, 2026?"
+  },
+  "7431446": {
+   "date": "2026-12-07",
+   "p": 0.42,
+   "conf": "medium",
+   "q": "Will Manchester City FC win on 2026-12-08?"
   }
  },
  "model_info": {
@@ -19144,7 +19208,7 @@
    }
   },
   "2026-12-07": {
-   "equity": 4735.88,
+   "equity": 4735.99,
    "skill": {
     "stat": 0.1204,
     "ml": 0.2233,
