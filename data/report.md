@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-08 20:16 UTC
+## Polymarket paper — 2026-12-08 21:01 UTC
 
-Equity $4,728.54 (départ $5,000, -5.4%) | cash $4,288.42 | 21 paris ouverts | exposition $437.03
+Equity $4,730.31 (départ $5,000, -5.4%) | cash $4,288.42 | 21 paris ouverts | exposition $437.03
 Paris clos: 22 | taux de réussite 41% | ROI sur mises -66.0%
 
 **Poids appris:** stat 0%, ml 10%, gemini 0% (le prix garde 90%)
@@ -82,18 +82,18 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $90.28 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
+| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $90.53 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $99.39 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $104.57 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $46.96 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will the price of Bitcoin be above $50,000 on December 9? | YES | $9.47 | 0.12 | $8.36 | 12-09 | exploration crypto edge +0.248 |
-| Will the price of Bitcoin be above $48,000 on December 10? | YES | $9.47 | 0.46 | $9.37 | 12-10 | exploration crypto edge +0.162 |
-| Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $8.19 | 12-12 | exploration crypto edge +0.206 |
-| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $5.30 | 12-13 | exploration crypto edge +0.154 |
-| Will Bitcoin dip to $42,000 December 7-13? | NO | $9.47 | 0.81 | $9.18 | 12-14 | exploration gemini edge +0.145 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $47.93 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will the price of Bitcoin be above $50,000 on December 9? | YES | $9.47 | 0.12 | $7.08 | 12-09 | exploration crypto edge +0.248 |
+| Will the price of Bitcoin be above $48,000 on December 10? | YES | $9.47 | 0.46 | $8.53 | 12-10 | exploration crypto edge +0.162 |
+| Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $8.70 | 12-12 | exploration crypto edge +0.206 |
+| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $7.58 | 12-13 | exploration crypto edge +0.154 |
+| Will Bitcoin dip to $42,000 December 7-13? | NO | $9.47 | 0.81 | $8.94 | 12-14 | exploration gemini edge +0.145 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.77 | 12-15 | exploration gemini edge +0.185 |
-| Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.93 | 12-13 | exploration gemini edge +0.145 |
-| Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $9.75 | 12-08 | exploration gemini edge +0.085 |
-| Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $9.93 | 12-08 | exploration gemini edge +0.075 |
-| Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $3.30 | 12-10 | exploration ml edge +0.160 |
-| Will the price of Ethereum be between $1,400 and $1,500 on December 11? | YES | $3.00 | 0.32 | $3.43 | 12-11 | exploration crypto edge +0.249 |
+| Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.81 | 12-13 | exploration gemini edge +0.145 |
+| Will Paris Saint-Germain FC win on 2026-12-08? | NO | $9.46 | 0.49 | $14.91 | 12-08 | exploration gemini edge +0.085 |
+| Will FC Barcelona win on 2026-12-08? | NO | $9.46 | 0.51 | $5.99 | 12-08 | exploration gemini edge +0.075 |
+| Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $3.38 | 12-10 | exploration ml edge +0.160 |
+| Will the price of Ethereum be between $1,400 and $1,500 on December 11? | YES | $3.00 | 0.32 | $3.33 | 12-11 | exploration crypto edge +0.249 |
