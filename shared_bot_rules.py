@@ -411,7 +411,7 @@ def discover_niches(state: dict, min_n: int = NICHE_MIN_N) -> dict:
             if n >= 30 and lcb > 0:
                 row["status"] = "CONFIRMÉE"
                 niches.append(row)
-            elif row["t"] is not None and row["t"] >= 1.5 and mean >= 0.10:
+            elif n >= 20 and row["t"] is not None and row["t"] >= 2.0 and mean >= 0.10:   # candidate: seuil durci (t>=1.5 sur ~20 cellules = faux positifs attendus)
                 row["status"] = "CANDIDATE"
                 niches.append(row)
         if n >= 20 and ucb < 0 and mean <= -0.15:
@@ -476,6 +476,47 @@ def evidence_tier(state: dict, family: str, wspec, feats: dict, found: Optional[
     if tier < 1 and sk is not None and n >= skill_min_n and sk > 0:
         tier, why = 1, f"skill live {family} {sk:+.1%} (n={n})"
     return tier, why
+
+
+def tier_stake_cap(tier: int, equity: float, profile: BotProfile) -> Optional[float]:
+    """Plafond de mise selon le palier de preuve. T0 = mise minimale du profil (2 $ / 10 $). T1 = max(2 x T0, 0,5 % equity),
+    donc TOUJOURS au-dessus de T0 (avant: le plancher MIN_BET rendait T0 == T1 pour le bot 1). T2 = None (plafond normal)."""
+    t0 = profile.max_explore_stake
+    if tier <= 0:
+        return round(t0, 2)
+    if tier == 1:
+        return round(max(2.0 * t0, 0.005 * equity), 2)
+    return None
+
+
+def value_estimate(state: dict, family: str, wspec, feats: dict, k: float = 30.0):
+    """ROI contrefactuel attendu d'un candidat = médiane, sur ses cellules du labo (final + famille) ayant n >= NICHE_MIN_N,
+    des moyennes rétrécies vers 0: mean x n/(n+k). Sert UNIQUEMENT à classer les candidats (jamais à relever une mise)."""
+    lab = state.get("niche_lab", {})
+    cells: set = set()
+    for s in ("final", family):
+        cells |= set(_cells_for(cell_keys(s, wspec if s == "weather" else None), feats))
+    vals = []
+    for c in cells:
+        r = (lab.get(c) or {}).get("r", [])
+        if len(r) >= NICHE_MIN_N:
+            n = len(r)
+            vals.append((sum(r) / n / 100.0) * n / (n + k))
+    if not vals:
+        return 0.0, 0
+    vals.sort()
+    return vals[len(vals) // 2], len(vals)
+
+
+def rank_key(state: dict, family: str, wspec, feats: dict, edge: float, spread, found: Optional[dict] = None):
+    """Clé de tri des candidats du livre principal, décroissante = meilleure valeur: (palier de preuve, ROI attendu rétréci,
+    -spread, edge). L'ancien tri par edge brut mettait en tête les edges les plus gonflés (malédiction du gagnant) alors que les
+    modèles de base perdent contre le prix. None = zone à éviter (pas de pari)."""
+    tier, _ = evidence_tier(state, family, wspec, feats, found)
+    if tier < 0:
+        return None
+    est, _n = value_estimate(state, family, wspec, feats)
+    return (tier, round(est, 4), -float(spread or 0.0), float(edge))
 
 
 def info_value(state: dict, src: str, wspec, feats: dict, mk: Optional[dict] = None) -> int:
@@ -677,6 +718,18 @@ def selftest() -> None:
     ra = explore_rank({"niche_lab": {}}, (0.20, "a", "crypto", 0.5, ("NO", 0.2, 0.5, 0.2)), pool_t, sc_t, {"niches": [], "anti": []})
     rb = explore_rank({"niche_lab": {}}, (0.10, "b", "crypto", 0.5, ("NO", 0.2, 0.5, 0.1)), pool_t, sc_t, {"niches": [], "anti": []})
     assert rb > ra                                                                  # résolution rapide devant un edge un peu plus grand
+    # Paliers: T1 > T0 pour tous les profils; classement par valeur
+    for P_ in (BOT_1_PROFILE, BOT_2_PROFILE, BOT_3_PROFILE):
+        assert tier_stake_cap(1, P_.bankroll, P_) > tier_stake_cap(0, P_.bankroll, P_) and tier_stake_cap(2, P_.bankroll, P_) is None
+    assert tier_stake_cap(0, 944.0, BOT_1_PROFILE) == 2.0 and tier_stake_cap(1, 944.0, BOT_1_PROFILE) == 4.72
+    assert tier_stake_cap(0, 4700.0, BOT_3_PROFILE) == 10.0 and tier_stake_cap(1, 4700.0, BOT_3_PROFILE) == 23.5
+    e_, n_ = value_estimate(lab, "weather", {"lead": 0, "intraday": True}, feats_w)
+    assert n_ > 0 and e_ > 0
+    assert value_estimate({"niche_lab": {}}, "weather", None, feats_w) == (0.0, 0)
+    k_good = rank_key(lab, "weather", {"lead": 0, "intraday": True}, feats_w, 0.09, 0.02, f)
+    k_bad = rank_key({"niche_lab": {}}, "weather", None, feats_w, 0.15, 0.02)       # edge plus grand mais aucune preuve
+    assert k_good > k_bad and k_bad[0] == 0
+    assert rank_key(lab, "crypto", None, feats_n, 0.10, 0.02, f) is None            # zone à éviter
     print("shared_bot_rules: tous les tests passent.")
 
 

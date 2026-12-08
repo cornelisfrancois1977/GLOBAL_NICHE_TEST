@@ -1483,7 +1483,12 @@ def run_cycle():
         if si[3] > EDGE_SUSPECT:
             print(f"[SKIP-EDGE] {mk['q'][:60]} | edge {si[3]:+.3f} > {EDGE_SUSPECT}: probable erreur de parsing/modèle")
             continue
-        ranked.append((si[3], mid, si))
+        _wr = scored[mid].get("wspec")
+        _fr = (fam_of(scored[mid].get("wspec")) if mid in wspec else "generic")
+        _rk = sbr.rank_key(state, _fr, _wr, sbr.candidate_features(_fr, si, mk, _wr), si[3], mk.get("spread"), niche_found)
+        if _rk is None:
+            continue                                   # zone à éviter
+        ranked.append((_rk, mid, si))                  # tri par valeur (preuve, ROI rétréci), plus par edge brut
     ranked_sorted = sorted(ranked, reverse=True)
     print(f"[RANKED] {len(ranked_sorted)} candidats passent EDGE_MIN ({EDGE_MIN}): " +
           ", ".join(f"{pool[m]['q'][:35]} ({s[0]} edge={s[3]:+.3f})" for _, m, s in ranked_sorted[:5]), flush=True)
@@ -1518,7 +1523,7 @@ def run_cycle():
         if tier < 0:
             print(f"[SKIP-NICHE] {mk['q'][:60]} | zone à éviter: {tier_why}")
             continue
-        tier_cap = {0: max(MIN_BET, PROFILE.max_explore_stake), 1: max(MIN_BET, 0.005 * equity)}.get(tier)   # la mise suit la preuve
+        tier_cap = sbr.tier_stake_cap(tier, equity, PROFILE)   # la mise suit la preuve (T1 > T0 pour tous les bots)
         if tier_cap is not None and stake > tier_cap:
             stake = round(tier_cap, 2)
         wts = w_weights if is_w else weights
