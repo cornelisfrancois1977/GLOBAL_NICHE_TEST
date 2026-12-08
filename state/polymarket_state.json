@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.235,
+   "mark": 0.237,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.82,
+   "mark": 0.83,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -117,7 +117,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.71,
+   "mark": 0.6799999999999999,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3896108407506216,
    "edge": 0.24761084075062156,
-   "mark": 0.098,
+   "mark": 0.106,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-07",
    "p_final": 0.364821214729304,
    "edge": 0.241821214729304,
-   "mark": 0.056,
+   "mark": 0.049,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-07",
    "p_final": 0.42445071979363763,
    "edge": 0.22945071979363763,
-   "mark": 0.18,
+   "mark": 0.19,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5065163280206405,
    "edge": 0.21151632802064052,
-   "mark": 0.22,
+   "mark": 0.23,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -10045,6 +10045,12 @@
    "equity": 4729.33,
    "cash": 4328.37,
    "open": 16
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 4730.85,
+   "cash": 4328.37,
+   "open": 16
   }
  ],
  "eval": {
@@ -17936,7 +17942,7 @@
    }
   },
   "2026-12-08": {
-   "equity": 4729.33,
+   "equity": 4730.85,
    "skill": {
     "stat": 0.148,
     "ml": 0.0916,
