@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.16263023398033685,
    "edge": 0.06136976601966315,
-   "mark": 0.727,
+   "mark": 0.728,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.85,
+   "mark": 0.86,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -137,7 +137,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42,
    "edge": 0.08500000000000008,
-   "mark": 0.78,
+   "mark": 0.999,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -157,7 +157,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42,
    "edge": 0.07500000000000007,
-   "mark": 0.31999999999999995,
+   "mark": 0.0,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-07",
    "p_final": 0.0947965306883271,
    "edge": 0.16020346931167295,
-   "mark": 0.84,
+   "mark": 0.83,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3896108407506216,
    "edge": 0.24761084075062156,
-   "mark": 0.064,
+   "mark": 0.062,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-07",
    "p_final": 0.364821214729304,
    "edge": 0.241821214729304,
-   "mark": 0.042,
+   "mark": 0.047,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.23,
+   "mark": 0.24,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5065163280206405,
    "edge": 0.21151632802064052,
-   "mark": 0.1,
+   "mark": 0.11,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -337,7 +337,7 @@
    "opened": "2026-12-08",
    "p_final": 0.36711127621144485,
    "edge": 0.24811127621144485,
-   "mark": 0.089,
+   "mark": 0.084,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -9588,6 +9588,28 @@
    "spread": 0.010000000000000009,
    "dl": 5.415997573090372,
    "ev": "1520951"
+  },
+  "7494406": {
+   "ts": 1796767254.910652,
+   "p_mkt": 0.1715,
+   "stat": 0.13937695302785105,
+   "ml": 0.20591725068160446,
+   "gemini": 0.45,
+   "final": 0.1747252614788124,
+   "x": {
+    "logit_p": -1.575033570260623,
+    "chg_1d": 0.06300000000000001,
+    "chg_7d": 0.1405,
+    "std_7d": 0.04644988994999158,
+    "log_days": 1.3326262455573925
+   },
+   "wspec": null,
+   "ask": 0.172,
+   "bid": 0.171,
+   "liq": 35699.7132,
+   "spread": 0.0009999999999999731,
+   "dl": 2.790986386631374,
+   "ev": "1487974"
   }
  },
  "cooldown": {
@@ -10811,6 +10833,12 @@
   {
    "date": "2026-12-08",
    "equity": 4730.31,
+   "cash": 4288.42,
+   "open": 21
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 4729.73,
    "cash": 4288.42,
    "open": 21
   }
@@ -17885,6 +17913,12 @@
    "p": 0.05,
    "conf": "high",
    "q": "Will Bitcoin reach $54,000 December 7-13?"
+  },
+  "7494406": {
+   "date": "2026-12-08",
+   "p": 0.45,
+   "conf": "medium",
+   "q": "Will Elon Musk post 420-439 tweets from December 4 to December 11, 2026?"
   }
  },
  "model_info": {
@@ -19104,7 +19138,7 @@
    }
   },
   "2026-12-08": {
-   "equity": 4730.31,
+   "equity": 4729.73,
    "skill": {
     "stat": -0.0096,
     "ml": 0.1233,
@@ -21315,9 +21349,9 @@
  "quarantine": {},
  "gemini_usage": {
   "2026-12-08": {
-   "probs:OK": 5,
+   "probs:OK": 6,
    "probs_mkts:N": 80,
-   "probs:CACHE": 77
+   "probs:CACHE": 102
   }
  },
  "versions": {
