@@ -19,6 +19,7 @@ import os
 import re
 import threading
 import time
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, Optional
@@ -371,7 +372,7 @@ def niche_record(state: dict, keys, feats: dict, ret: float, event=None) -> None
     """Enregistre le rendement par $ (contrefactuel, au prix d'achat) dans chaque cellule. Un seul pari par (cellule, événement):
     les tranches d'un même événement sont corrélées et gonfleraient artificiellement n."""
     lab = state.setdefault("niche_lab", {})
-    ev = (hash(str(event)) % 1_000_003) if event is not None else None
+    ev = (zlib.crc32(str(event).encode()) % 1_000_003) if event is not None else None   # stable d'un processus à l'autre (hash() ne l'est pas)
     for cell in _cells_for(keys, feats):
         d = lab.setdefault(cell, {"r": [], "e": []})
         if ev is not None and ev in d["e"]:
@@ -441,6 +442,56 @@ def in_anti_niche(state: dict, src: str, wspec, feats: dict, found: Optional[dic
         if r["cell"] in cells:
             return f"{r['cell']} (ROI {r['roi']:+.0%}, n={r['n']})"
     return None
+
+
+def _live_skill_src(state: dict, src: str, keep: int = 60):
+    arr = (state.get("eval") or {}).get(src, [])[-keep:]
+    if len(arr) < 5:
+        return None, len(arr)
+    bs, bm = sum(a[0] for a in arr), sum(a[1] for a in arr)
+    return (1 - bs / bm if bm > 0 else None), len(arr)
+
+
+def evidence_tier(state: dict, family: str, wspec, feats: dict, found: Optional[dict] = None, skill_min_n: int = 25):
+    """Palier de preuve d'un candidat du livre principal -> (palier, raison):
+       -1 zone « à éviter » (ROI contrefactuel nettement négatif, significatif)  => pas de pari
+        0 aucune preuve                                                           => mise minimale (on apprend, on ne s'expose pas)
+        1 cellule CANDIDATE, ou skill live positif (n >= skill_min_n)             => mise <= 0,5 % de l'equity
+        2 cellule CONFIRMÉE (n >= 30, borne basse > 0, 2 moitiés positives)       => plafond normal du livre principal
+    La taille des paris suit la preuve, pas la conviction du modèle."""
+    found = found or discover_niches(state)
+    cells: set = set()
+    for s in ("final", family):
+        cells |= set(_cells_for(cell_keys(s, wspec if s == "weather" else None), feats))
+    for r in found["anti"]:
+        if r["cell"] in cells:
+            return -1, f"{r['cell']} (ROI {r['roi']:+.0%}, n={r['n']})"
+    tier, why = 0, "aucune preuve"
+    for r in found["niches"]:
+        if r["cell"] in cells:
+            t = 2 if r["status"] == "CONFIRMÉE" else 1
+            if t > tier:
+                tier, why = t, f"{r['cell']} {r['status']}"
+    sk, n = _live_skill_src(state, family)
+    if tier < 1 and sk is not None and n >= skill_min_n and sk > 0:
+        tier, why = 1, f"skill live {family} {sk:+.1%} (n={n})"
+    return tier, why
+
+
+def info_value(state: dict, src: str, wspec, feats: dict, mk: Optional[dict] = None) -> int:
+    """Valeur d'information d'un candidat d'exploration (0 à 2): +1 s'il tombe dans une cellule encore sous-échantillonnée
+    (n < NICHE_MIN_N), +1 s'il se règle en <= 3 jours (plus de résolutions par semaine = apprentissage plus rapide)."""
+    lab = state.get("niche_lab", {})
+    under = any(len((lab.get(c) or {}).get("r", [])) < NICHE_MIN_N for c in _cells_for(cell_keys(src, wspec), feats))
+    fast = bool(mk) and (mk.get("days_left") if mk.get("days_left") is not None else 99) <= 3
+    return int(under) + int(fast)
+
+
+def explore_rank(state: dict, c: tuple, pool: dict, scored: dict, found: dict) -> tuple:
+    """Clé de tri de l'exploration; c = (edge, mid, src, p, si, ...): niche confirmée > cellule à apprendre/résolution rapide > edge."""
+    w = scored[c[1]].get("wspec")
+    f = candidate_features(c[2], c[4], pool[c[1]], w)
+    return (niche_priority(state, c[2], w, f, found), info_value(state, c[2], w, f, pool[c[1]]), c[0])
 
 
 def niche_report(state: dict, top: int = 8) -> list:
@@ -606,6 +657,26 @@ def selftest() -> None:
     assert in_anti_niche(lab, "crypto", None, niche_features("NO", 0.20, 0.06, 300, 0.07, 20), f)
     assert in_anti_niche(lab, "weather", {"lead": 0}, feats_w, f) is None
     assert any("Niches détectées" in l for l in niche_report(lab))
+    # Paliers de preuve
+    feats_n = niche_features("NO", 0.20, 0.06, 300, 0.07, 20)
+    t, why = evidence_tier(lab, "crypto", None, feats_n, f)
+    assert t == -1, (t, why)                                                       # zone à éviter
+    t, why = evidence_tier(lab, "weather", {"lead": 0, "intraday": True}, feats_w, f)
+    assert t == 2, (t, why)                                                        # niche confirmée
+    assert evidence_tier({"niche_lab": {}}, "weather", None, feats_w)[0] == 0      # rien de prouvé
+    sk_state = {"niche_lab": {}, "eval": {"crypto": [[0.8, 1.0]] * 30}}
+    assert evidence_tier(sk_state, "crypto", None, feats_n)[0] == 1                # skill live positif => palier 1
+    sk_state["eval"]["crypto"] = [[1.2, 1.0]] * 30
+    assert evidence_tier(sk_state, "crypto", None, feats_n)[0] == 0
+    # Info + tri de l'exploration: la niche confirmée passe devant, puis cellule sous-échantillonnée / résolution rapide
+    mk_slow = {"days_left": 20, "liq": 1500.0, "spread": 0.02}
+    mk_fast = {"days_left": 1, "liq": 1500.0, "spread": 0.02}
+    assert info_value({"niche_lab": {}}, "crypto", None, feats_n, mk_fast) == 2 and info_value({"niche_lab": {}}, "crypto", None, feats_n, mk_slow) == 1
+    pool_t = {"a": mk_slow, "b": mk_fast}
+    sc_t = {"a": {"wspec": None}, "b": {"wspec": None}}
+    ra = explore_rank({"niche_lab": {}}, (0.20, "a", "crypto", 0.5, ("NO", 0.2, 0.5, 0.2)), pool_t, sc_t, {"niches": [], "anti": []})
+    rb = explore_rank({"niche_lab": {}}, (0.10, "b", "crypto", 0.5, ("NO", 0.2, 0.5, 0.1)), pool_t, sc_t, {"niches": [], "anti": []})
+    assert rb > ra                                                                  # résolution rapide devant un edge un peu plus grand
     print("shared_bot_rules: tous les tests passent.")
 
 

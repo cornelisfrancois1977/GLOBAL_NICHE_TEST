@@ -92,7 +92,7 @@ def gemini_block(st: dict, closed: list, days: int = 30) -> dict:
     for u in usage.values():
         tot.update(u)
     audits = {k.split(":", 1)[1]: v for k, v in tot.items() if k.startswith("audit:")}
-    n_calls = sum(v for k, v in tot.items() if k.split(":")[0] in ("audit", "probs", "postmortem") and not k.endswith(":CAP"))
+    n_calls = sum(v for k, v in tot.items() if k.split(":")[0] in ("audit", "probs", "postmortem") and not k.endswith((":CAP", ":CACHE", ":EMPTY")))
     vet = st.get("veto_results") or []
     ppd = [v["pnl_per_dollar"] for v in vet if "pnl_per_dollar" in v]
     main = [c for c in closed if not str(c.get("family", "")).startswith("explore")]
@@ -116,7 +116,7 @@ def gemini_block(st: dict, closed: list, days: int = 30) -> dict:
         k += 1
     return {
         "days_logged": len(usage), "audits": audits, "calls": n_calls, "calls_per_day": (n_calls / len(usage) if usage else None),
-        "probs_calls": sum(v for k_, v in tot.items() if k_.startswith("probs:")), "probs_mkts": tot.get("probs_mkts:N", 0),
+        "probs_calls": tot.get("probs:OK", 0) + tot.get("probs:ERR", 0), "probs_cache": tot.get("probs:CACHE", 0), "probs_err": tot.get("probs:ERR", 0),
         "postmortems": sum(v for k_, v in tot.items() if k_.startswith("postmortem:")),
         "veto_n": len(ppd), "veto_mean": (sum(ppd) / len(ppd) if ppd else None),
         "veto_lost_share": (sum(1 for x in ppd if x < 0) / len(ppd) if ppd else None),
@@ -162,12 +162,28 @@ def analyze(key: str, label: str, st: dict) -> dict:
     week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     past = [v for d, v in curve if d <= week_ago]
     pos = st.get("positions", {})
+    vers = st.get("versions") or {}
+    cur_v = max(vers, key=vers.get) if vers else None
+    cur = [x for x in closed if cur_v and x.get("ver") == cur_v]
+    old = [x for x in closed if not (cur_v and x.get("ver") == cur_v)]
+    by_tier = {}
+    for x in closed:
+        if x.get("tier") is not None:
+            by_tier.setdefault(int(x["tier"]), []).append(x)
+    lab = st.get("niche_lab") or {}
+    lens = [len(d.get("r", [])) for d in lab.values()]
+    learn = {"obs": sum(len((lab.get(f"final|{s}") or {}).get("r", [])) for s in ("YES", "NO")), "cells": len(lens),
+             "c15": sum(1 for n in lens if n >= 15), "c30": sum(1 for n in lens if n >= 30)}
     return {
+        "version": cur_v, "version_since": vers.get(cur_v) if cur_v else None, "cur": _agg(cur), "old": _agg(old),
+        "by_tier": {t: _agg(v) for t, v in sorted(by_tier.items())}, "learn": learn,
         "key": key, "label": label, "equity": eq, "start": start, "perf": (eq / start - 1.0 if start else None),
         "week": (eq / past[-1] - 1.0 if past else None), "mdd": mdd if curve else None, "cash": st.get("cash", 0.0),
         "all": _agg(closed), "main": _agg(main), "explore": _agg(explore), "families": {k: _agg(v) for k, v in fam.items()},
         "open_n": len(pos), "open_cost": sum(p.get("cost", 0.0) for p in pos.values()),
         "quarantine": st.get("quarantine") or {}, "curve": curve, "gemini": gemini_block(st, closed),
+        "skills": {k: (v, ((st.get("skill_log") or {}).get(max(st["skill_log"]), {}).get("n") or {}).get(k, 0))
+                   for k, v in (((st.get("skill_log") or {}).get(max(st["skill_log"]), {}).get("skill") or {}).items() if st.get("skill_log") else [])},
         "niches": (sbr.discover_niches(st) if sbr and st.get("niche_lab") else None),
     }
 
@@ -190,13 +206,17 @@ def explain(ms: list) -> list:
         out.append("Classement depuis le départ: " + " > ".join(f"{m['label'].split(' · ')[0]} ({_pct(m['perf'])})" for m in ranked) + ".")
     small = [m["label"].split(" · ")[0] for m in ms if m["all"]["n"] < MIN_CLOSED_TO_CONCLUDE]
     if small:
-        out.append(f"Prudence: {', '.join(small)} n'ont pas {MIN_CLOSED_TO_CONCLUDE} paris clos — l'écart observé peut être du hasard.")
+        out.append(f"Prudence: {', '.join(small)} {'a' if len(small) == 1 else 'ont'} moins de {MIN_CLOSED_TO_CONCLUDE} paris clos — l'écart observé peut être du hasard.")
     for m in ms:
         fams = sorted(((k, v) for k, v in m["families"].items() if v["n"] >= 3), key=lambda kv: -kv[1]["pnl"])
         if fams:
             b, w = fams[0], fams[-1]
-            out.append(f"{m['label'].split(' · ')[0]}: gain porté par « {b[0]} » ({_usd(b[1]['pnl'])}, {b[1]['n']} paris)"
-                       + (f", frein: « {w[0]} » ({_usd(w[1]['pnl'])})" if w[1]["pnl"] < 0 and w[0] != b[0] else "") + ".")
+            name = m['label'].split(' · ')[0]
+            if b[1]["pnl"] > 0:
+                out.append(f"{name}: gain porté par « {b[0]} » ({_usd(b[1]['pnl'])}, {b[1]['n']} paris)"
+                           + (f", frein: « {w[0]} » ({_usd(w[1]['pnl'])})" if w[1]["pnl"] < 0 and w[0] != b[0] else "") + ".")
+            else:
+                out.append(f"{name}: aucune famille gagnante (n≥3); la moins mauvaise est « {b[0]} » ({_usd(b[1]['pnl'])}), la pire « {w[0]} » ({_usd(w[1]['pnl'])}).")
         ex, ma = m["explore"], m["main"]
         if ex["n"] and ma["n"]:
             out.append(f"{m['label'].split(' · ')[0]}: livre principal {_pct(ma['roi'])} sur {ma['n']} paris; exploration {_pct(ex['roi'])} sur {ex['n']}.")
@@ -205,6 +225,12 @@ def explain(ms: list) -> list:
     for m in ms:
         g = m["gemini"]
         out.append(f"Gemini dans {m['label'].split(' · ')[0]}: " + "; ".join(gemini_verdict(g)) + ".")
+    tiers = [(m["label"].split(" · ")[0], m["by_tier"]) for m in ms if len(m["by_tier"]) >= 2]
+    for name, bt in tiers:
+        lo, hi = bt[min(bt)], bt[max(bt)]
+        if lo["n"] >= 5 and hi["n"] >= 5:
+            out.append(f"{name}: paliers de preuve — T{min(bt)} {_pct(lo['roi'], 0)} (n={lo['n']}) contre T{max(bt)} {_pct(hi['roi'], 0)} (n={hi['n']}); "
+                       + ("les paliers semblent prédictifs." if hi["roi"] is not None and lo["roi"] is not None and hi["roi"] > lo["roi"] else "pas (encore) de lien visible."))
     cp = [(m["label"].split(" · ")[0], m["gemini"]["calls_per_day"]) for m in ms if m["gemini"]["calls_per_day"] is not None]
     if cp:
         out.append("Intensité d'usage de Gemini (appels/jour, 30 j): " + ", ".join(f"{k} {v:.0f}" for k, v in cp) + ".")
@@ -309,7 +335,7 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
     for lab, fn in (
         ("Appels Gemini par jour (30 j)", lambda g: "n/a" if g["calls_per_day"] is None else f"{g['calls_per_day']:.0f}"),
         ("Audits: verdicts (30 j)", lambda g: ", ".join(f"{k} {v}" for k, v in sorted(g["audits"].items())) or "—"),
-        ("Probabilités Gemini (appels / marchés)", lambda g: f"{g['probs_calls']} / {g['probs_mkts']}"),
+        ("Probabilités Gemini (appels / en cache / erreurs)", lambda g: f"{g['probs_calls']} / {g['probs_cache']} / {g['probs_err']}"),
         ("Poids de Gemini dans le mélange (moy. 30 j)", lambda g: "n/a" if g["weight_avg30"] is None else f"{g['weight_avg30']:.0%}"),
         ("Skill de Gemini vs prix (n)", lambda g: "n/a" if g["skill"] is None else f"{g['skill']:+.1%} ({g['skill_n']})"),
         ("Skill du modèle final vs prix", lambda g: _pct(g["skill_final"])),
@@ -320,12 +346,29 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
     ):
         g_rows.append([lab, *[fn(m["gemini"]) for m in ms]])
     verdict_rows = [[m["label"], " ; ".join(gemini_verdict(m["gemini"]))] for m in ms]
+    def _nn(m, key):
+        return len((m["niches"] or {}).get(key, [])) if m["niches"] else 0
+    learn_rows = [
+        ["Observations du labo (marchés résolus)", *[str(m["learn"]["obs"]) for m in ms]],
+        ["Cellules suivies / n≥15 / n≥30", *[f"{m['learn']['cells']} / {m['learn']['c15']} / {m['learn']['c30']}" for m in ms]],
+        ["Niches détectées / zones à éviter", *[f"{_nn(m, 'niches')} / {_nn(m, 'anti')}" for m in ms]],
+        ["Version de stratégie (depuis)", *[f"{m['version'] or 'legacy'} ({m['version_since'] or '—'})" for m in ms]],
+        ["Paris clos: version courante / avant (ROI, n)", *[f"{_pct(m['cur']['roi'], 0)} ({m['cur']['n']}) / {_pct(m['old']['roi'], 0)} ({m['old']['n']})" for m in ms]],
+        ["ROI par palier de preuve (T0 aucune / T1 candidate / T2 confirmée)", *[" · ".join(f"T{t} {_pct(a['roi'], 0)} (n={a['n']})" for t, a in m["by_tier"].items()) or "—" for m in ms]],
+    ]
+    srcs = sorted({k for m in ms for k, (v, n) in m["skills"].items() if v is not None})
+    skill_rows = [[k, *[("—" if m["skills"].get(k, (None, 0))[0] is None else f"{m['skills'][k][0]:+.1%} (n={m['skills'][k][1]})") for m in ms]] for k in srcs]
     niche_rows = []
     for m in ms:
         nn = m["niches"]
         if nn and nn["niches"]:
-            for r in nn["niches"][:3]:
-                niche_rows.append([m["label"].split(" · ")[0], r["cell"], f"{r['n']}", _pct(r["roi"]), _pct(r["lcb"]), r["status"]])
+            groups = {}
+            for r in nn["niches"]:
+                groups.setdefault((r["n"], round(r["roi"], 4)), []).append(r)       # même n et même ROI = même échantillon
+            for rs in list(groups.values())[:3]:
+                r = min(rs, key=lambda x: len(x["cell"]))
+                niche_rows.append([m["label"].split(" · ")[0], r["cell"] + (f" (+{len(rs) - 1} équivalentes)" if len(rs) > 1 else ""),
+                                   f"{r['n']}", _pct(r["roi"]), _pct(r["lcb"]), r["status"]])
     parts = [f"<div style='{_CSS};max-width:820px'>", f"<h2 style='margin:0 0 4px'>Comparaison des 3 bots Polymarket — {today}</h2>",
              "<p style='color:#666;margin:0 0 14px'>Paper trading. Les écarts sont significatifs seulement avec assez de paris clos.</p>"]
     if narrative:
@@ -336,6 +379,11 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
     parts += ["<h3>Performance</h3>", _table(["Indicateur", *short], perf_rows),
               "<h3>Par famille de marché</h3>", _table(["Famille", *short], fam_rows or [["—", "—", "—", "—"]]),
               "<h3>Apport de Gemini</h3>", _table(["Mesure", *short], g_rows), _table(["Bot", "Verdict"], verdict_rows)]
+    parts += ["<h3>Progression de l'apprentissage</h3>", _table(["Mesure", *short], learn_rows),
+              "<p style='color:#666;font-size:12px;margin-top:-10px'>La mise du livre principal suit la preuve (T0 = mise minimale, T1 ≤ 0,5 % du capital, T2 = plafond normal). "
+              "Si T2 ne bat pas T0 une fois n suffisant, les paliers ne prédisent rien et il faut revoir les seuils.</p>"]
+    if skill_rows:
+        parts += ["<h3>Skill live par source (1 − Brier source / Brier prix; > 0 = bat le marché)</h3>", _table(["Source", *short], skill_rows)]
     if cfg_rows:
         parts += ["<h3>Réglages qui différencient les bots</h3>", _table(["Réglage", *short], cfg_rows)]
     if niche_rows:
@@ -380,11 +428,17 @@ def demo_states() -> dict:
             cost = rnd.choice([5.0, 10.0]) if not fam.startswith("explore") else 2.0
             pnl = cost * (1.0 if win else -1.0)
             closed.append({"id": str(j), "family": fam, "cost": cost, "pnl": pnl, "outcome": "YES" if win else "NO", "p_final": rnd.uniform(0.3, 0.7),
-                           "srcs": {"gemini": rnd.uniform(0.2, 0.8)} if rnd.random() < 0.5 else {}, "why": "ok", "audit": None if fam.startswith("explore") else "OK"})
+                           "srcs": {"gemini": rnd.uniform(0.2, 0.8)} if rnd.random() < 0.5 else {}, "why": "ok", "audit": None if fam.startswith("explore") else "OK", "ver": "2026-12-08-learn1" if j > 30 else None,
+                           "tier": None if fam.startswith("explore") else rnd.choice([0, 0, 1, 2])})
             eq += pnl
         sl = {(today - timedelta(days=40 - d)).strftime("%Y-%m-%d"): {"equity": b0 + (eq - b0) * d / 40, "skill": {"gemini": 0.02 * (i - 1), "final": 0.01}, "n": {"gemini": 30}, "w": {"gemini": 0.1 + 0.05 * i}} for d in range(41)}
-        gu = {(today - timedelta(days=d)).strftime("%Y-%m-%d"): {"audit:OK": 5, "audit:REJECT": 1 + i, "probs:OK": 4, "probs_mkts:N": 40, "postmortem:OK": 2} for d in range(20)}
-        out[key] = {"cash": eq, "positions": {}, "closed": closed, "bankroll0": b0, "skill_log": sl, "gemini_usage": gu,
+        gu = {(today - timedelta(days=d)).strftime("%Y-%m-%d"): {"audit:OK": 5, "audit:REJECT": 1 + i, "probs:OK": 4, "probs:CACHE": 30, "postmortem:OK": 2} for d in range(20)}
+        nl = {}
+        if sbr:
+            for q in range(40):
+                sbr.niche_record(nl, ["weather", "final"], sbr.niche_features("NO", 0.55, 0.1, 1500, 0.02, 2, 0, False), 0.8 if rnd.random() < 0.6 else -1.0, event=f"e{q}")
+        out[key] = {"cash": eq, "positions": {}, "closed": closed, "bankroll0": b0, "skill_log": sl, "gemini_usage": gu, **nl,
+                    "versions": {"2026-12-08-learn1": today.strftime("%Y-%m-%d")},
                     "veto_results": [{"pnl_per_dollar": rnd.choice([-1.0, -1.0, 1.2])} for _ in range(14 + 3 * i)]}
     return out
 
@@ -411,6 +465,7 @@ def selftest() -> None:
     ms = [analyze(k, lab, st[k]) for k, lab, _ in BOTS]
     assert all(m["all"]["n"] > 50 and m["gemini"]["veto_n"] >= 14 and m["gemini"]["calls_per_day"] > 0 for m in ms)
     subject, plain, html_body = build_email(ms, "2026-12-08", None, False)
+    assert "Progression de l'apprentissage" in html_body and ms[0]["learn"]["obs"] > 0 and ms[0]["by_tier"]
     assert "Comparaison" in subject and "Apport de Gemini" in html_body and "<table" in html_body and "veto" in plain
     assert audit_status({"family": "explore_weather"}) == "NONE" and audit_status({"family": "weather", "why": "(audit Gemini indisponible - mise réduite 50%)"}) == "DEGRADED"
     assert audit_status({"family": "weather", "why": "ok"}) == "APPROVED"
