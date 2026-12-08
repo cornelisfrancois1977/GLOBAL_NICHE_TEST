@@ -52,7 +52,7 @@ class BotProfile:
 
 BOT_1_PROFILE = BotProfile("bot1_weather_generic", 1000.0, weather_signal_edge=0.12, weather_signal_max_edge=0.25)
 BOT_2_PROFILE = BotProfile("bot2_multifamily", 1000.0)
-BOT_3_PROFILE = BotProfile("bot3_niches_intraday", 5000.0, max_explore_stake=3.0)
+BOT_3_PROFILE = BotProfile("bot3_niches_intraday", 5000.0, max_explore_stake=10.0)
 
 
 # ---------------------------------------------------------------------------
@@ -474,6 +474,21 @@ def niche_report(state: dict, top: int = 8) -> list:
 
 
 # ---------------------------------------------------------------------------
+# 4d. Compteurs d'usage de Gemini (pour comparer l'apport de Gemini entre bots)
+# ---------------------------------------------------------------------------
+
+
+def gemini_usage(state: dict, kind: str, verdict: str = "OK", today: Optional[str] = None, n: int = 1) -> None:
+    """state['gemini_usage'][jour]['<usage>:<verdict>'] += n   (usages: audit, probs, probs_mkts, postmortem). Conserve 120 jours."""
+    day = today or time.strftime("%Y-%m-%d", time.gmtime())
+    u = state.setdefault("gemini_usage", {}).setdefault(day, {})
+    k = f"{kind}:{verdict}"
+    u[k] = u.get(k, 0) + n
+    for d in sorted(state["gemini_usage"])[:-120]:
+        state["gemini_usage"].pop(d)
+
+
+# ---------------------------------------------------------------------------
 # 5. Badge du rapport contrefactuel
 # ---------------------------------------------------------------------------
 
@@ -523,7 +538,7 @@ def selftest() -> None:
     assert main_pos_frac({"closed": [{**c, "pnl": -1.0} for c in cl]}, P, 0.02) == 0.01
     # Exploration
     assert explore_stake(BOT_2_PROFILE, 1000.0, 2.0, 0.002, proven=True) == 2.0                       # plafond 2$
-    assert explore_stake(BOT_3_PROFILE, 5000.0, 2.0, 0.002) == 3.0
+    assert explore_stake(BOT_3_PROFILE, 5000.0, 2.0, 0.002) == 10.0
     assert explore_stake(BOT_3_PROFILE, 5000.0, 2.0, 0.002, weather_signal=True) == 2.0
     assert is_weather_signal(["weather_L0", "weather"], 0.30, BOT_2_PROFILE)
     assert not is_weather_signal(["weather_L1", "weather"], 0.30, BOT_2_PROFILE)
@@ -548,6 +563,10 @@ def selftest() -> None:
         raise AssertionError("aurait dû lever")
     except json.JSONDecodeError:
         pass
+    # Compteurs Gemini
+    gu = {}
+    gemini_usage(gu, "audit", "REJECT", "2026-12-01"); gemini_usage(gu, "audit", "REJECT", "2026-12-01"); gemini_usage(gu, "probs_mkts", "N", "2026-12-01", n=12)
+    assert gu["gemini_usage"]["2026-12-01"] == {"audit:REJECT": 2, "probs_mkts:N": 12}
     # Badge
     assert sim_badge("weather_L0", "0.25", 8, 0.40, 1.2, False).startswith("⚡")
     assert sim_badge("weather_L0", "0.05", 8, 0.40, 1.2, False) == ""
