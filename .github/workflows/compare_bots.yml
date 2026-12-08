@@ -1,0 +1,30 @@
+name: Compare bots Polymarket
+
+on:
+  schedule:
+    - cron: "30 23 * * 0"        # chaque dimanche, 23h30 UTC
+  workflow_dispatch:
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests matplotlib
+      - name: Comparer les 3 bots et envoyer l'e-mail
+        run: python compare_bots.py
+        env:
+          # URL du fichier d'état de chaque dépôt, ex.:
+          # https://api.github.com/repos/OWNER/REPO/contents/state/polymarket_state.json?ref=main
+          BOT1_STATE: ${{ secrets.BOT1_STATE_URL }}
+          BOT2_STATE: ${{ secrets.BOT2_STATE_URL }}
+          BOT3_STATE: ${{ secrets.BOT3_STATE_URL }}
+          GH_TOKEN: ${{ secrets.GH_READ_TOKEN }}        # jeton fine-grained, lecture du contenu des 3 dépôts
+          EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
+          COMPARE_GEMINI: "1"                           # optionnel: résumé rédigé par Gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
