@@ -76,3 +76,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-08T20:01:17+00:00,open,7611430,"Will the price of Bitcoin be between $44,000 and $46,000 on December 12?",YES,51.1892,0.185,,0.3906,0.2056
 2026-12-08T20:01:17+00:00,open,7638246,"Will the price of Bitcoin be between $42,000 and $44,000 on December 13?",YES,75.76,0.125,,0.2792,0.1542
 2026-12-08T20:01:17+00:00,open,7650780,"Will Bitcoin dip to $42,000 December 7-13?",NO,11.764,0.805,,0.05,0.145
+2026-12-08T23:00:58+00:00,settle,7431440,Will Paris Saint-Germain FC win on 2026-12-08?,NO,19.1111,1.0,9.6511,,
+2026-12-08T23:00:58+00:00,settle,7431444,Will FC Barcelona win on 2026-12-08?,NO,18.7327,0.0,-9.46,,
