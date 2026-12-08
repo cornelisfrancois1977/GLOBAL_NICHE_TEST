@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.241,
+   "mark": 0.242,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.84,
+   "mark": 0.85,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -137,7 +137,7 @@
    "opened": "2026-12-05",
    "p_final": 0.42,
    "edge": 0.08500000000000008,
-   "mark": 0.49,
+   "mark": 0.52,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5637906373470752,
    "edge": 0.24879063734707524,
-   "mark": 0.32,
+   "mark": 0.35,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3896108407506216,
    "edge": 0.24761084075062156,
-   "mark": 0.051,
+   "mark": 0.087,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-07",
    "p_final": 0.364821214729304,
    "edge": 0.241821214729304,
-   "mark": 0.078,
+   "mark": 0.058,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.19,
+   "mark": 0.23,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5065163280206405,
    "edge": 0.21151632802064052,
-   "mark": 0.11,
+   "mark": 0.15,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -317,7 +317,7 @@
    "opened": "2026-12-08",
    "p_final": 0.43704950618784816,
    "edge": 0.17204950618784814,
-   "mark": 0.25,
+   "mark": 0.23,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -9496,6 +9496,55 @@
    "spread": 0.020000000000000018,
    "dl": 5.457703916193158,
    "ev": "1520951"
+  },
+  "680951": {
+   "ts": 1796756448.671891,
+   "p_mkt": 0.0145,
+   "niche_econ": 0.03,
+   "gemini": null,
+   "final": 0.014499999999999996,
+   "x": null,
+   "wspec": {
+    "kind": "niche",
+    "niche": "econ",
+    "series": "CPIAUCSL",
+    "transform": "yoy",
+    "mode": "above",
+    "thr": 5.0,
+    "step": 0.1,
+    "unit": "2027-01-01",
+    "mu": 4.081,
+    "sigma": 0.464,
+    "last_obs": "2026-10-01"
+   },
+   "ask": 0.021,
+   "bid": 0.008,
+   "liq": 31446.68608,
+   "spread": 0.013000000000000001,
+   "dl": 23.415198742498955,
+   "ev": "80773"
+  },
+  "7650761": {
+   "ts": 1796756448.671891,
+   "p_mkt": 0.165,
+   "stat": 0.12878655230841674,
+   "ml": 0.10651889663311154,
+   "gemini": 0.05,
+   "final": 0.15815532524551787,
+   "x": {
+    "logit_p": -1.6214862509502748,
+    "chg_1d": -0.06,
+    "chg_7d": -0.07999999999999999,
+    "std_7d": 0.05493137192262519,
+    "log_days": 1.85879449230516
+   },
+   "wspec": null,
+   "ask": 0.17,
+   "bid": 0.16,
+   "liq": 57090.3097,
+   "spread": 0.010000000000000009,
+   "dl": 5.415997573090372,
+   "ev": "1520951"
   }
  },
  "cooldown": {
@@ -10695,6 +10744,12 @@
   {
    "date": "2026-12-08",
    "equity": 4729.84,
+   "cash": 4335.77,
+   "open": 16
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 4733.11,
    "cash": 4335.77,
    "open": 16
   }
@@ -17727,6 +17782,12 @@
    "p": 0.95,
    "conf": "high",
    "q": "Will Bitcoin reach $52,000 December 7-13?"
+  },
+  "7650761": {
+   "date": "2026-12-08",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Bitcoin reach $54,000 December 7-13?"
   }
  },
  "model_info": {
@@ -18876,7 +18937,7 @@
    }
   },
   "2026-12-08": {
-   "equity": 4729.84,
+   "equity": 4733.11,
    "skill": {
     "stat": 0.1796,
     "ml": 0.1353,
@@ -20931,8 +20992,8 @@
  "quarantine": {},
  "gemini_usage": {
   "2026-12-08": {
-   "probs:OK": 4,
-   "probs_mkts:N": 64
+   "probs:OK": 5,
+   "probs_mkts:N": 80
   }
  }
 }
