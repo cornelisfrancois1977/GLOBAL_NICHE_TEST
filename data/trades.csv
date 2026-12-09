@@ -83,3 +83,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-09T15:01:34+00:00,open,7537901,"Will the price of Ethereum be between $1,500 and $1,600 on December 9?",YES,11.6005,0.831,,0.99,0.159
 2026-12-09T15:01:34+00:00,open,7580434,"Will the price of Bitcoin be above $52,000 on December 11?",YES,28.7761,0.335,,0.4807,0.1457
 2026-12-09T15:01:34+00:00,open,7638293,"Will the price of Ethereum be between $1,600 and $1,700 on December 13?",YES,47.0244,0.205,,0.3658,0.1608
+2026-12-09T16:01:23+00:00,open,7580406,"Will the price of Ethereum be above $1,600 on December 11?",YES,42.3684,0.228,,0.4183,0.1903
