@@ -78,3 +78,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-08T20:01:17+00:00,open,7650780,"Will Bitcoin dip to $42,000 December 7-13?",NO,11.764,0.805,,0.05,0.145
 2026-12-08T23:00:58+00:00,settle,7431440,Will Paris Saint-Germain FC win on 2026-12-08?,NO,19.1111,1.0,9.6511,,
 2026-12-08T23:00:58+00:00,settle,7431444,Will FC Barcelona win on 2026-12-08?,NO,18.7327,0.0,-9.46,,
+2026-12-09T05:01:12+00:00,open,7561350,"Will the price of Ethereum be above $1,400 on December 10?",YES,15.12,0.625,,0.7699,0.1449
