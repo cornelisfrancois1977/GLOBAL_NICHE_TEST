@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.248,
+   "mark": 0.265,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.9299999999999999,
+   "mark": 0.937,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -117,7 +117,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.75,
+   "mark": 0.77,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -137,7 +137,7 @@
    "opened": "2026-12-07",
    "p_final": 0.0947965306883271,
    "edge": 0.16020346931167295,
-   "mark": 0.81,
+   "mark": 0.914,
    "family": "explore_ml",
    "explore": true,
    "audit": "NONE",
@@ -157,7 +157,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5637906373470752,
    "edge": 0.24879063734707524,
-   "mark": 0.35,
+   "mark": 0.37,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3896108407506216,
    "edge": 0.24761084075062156,
-   "mark": 0.039,
+   "mark": 0.095,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-07",
    "p_final": 0.364821214729304,
    "edge": 0.241821214729304,
-   "mark": 0.029,
+   "mark": 0.016,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.26,
+   "mark": 0.28,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5065163280206405,
    "edge": 0.21151632802064052,
-   "mark": 0.03,
+   "mark": 0.092,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -277,7 +277,7 @@
    "opened": "2026-12-08",
    "p_final": 0.43704950618784816,
    "edge": 0.17204950618784814,
-   "mark": 0.27,
+   "mark": 0.06,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-08",
    "p_final": 0.36711127621144485,
    "edge": 0.24811127621144485,
-   "mark": 0.056,
+   "mark": 0.147,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -318,7 +318,7 @@
    "opened": "2026-12-08",
    "p_final": 0.6166419412436844,
    "edge": 0.16164194124368442,
-   "mark": 0.44,
+   "mark": 0.54,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -339,7 +339,7 @@
    "opened": "2026-12-08",
    "p_final": 0.390557580240459,
    "edge": 0.205557580240459,
-   "mark": 0.16,
+   "mark": 0.14,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -360,7 +360,7 @@
    "opened": "2026-12-08",
    "p_final": 0.2791890437462071,
    "edge": 0.15418904374620712,
-   "mark": 0.09,
+   "mark": 0.03,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -381,7 +381,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.8,
+   "mark": 0.83,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -402,7 +402,7 @@
    "opened": "2026-12-09",
    "p_final": 0.7698827531303116,
    "edge": 0.14488275313031163,
-   "mark": 0.58,
+   "mark": 0.69,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -9565,6 +9565,28 @@
    "spread": 0.010000000000000009,
    "dl": 5.040905891758976,
    "ev": "1520953"
+  },
+  "7650774": {
+   "ts": 1796803251.299588,
+   "p_mkt": 0.5995,
+   "stat": 0.6379243706681667,
+   "ml": 0.532788999661875,
+   "gemini": 0.05,
+   "final": 0.5995,
+   "x": {
+    "logit_p": 0.4033822079591551,
+    "chg_1d": -0.127,
+    "chg_7d": -0.14549999999999996,
+    "std_7d": 0.07122898457077335,
+    "log_days": 1.7705945529428173
+   },
+   "wspec": null,
+   "ask": 0.6,
+   "bid": 0.599,
+   "liq": 41632.36005,
+   "spread": 0.0010000000000000009,
+   "dl": 4.874344932384513,
+   "ev": "1520951"
   }
  },
  "cooldown": {
@@ -10854,6 +10876,12 @@
   {
    "date": "2026-12-09",
    "equity": 4729.26,
+   "cash": 4298.08,
+   "open": 20
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 4739.33,
    "cash": 4298.08,
    "open": 20
   }
@@ -18000,6 +18028,12 @@
    "p": 0.05,
    "conf": "high",
    "q": "Will Ethereum dip to $1,300 December 7-13?"
+  },
+  "7650774": {
+   "date": "2026-12-09",
+   "p": 0.05,
+   "conf": "medium",
+   "q": "Will Bitcoin dip to $46,000 December 7-13?"
   }
  },
  "model_info": {
@@ -19268,7 +19302,7 @@
    }
   },
   "2026-12-09": {
-   "equity": 4729.26,
+   "equity": 4739.33,
    "skill": {
     "stat": -0.0062,
     "ml": -0.0359,
@@ -21683,8 +21717,8 @@
    "postmortem:OK": 2
   },
   "2026-12-09": {
-   "probs:CACHE": 212,
-   "probs:OK": 4
+   "probs:CACHE": 235,
+   "probs:OK": 5
   }
  },
  "versions": {
