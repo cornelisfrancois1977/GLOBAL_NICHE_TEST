@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.246,
+   "mark": 0.247,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.16263023398033685,
    "edge": 0.06136976601966315,
-   "mark": 0.738,
+   "mark": 0.749,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
    "family": "generic",
    "audit": "APPROVE",
@@ -117,7 +117,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.73,
+   "mark": 0.71,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -157,7 +157,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5637906373470752,
    "edge": 0.24879063734707524,
-   "mark": 0.35,
+   "mark": 0.36,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3896108407506216,
    "edge": 0.24761084075062156,
-   "mark": 0.052,
+   "mark": 0.045,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.24,
+   "mark": 0.25,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-08",
    "p_final": 0.36711127621144485,
    "edge": 0.24811127621144485,
-   "mark": 0.065,
+   "mark": 0.066,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -318,7 +318,7 @@
    "opened": "2026-12-08",
    "p_final": 0.6166419412436844,
    "edge": 0.16164194124368442,
-   "mark": 0.39,
+   "mark": 0.41,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -360,7 +360,7 @@
    "opened": "2026-12-08",
    "p_final": 0.2791890437462071,
    "edge": 0.15418904374620712,
-   "mark": 0.11,
+   "mark": 0.1,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -381,7 +381,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.75,
+   "mark": 0.76,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -10765,6 +10765,12 @@
    "equity": 4729.03,
    "cash": 4307.53,
    "open": 19
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 4730.29,
+   "cash": 4307.53,
+   "open": 19
   }
  ],
  "eval": {
@@ -17707,9 +17713,9 @@
    "q": "Will Real Madrid CF win on 2026-12-09?"
   },
   "7581387": {
-   "date": "2026-12-06",
+   "date": "2026-12-09",
    "p": 0.08,
-   "conf": "high",
+   "conf": "medium",
    "q": "Will M\u00e1laga CF win on 2026-12-12?"
   },
   "7494399": {
@@ -19157,7 +19163,7 @@
    }
   },
   "2026-12-09": {
-   "equity": 4729.03,
+   "equity": 4730.29,
    "skill": {
     "stat": -0.0062,
     "ml": -0.0359,
@@ -21572,8 +21578,8 @@
    "postmortem:OK": 2
   },
   "2026-12-09": {
-   "probs:CACHE": 23,
-   "probs:OK": 1
+   "probs:CACHE": 46,
+   "probs:OK": 2
   }
  },
  "versions": {

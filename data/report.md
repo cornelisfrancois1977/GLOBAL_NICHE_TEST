@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-09 00:01 UTC
+## Polymarket paper — 2026-12-09 01:01 UTC
 
-Equity $4,729.03 (départ $5,000, -5.4%) | cash $4,307.53 | 19 paris ouverts | exposition $418.11
+Equity $4,730.29 (départ $5,000, -5.4%) | cash $4,307.53 | 19 paris ouverts | exposition $418.11
 Paris clos: 24 | taux de réussite 42% | ROI sur mises -63.1%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -84,18 +84,18 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $91.90 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
+| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $93.27 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $99.39 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $105.80 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $47.54 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will the price of Bitcoin be above $50,000 on December 9? | YES | $9.47 | 0.12 | $5.17 | 12-09 | exploration crypto edge +0.248 |
-| Will the price of Bitcoin be above $48,000 on December 10? | YES | $9.47 | 0.46 | $8.12 | 12-10 | exploration crypto edge +0.162 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $47.73 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will the price of Bitcoin be above $50,000 on December 9? | YES | $9.47 | 0.12 | $5.25 | 12-09 | exploration crypto edge +0.248 |
+| Will the price of Bitcoin be above $48,000 on December 10? | YES | $9.47 | 0.46 | $8.53 | 12-10 | exploration crypto edge +0.162 |
 | Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $8.70 | 12-12 | exploration crypto edge +0.206 |
-| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $8.33 | 12-13 | exploration crypto edge +0.154 |
-| Will Bitcoin dip to $42,000 December 7-13? | NO | $9.47 | 0.81 | $8.82 | 12-14 | exploration gemini edge +0.145 |
+| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $7.58 | 12-13 | exploration crypto edge +0.154 |
+| Will Bitcoin dip to $42,000 December 7-13? | NO | $9.47 | 0.81 | $8.94 | 12-14 | exploration gemini edge +0.145 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.77 | 12-15 | exploration gemini edge +0.185 |
-| Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.58 | 12-13 | exploration gemini edge +0.145 |
+| Government shutdown by December 12? | NO | $9.46 | 0.81 | $8.34 | 12-13 | exploration gemini edge +0.145 |
 | Will Thomas Aeschi win the Swiss Federal Council by-election? | NO | $3.00 | 0.74 | $3.38 | 12-10 | exploration ml edge +0.160 |
-| Will the price of Ethereum be between $1,400 and $1,500 on December 11? | YES | $3.00 | 0.32 | $3.33 | 12-11 | exploration crypto edge +0.249 |
-| Will the price of Bitcoin be between $50,000 and $52,000 on December 9? | YES | $3.00 | 0.14 | $1.10 | 12-09 | exploration crypto edge +0.248 |
+| Will the price of Ethereum be between $1,400 and $1,500 on December 11? | YES | $3.00 | 0.32 | $3.43 | 12-11 | exploration crypto edge +0.249 |
+| Will the price of Bitcoin be between $50,000 and $52,000 on December 9? | YES | $3.00 | 0.14 | $0.95 | 12-09 | exploration crypto edge +0.248 |
 | Will the price of Ethereum be between $1,200 and $1,300 on December 10? | YES | $3.00 | 0.12 | $1.29 | 12-10 | exploration crypto edge +0.242 |
