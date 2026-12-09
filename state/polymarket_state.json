@@ -117,7 +117,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.75,
+   "mark": 0.74,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-07",
    "p_final": 0.3896108407506216,
    "edge": 0.24761084075062156,
-   "mark": 0.035,
+   "mark": 0.034,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-07",
    "p_final": 0.364821214729304,
    "edge": 0.241821214729304,
-   "mark": 0.079,
+   "mark": 0.05,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.23,
+   "mark": 0.25,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -257,7 +257,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5065163280206405,
    "edge": 0.21151632802064052,
-   "mark": 0.06,
+   "mark": 0.055,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -277,7 +277,7 @@
    "opened": "2026-12-08",
    "p_final": 0.43704950618784816,
    "edge": 0.17204950618784814,
-   "mark": 0.26,
+   "mark": 0.25,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -297,7 +297,7 @@
    "opened": "2026-12-08",
    "p_final": 0.36711127621144485,
    "edge": 0.24811127621144485,
-   "mark": 0.047,
+   "mark": 0.055,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -318,7 +318,7 @@
    "opened": "2026-12-08",
    "p_final": 0.6166419412436844,
    "edge": 0.16164194124368442,
-   "mark": 0.36,
+   "mark": 0.39,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -339,7 +339,7 @@
    "opened": "2026-12-08",
    "p_final": 0.390557580240459,
    "edge": 0.205557580240459,
-   "mark": 0.18,
+   "mark": 0.17,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -360,7 +360,7 @@
    "opened": "2026-12-08",
    "p_final": 0.2791890437462071,
    "edge": 0.15418904374620712,
-   "mark": 0.11,
+   "mark": 0.1,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -381,7 +381,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.75,
+   "mark": 0.76,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -9522,6 +9522,28 @@
    "spread": 0.0009999999999999731,
    "dl": 2.790986386631374,
    "ev": "1487974"
+  },
+  "7650811": {
+   "ts": 1796788856.720324,
+   "p_mkt": 0.355,
+   "stat": 0.3434275309795563,
+   "ml": 0.41450524694167584,
+   "gemini": 0.05,
+   "final": 0.35500000000000004,
+   "x": {
+    "logit_p": -0.5971325273203567,
+    "chg_1d": -0.020000000000000018,
+    "chg_7d": 0.05499999999999999,
+    "std_7d": 0.044060023259358476,
+    "log_days": 1.7985539827798367
+   },
+   "wspec": null,
+   "ask": 0.36,
+   "bid": 0.35,
+   "liq": 49500.3642,
+   "spread": 0.010000000000000009,
+   "dl": 5.040905891758976,
+   "ev": "1520953"
   }
  },
  "cooldown": {
@@ -10781,6 +10803,12 @@
   {
    "date": "2026-12-09",
    "equity": 4729.15,
+   "cash": 4307.53,
+   "open": 19
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 4728.52,
    "cash": 4307.53,
    "open": 19
   }
@@ -17921,6 +17949,12 @@
    "p": 0.45,
    "conf": "medium",
    "q": "Will Elon Musk post 420-439 tweets from December 4 to December 11, 2026?"
+  },
+  "7650811": {
+   "date": "2026-12-09",
+   "p": 0.05,
+   "conf": "high",
+   "q": "Will Ethereum dip to $1,300 December 7-13?"
   }
  },
  "model_info": {
@@ -19175,7 +19209,7 @@
    }
   },
   "2026-12-09": {
-   "equity": 4729.15,
+   "equity": 4728.52,
    "skill": {
     "stat": -0.0062,
     "ml": -0.0359,
@@ -21590,8 +21624,8 @@
    "postmortem:OK": 2
   },
   "2026-12-09": {
-   "probs:CACHE": 93,
-   "probs:OK": 3
+   "probs:CACHE": 116,
+   "probs:OK": 4
   }
  },
  "versions": {
