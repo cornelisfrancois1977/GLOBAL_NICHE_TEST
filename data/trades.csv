@@ -79,3 +79,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-08T23:00:58+00:00,settle,7431440,Will Paris Saint-Germain FC win on 2026-12-08?,NO,19.1111,1.0,9.6511,,
 2026-12-08T23:00:58+00:00,settle,7431444,Will FC Barcelona win on 2026-12-08?,NO,18.7327,0.0,-9.46,,
 2026-12-09T05:01:12+00:00,open,7561350,"Will the price of Ethereum be above $1,400 on December 10?",YES,15.12,0.625,,0.7699,0.1449
+2026-12-09T12:00:51+00:00,settle,6619155,Will Thomas Aeschi win the Swiss Federal Council by-election?,NO,4.0268,1.0,1.0268,,
