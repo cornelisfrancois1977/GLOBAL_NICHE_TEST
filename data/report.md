@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-10 19:01 UTC
+## Polymarket paper — 2026-12-10 20:01 UTC
 
-Equity $4,875.90 (départ $5,000, -2.5%) | cash $4,457.45 | 21 paris ouverts | exposition $384.67
+Equity $4,872.62 (départ $5,000, -2.5%) | cash $4,447.70 | 22 paris ouverts | exposition $394.42
 Paris clos: 34 | taux de réussite 50% | ROI sur mises -27.0%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -17,7 +17,7 @@ Paris clos: 34 | taux de réussite 50% | ROI sur mises -27.0%
 
 **Livre principal:** 14 clos | réussite 43% | P&L $-237.04 | ROI -52.1%
 **Livre exploration:** 20 clos | réussite 55% | P&L $+79.17 | ROI +61.4%
-Exploration ouverte: 18 paris, $153.46 exposés
+Exploration ouverte: 19 paris, $163.21 exposés
 **ROI réalisé par edge d'entrée:** 0.05-0.10: n=12, ROI -24.1% | >=0.10: n=22, ROI -30.0%
 
 **Laboratoire contrefactuel** (1$ par marché résolu, premier instantané, jusqu'au règlement; ✔ VALIDÉ = n≥30, ROI≥3%, t≥1.0; ⚡ SIGNAL = ROI≥15%, n≥5, edge≥0.12)
@@ -89,16 +89,16 @@ Exploration ouverte: 18 paris, $153.46 exposés
 |---|---|---|---|---|---|---|
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $106.28 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $107.03 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $69.96 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026? | NO | $9.80 | 0.75 | $9.45 | 12-11 | exploration gemini edge +0.198 |
-| Will the price of Ethereum be above $1,400 on December 16? | NO | $9.76 | 0.32 | $9.61 | 12-16 | exploration crypto edge +0.219 |
-| US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $9.41 | 12-15 | exploration ml edge +0.160 |
-| Will the price of Bitcoin be above $48,000 on December 14? | NO | $9.76 | 0.57 | $9.50 | 12-14 | exploration crypto edge +0.144 |
-| Will Ethereum dip to $1,300 December 7-13? | NO | $9.72 | 0.74 | $10.57 | 12-14 | exploration gemini edge +0.205 |
-| Will the price of Bitcoin be above $46,000 on December 16? | NO | $9.72 | 0.38 | $9.59 | 12-16 | exploration crypto edge +0.179 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $67.25 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026? | NO | $9.80 | 0.75 | $10.01 | 12-11 | exploration gemini edge +0.198 |
+| Will the price of Ethereum be above $1,400 on December 16? | NO | $9.76 | 0.32 | $8.71 | 12-16 | exploration crypto edge +0.219 |
+| US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $9.55 | 12-15 | exploration ml edge +0.160 |
+| Will the price of Bitcoin be above $48,000 on December 14? | NO | $9.76 | 0.57 | $9.33 | 12-14 | exploration crypto edge +0.144 |
+| Will the price of Ethereum be above $1,500 on December 15? | NO | $9.75 | 0.61 | $9.75 | 12-15 | exploration crypto edge +0.148 |
+| Will Ethereum dip to $1,300 December 7-13? | NO | $9.72 | 0.74 | $10.96 | 12-14 | exploration gemini edge +0.205 |
+| Will the price of Bitcoin be above $46,000 on December 16? | NO | $9.72 | 0.38 | $9.33 | 12-16 | exploration crypto edge +0.179 |
 | Will the price of Bitcoin be above $50,000 on December 15? | NO | $9.67 | 0.44 | $16.08 | 12-15 | exploration crypto edge +0.193 |
 | Will the price of Ethereum be above $1,600 on December 11? | YES | $9.66 | 0.23 | $0.89 | 12-11 | exploration crypto edge +0.190 |
-| Will the price of Bitcoin be above $52,000 on December 11? | YES | $9.64 | 0.34 | $0.37 | 12-11 | exploration crypto edge +0.146 |
+| Will the price of Bitcoin be above $52,000 on December 11? | YES | $9.64 | 0.34 | $0.40 | 12-11 | exploration crypto edge +0.146 |
 | Will the price of Ethereum be between $1,600 and $1,700 on December 13? | YES | $9.64 | 0.21 | $1.88 | 12-13 | exploration crypto edge +0.161 |
 | Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $9.21 | 12-12 | exploration crypto edge +0.206 |
-| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $4.39 | 12-13 | exploration crypto edge +0.154 |
