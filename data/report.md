@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-10 09:01 UTC
+## Polymarket paper — 2026-12-10 09:25 UTC
 
-Equity $4,862.06 (départ $5,000, -2.8%) | cash $4,366.61 | 21 paris ouverts | exposition $457.42
+Equity $4,874.05 (départ $5,000, -2.5%) | cash $4,366.61 | 21 paris ouverts | exposition $457.42
 Paris clos: 29 | taux de réussite 52% | ROI sur mises -38.0%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -84,18 +84,18 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $103.60 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
+| Will James Talarico be TIME Person of the Year 2026? | NO | $96.63 | 0.78 | $114.06 | 12-31 | Aucun bogue de données détecté. Le marché politique semble cohérent et les prix respectent les règles de clôture. |
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $104.02 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $110.72 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $65.12 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Ethereum dip to $1,300 December 7-13? | NO | $9.72 | 0.74 | $9.72 | 12-14 | exploration gemini edge +0.205 |
-| Will the price of Bitcoin be above $50,000 on December 15? | NO | $9.67 | 0.44 | $15.43 | 12-15 | exploration crypto edge +0.193 |
-| Will the price of Ethereum be above $1,600 on December 11? | YES | $9.66 | 0.23 | $1.65 | 12-11 | exploration crypto edge +0.190 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $65.32 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Ethereum dip to $1,300 December 7-13? | NO | $9.72 | 0.74 | $9.79 | 12-14 | exploration gemini edge +0.205 |
+| Will the price of Bitcoin be above $50,000 on December 15? | NO | $9.67 | 0.44 | $14.99 | 12-15 | exploration crypto edge +0.193 |
+| Will the price of Ethereum be above $1,600 on December 11? | YES | $9.66 | 0.23 | $1.95 | 12-11 | exploration crypto edge +0.190 |
 | Will the price of Bitcoin be above $52,000 on December 11? | YES | $9.64 | 0.34 | $1.15 | 12-11 | exploration crypto edge +0.146 |
 | Will the price of Ethereum be between $1,600 and $1,700 on December 13? | YES | $9.64 | 0.21 | $2.35 | 12-13 | exploration crypto edge +0.161 |
-| Will the price of Bitcoin be above $48,000 on December 10? | YES | $9.47 | 0.46 | $7.70 | 12-10 | exploration crypto edge +0.162 |
-| Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $9.21 | 12-12 | exploration crypto edge +0.206 |
-| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $6.59 | 12-13 | exploration crypto edge +0.154 |
-| Will Bitcoin dip to $42,000 December 7-13? | NO | $9.47 | 0.81 | $9.53 | 12-14 | exploration gemini edge +0.145 |
+| Will the price of Bitcoin be above $48,000 on December 10? | YES | $9.47 | 0.46 | $8.33 | 12-10 | exploration crypto edge +0.162 |
+| Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $8.70 | 12-12 | exploration crypto edge +0.206 |
+| Will the price of Bitcoin be between $42,000 and $44,000 on December 13? | YES | $9.47 | 0.12 | $6.44 | 12-13 | exploration crypto edge +0.154 |
+| Will Bitcoin dip to $42,000 December 7-13? | NO | $9.47 | 0.81 | $9.76 | 12-14 | exploration gemini edge +0.145 |
 | Will FURIA Win the PGL Major Singapore 2026? | NO | $9.46 | 0.77 | $9.77 | 12-15 | exploration gemini edge +0.185 |
 | Government shutdown by December 12? | NO | $9.46 | 0.81 | $9.87 | 12-13 | exploration gemini edge +0.145 |
