@@ -1,5 +1,5 @@
 {
- "cash": 4356.889929066499,
+ "cash": 4347.089929066498,
  "bankroll0": 5000.0,
  "positions": {
   "678416": {
@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.338,
+   "mark": 0.402,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.16263023398033685,
    "edge": 0.06136976601966315,
-   "mark": 0.742,
+   "mark": 0.999,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.944,
+   "mark": 0.947,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.47,
+   "mark": 0.49,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-07",
    "p_final": 0.42445071979363763,
    "edge": 0.22945071979363763,
-   "mark": 0.28,
+   "mark": 0.27,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-08",
    "p_final": 0.43704950618784816,
    "edge": 0.17204950618784814,
-   "mark": 0.16,
+   "mark": 0.14,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-08",
    "p_final": 0.6166419412436844,
    "edge": 0.16164194124368442,
-   "mark": 0.57,
+   "mark": 0.59,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -258,7 +258,7 @@
    "opened": "2026-12-08",
    "p_final": 0.390557580240459,
    "edge": 0.205557580240459,
-   "mark": 0.14,
+   "mark": 0.13,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -300,7 +300,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.87,
+   "mark": 0.86,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -321,7 +321,7 @@
    "opened": "2026-12-09",
    "p_final": 0.7698827531303116,
    "edge": 0.14488275313031163,
-   "mark": 0.959,
+   "mark": 0.963,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -363,7 +363,7 @@
    "opened": "2026-12-09",
    "p_final": 0.3657633319392719,
    "edge": 0.1607633319392719,
-   "mark": 0.07,
+   "mark": 0.05,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -384,7 +384,7 @@
    "opened": "2026-12-09",
    "p_final": 0.41827498287603704,
    "edge": 0.19027498287603703,
-   "mark": 0.053,
+   "mark": 0.055,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -426,7 +426,7 @@
    "opened": "2026-12-10",
    "p_final": 0.05,
    "edge": 0.20499999999999996,
-   "mark": 0.81,
+   "mark": 0.83,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -447,7 +447,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.31000000000000005,
+   "mark": 0.29000000000000004,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -455,6 +455,27 @@
    "why": "exploration crypto edge +0.179",
    "srcs": {
     "crypto": 0.446
+   }
+  },
+  "7494404": {
+   "side": "NO",
+   "shares": 13.031914893617023,
+   "cost": 9.8,
+   "entry_price": 0.752,
+   "q": "Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?",
+   "event": "1487974",
+   "end_ts": 1797008400.0,
+   "opened": "2026-12-10",
+   "p_final": 0.05,
+   "edge": 0.19799999999999995,
+   "mark": 0.752,
+   "ver": "2026-12-08-learn1",
+   "family": "explore_gemini",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration gemini edge +0.198",
+   "srcs": {
+    "gemini": 0.05
    }
   }
  },
@@ -11668,6 +11689,28 @@
    "spread": 0.022000000000000002,
    "dl": 6.249357432753399,
    "ev": "1534920"
+  },
+  "7494404": {
+   "ts": 1796907650.476261,
+   "p_mkt": 0.256,
+   "stat": 0.22936832290452347,
+   "ml": 0.4004436536995843,
+   "gemini": 0.05,
+   "final": 0.256,
+   "x": {
+    "logit_p": -1.0668635903535293,
+    "chg_1d": 0.0315,
+    "chg_7d": 0.218,
+    "std_7d": 0.06826854572710232,
+    "log_days": 0.7728935166697306
+   },
+   "wspec": null,
+   "ask": 0.259,
+   "bid": 0.253,
+   "liq": 31541.33998,
+   "spread": 0.006000000000000005,
+   "dl": 1.1660246234249185,
+   "ev": "1487974"
   }
  },
  "cooldown": {
@@ -13151,6 +13194,12 @@
    "equity": 4857.24,
    "cash": 4356.89,
    "open": 22
+  },
+  {
+   "date": "2026-12-10",
+   "equity": 4900.57,
+   "cash": 4347.09,
+   "open": 23
   }
  ],
  "eval": {
@@ -20627,6 +20676,12 @@
    "p": 0.15,
    "conf": "medium",
    "q": "Will the Bank of Russia announce no change at the December 2026 meeting?"
+  },
+  "7494404": {
+   "date": "2026-12-10",
+   "p": 0.05,
+   "conf": "medium",
+   "q": "Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?"
   }
  },
  "model_info": {
@@ -21546,6 +21601,20 @@
    "edge": 0.179,
    "comment": "exploration crypto edge +0.179",
    "family": "explore_crypto"
+  },
+  {
+   "ts": 1796907688.539637,
+   "kind": "open",
+   "id": "7494404",
+   "q": "Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?",
+   "side": "NO",
+   "stake": 9.8,
+   "price": 0.752,
+   "p_side": 0.95,
+   "p_mkt_side": 0.744,
+   "edge": 0.198,
+   "comment": "exploration gemini edge +0.198",
+   "family": "explore_gemini"
   }
  ],
  "vetoes_open": {},
@@ -22028,7 +22097,7 @@
    }
   },
   "2026-12-10": {
-   "equity": 4857.24,
+   "equity": 4900.57,
    "skill": {
     "stat": 0.0138,
     "ml": -0.069,
@@ -24611,8 +24680,8 @@
    "postmortem:OK": 5
   },
   "2026-12-10": {
-   "probs:CACHE": 339,
-   "probs:OK": 10
+   "probs:CACHE": 362,
+   "probs:OK": 11
   }
  },
  "versions": {
