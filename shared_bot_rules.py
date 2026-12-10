@@ -49,6 +49,8 @@ class BotProfile:
     q_hours: float = 48.0                # durée d'exclusion (les règlements sont lents: 6 h ne laisse rien changer)
     q_probation_trials: int = 5          # paris clos sous probation avant réintégration
     q_probation_stake: float = 2.0       # mise plafonnée sous probation
+    explore_breaker_frac: float = 0.05   # frein: pertes d'exploration > 5 % du capital sur la fenêtre => plus de NOUVELLES positions d'exploration
+    explore_breaker_days: int = 30       # (le labo contrefactuel continue: la collecte de données ne s'arrête pas)
 
 
 BOT_1_PROFILE = BotProfile("bot1_weather_generic", 1000.0, weather_signal_edge=0.12, weather_signal_max_edge=0.25)
@@ -306,6 +308,17 @@ def quarantine_report(state: dict, now: float) -> list:
     return out
 
 
+def explore_breaker(state: dict, profile: BotProfile, now: float, equity0: float) -> dict:
+    """Frein de sécurité de l'exploration: P&L réalisé des paris d'exploration sur `explore_breaker_days` jours.
+    Sans état: la fenêtre glisse, donc l'exploration reprend dès que les pertes sortent de la fenêtre ou sont compensées.
+    Il ne choisit AUCUNE cellule (rien n'est retiré de l'exploration): il limite seulement la perte cumulée."""
+    since = now - profile.explore_breaker_days * 86400.0
+    cs = [c for c in state.get("closed", []) if str(c.get("family", "")).startswith("explore") and c.get("ts", 0) >= since]
+    pnl = sum(c.get("pnl", 0.0) for c in cs)
+    limit = profile.explore_breaker_frac * equity0
+    return {"tripped": pnl < -limit, "pnl": pnl, "limit": limit, "n": len(cs)}
+
+
 # ---------------------------------------------------------------------------
 # 4c. Laboratoire de niches: où le bot gagne-t-il VRAIMENT ?
 #     Chaque pari contrefactuel résolu est rangé dans des cellules (source × dimension). Une cellule est une « niche »
@@ -411,7 +424,7 @@ def discover_niches(state: dict, min_n: int = NICHE_MIN_N) -> dict:
             if n >= 30 and lcb > 0:
                 row["status"] = "CONFIRMÉE"
                 niches.append(row)
-            elif n >= 20 and row["t"] is not None and row["t"] >= 2.0 and mean >= 0.10:   # candidate: seuil durci (t>=1.5 sur ~20 cellules = faux positifs attendus)
+            elif row["t"] is not None and row["t"] >= 1.5 and mean >= 0.10:
                 row["status"] = "CANDIDATE"
                 niches.append(row)
         if n >= 20 and ucb < 0 and mean <= -0.15:
@@ -476,47 +489,6 @@ def evidence_tier(state: dict, family: str, wspec, feats: dict, found: Optional[
     if tier < 1 and sk is not None and n >= skill_min_n and sk > 0:
         tier, why = 1, f"skill live {family} {sk:+.1%} (n={n})"
     return tier, why
-
-
-def tier_stake_cap(tier: int, equity: float, profile: BotProfile) -> Optional[float]:
-    """Plafond de mise selon le palier de preuve. T0 = mise minimale du profil (2 $ / 10 $). T1 = max(2 x T0, 0,5 % equity),
-    donc TOUJOURS au-dessus de T0 (avant: le plancher MIN_BET rendait T0 == T1 pour le bot 1). T2 = None (plafond normal)."""
-    t0 = profile.max_explore_stake
-    if tier <= 0:
-        return round(t0, 2)
-    if tier == 1:
-        return round(max(2.0 * t0, 0.005 * equity), 2)
-    return None
-
-
-def value_estimate(state: dict, family: str, wspec, feats: dict, k: float = 30.0):
-    """ROI contrefactuel attendu d'un candidat = médiane, sur ses cellules du labo (final + famille) ayant n >= NICHE_MIN_N,
-    des moyennes rétrécies vers 0: mean x n/(n+k). Sert UNIQUEMENT à classer les candidats (jamais à relever une mise)."""
-    lab = state.get("niche_lab", {})
-    cells: set = set()
-    for s in ("final", family):
-        cells |= set(_cells_for(cell_keys(s, wspec if s == "weather" else None), feats))
-    vals = []
-    for c in cells:
-        r = (lab.get(c) or {}).get("r", [])
-        if len(r) >= NICHE_MIN_N:
-            n = len(r)
-            vals.append((sum(r) / n / 100.0) * n / (n + k))
-    if not vals:
-        return 0.0, 0
-    vals.sort()
-    return vals[len(vals) // 2], len(vals)
-
-
-def rank_key(state: dict, family: str, wspec, feats: dict, edge: float, spread, found: Optional[dict] = None):
-    """Clé de tri des candidats du livre principal, décroissante = meilleure valeur: (palier de preuve, ROI attendu rétréci,
-    -spread, edge). L'ancien tri par edge brut mettait en tête les edges les plus gonflés (malédiction du gagnant) alors que les
-    modèles de base perdent contre le prix. None = zone à éviter (pas de pari)."""
-    tier, _ = evidence_tier(state, family, wspec, feats, found)
-    if tier < 0:
-        return None
-    est, _n = value_estimate(state, family, wspec, feats)
-    return (tier, round(est, 4), -float(spread or 0.0), float(edge))
 
 
 def info_value(state: dict, src: str, wspec, feats: dict, mk: Optional[dict] = None) -> int:
@@ -698,6 +670,13 @@ def selftest() -> None:
     assert in_anti_niche(lab, "crypto", None, niche_features("NO", 0.20, 0.06, 300, 0.07, 20), f)
     assert in_anti_niche(lab, "weather", {"lead": 0}, feats_w, f) is None
     assert any("Niches détectées" in l for l in niche_report(lab))
+    # Frein d'exploration
+    P3 = BOT_2_PROFILE
+    stb = {"closed": [{"family": "explore_weather", "pnl": -6.0, "ts": 1000.0 + i} for i in range(10)] + [{"family": "weather", "pnl": -99.0, "ts": 1000.0}]}
+    b_ = explore_breaker(stb, P3, 1000.0 + 5 * 86400, 1000.0)
+    assert b_["tripped"] and abs(b_["pnl"] + 60.0) < 1e-9 and b_["n"] == 10                    # -60 $ < -5 % de 1000 $; le livre principal n'est pas compté
+    assert not explore_breaker(stb, P3, 1000.0 + 5 * 86400, 5000.0)["tripped"]                  # même perte, capital 5000 $: sous le seuil
+    assert not explore_breaker(stb, P3, 1000.0 + 45 * 86400, 1000.0)["tripped"]                 # les pertes sortent de la fenêtre: reprise
     # Paliers de preuve
     feats_n = niche_features("NO", 0.20, 0.06, 300, 0.07, 20)
     t, why = evidence_tier(lab, "crypto", None, feats_n, f)
@@ -718,18 +697,6 @@ def selftest() -> None:
     ra = explore_rank({"niche_lab": {}}, (0.20, "a", "crypto", 0.5, ("NO", 0.2, 0.5, 0.2)), pool_t, sc_t, {"niches": [], "anti": []})
     rb = explore_rank({"niche_lab": {}}, (0.10, "b", "crypto", 0.5, ("NO", 0.2, 0.5, 0.1)), pool_t, sc_t, {"niches": [], "anti": []})
     assert rb > ra                                                                  # résolution rapide devant un edge un peu plus grand
-    # Paliers: T1 > T0 pour tous les profils; classement par valeur
-    for P_ in (BOT_1_PROFILE, BOT_2_PROFILE, BOT_3_PROFILE):
-        assert tier_stake_cap(1, P_.bankroll, P_) > tier_stake_cap(0, P_.bankroll, P_) and tier_stake_cap(2, P_.bankroll, P_) is None
-    assert tier_stake_cap(0, 944.0, BOT_1_PROFILE) == 2.0 and tier_stake_cap(1, 944.0, BOT_1_PROFILE) == 4.72
-    assert tier_stake_cap(0, 4700.0, BOT_3_PROFILE) == 10.0 and tier_stake_cap(1, 4700.0, BOT_3_PROFILE) == 23.5
-    e_, n_ = value_estimate(lab, "weather", {"lead": 0, "intraday": True}, feats_w)
-    assert n_ > 0 and e_ > 0
-    assert value_estimate({"niche_lab": {}}, "weather", None, feats_w) == (0.0, 0)
-    k_good = rank_key(lab, "weather", {"lead": 0, "intraday": True}, feats_w, 0.09, 0.02, f)
-    k_bad = rank_key({"niche_lab": {}}, "weather", None, feats_w, 0.15, 0.02)       # edge plus grand mais aucune preuve
-    assert k_good > k_bad and k_bad[0] == 0
-    assert rank_key(lab, "crypto", None, feats_n, 0.10, 0.02, f) is None            # zone à éviter
     print("shared_bot_rules: tous les tests passent.")
 
 

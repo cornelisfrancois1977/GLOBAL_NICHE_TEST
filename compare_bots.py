@@ -172,11 +172,27 @@ def analyze(key: str, label: str, st: dict) -> dict:
             by_tier.setdefault(int(x["tier"]), []).append(x)
     lab = st.get("niche_lab") or {}
     lens = [len(d.get("r", [])) for d in lab.values()]
-    learn = {"obs": sum(len((lab.get(f"final|{s}") or {}).get("r", [])) for s in ("YES", "NO")), "cells": len(lens),
+    by_src: dict = {}
+    for cell, d in lab.items():
+        src, _, dim = cell.partition("|")
+        if dim in ("YES", "NO") and not src.startswith("weather_"):        # un enregistrement = une cellule « côté »; weather_L0/intraday doublonnent weather
+            by_src[src] = by_src.get(src, 0) + len(d.get("r", []))
+    learn = {"obs": sum(by_src.values()), "by_src": by_src, "cells": len(lens),
              "c15": sum(1 for n in lens if n >= 15), "c30": sum(1 for n in lens if n >= 30)}
+    sim_rows = []
+    for skey, d in (st.get("sim") or {}).items():
+        n = d.get("n", 0)
+        if n < 10:
+            continue
+        mean = d["pnl"] / n
+        var = max(0.0, d["sq"] / n - mean * mean) * n / (n - 1)
+        t = mean / (var / n) ** 0.5 if var > 0 else None
+        src, _, thr = skey.partition("|")
+        sim_rows.append({"src": src, "thr": thr, "n": n, "win": d["w"] / n, "roi": mean, "t": t,
+                         "ok": n >= 30 and mean >= 0.03 and t is not None and t >= 1.0})
     return {
         "version": cur_v, "version_since": vers.get(cur_v) if cur_v else None, "cur": _agg(cur), "old": _agg(old),
-        "by_tier": {t: _agg(v) for t, v in sorted(by_tier.items())}, "learn": learn,
+        "by_tier": {t: _agg(v) for t, v in sorted(by_tier.items())}, "learn": learn, "sim": sim_rows,
         "key": key, "label": label, "equity": eq, "start": start, "perf": (eq / start - 1.0 if start else None),
         "week": (eq / past[-1] - 1.0 if past else None), "mdd": mdd if curve else None, "cash": st.get("cash", 0.0),
         "all": _agg(closed), "main": _agg(main), "explore": _agg(explore), "families": {k: _agg(v) for k, v in fam.items()},
@@ -185,6 +201,7 @@ def analyze(key: str, label: str, st: dict) -> dict:
         "skills": {k: (v, ((st.get("skill_log") or {}).get(max(st["skill_log"]), {}).get("n") or {}).get(k, 0))
                    for k, v in (((st.get("skill_log") or {}).get(max(st["skill_log"]), {}).get("skill") or {}).items() if st.get("skill_log") else [])},
         "niches": (sbr.discover_niches(st) if sbr and st.get("niche_lab") else None),
+        "breaker": (sbr.explore_breaker(st, {"bot1": sbr.BOT_1_PROFILE, "bot2": sbr.BOT_2_PROFILE, "bot3": sbr.BOT_3_PROFILE}[key], datetime.now(timezone.utc).timestamp(), start) if sbr else None),
     }
 
 
@@ -318,6 +335,7 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
         ["Livre principal (ROI, n)", *[f"{_pct(m['main']['roi'])} ({m['main']['n']})" for m in ms]],
         ["Exploration (ROI, n)", *[f"{_pct(m['explore']['roi'])} ({m['explore']['n']})" for m in ms]],
         ["Positions ouvertes / engagé", *[f"{m['open_n']} / {_usd(m['open_cost'])}" for m in ms]],
+        ["Exploration 30 j: P&L / frein", *[("n/a" if not m["breaker"] else f"{_usd(m['breaker']['pnl'])} / limite -{_usd(m['breaker']['limit'])[1:]} — " + ("⛔ EN PAUSE" if m["breaker"]["tripped"] else "ok")) for m in ms]],
     ]
     fams = sorted({f for m in ms for f in m["families"]})
     fam_rows = [[f, *[(f"{_usd(m['families'][f]['pnl'])} · {_pct(m['families'][f]['roi'], 0)} · n={m['families'][f]['n']}" if f in m["families"] else "—") for m in ms]] for f in fams]
@@ -349,7 +367,7 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
     def _nn(m, key):
         return len((m["niches"] or {}).get(key, [])) if m["niches"] else 0
     learn_rows = [
-        ["Observations du labo (marchés résolus)", *[str(m["learn"]["obs"]) for m in ms]],
+        ["Observations du labo (par source)", *[(" · ".join(f"{k} {v}" for k, v in sorted(m["learn"]["by_src"].items(), key=lambda kv: -kv[1])[:5]) or "—") for m in ms]],
         ["Cellules suivies / n≥15 / n≥30", *[f"{m['learn']['cells']} / {m['learn']['c15']} / {m['learn']['c30']}" for m in ms]],
         ["Niches détectées / zones à éviter", *[f"{_nn(m, 'niches')} / {_nn(m, 'anti')}" for m in ms]],
         ["Version de stratégie (depuis)", *[f"{m['version'] or 'legacy'} ({m['version_since'] or '—'})" for m in ms]],
@@ -379,6 +397,26 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
     parts += ["<h3>Performance</h3>", _table(["Indicateur", *short], perf_rows),
               "<h3>Par famille de marché</h3>", _table(["Famille", *short], fam_rows or [["—", "—", "—", "—"]]),
               "<h3>Apport de Gemini</h3>", _table(["Mesure", *short], g_rows), _table(["Bot", "Verdict"], verdict_rows)]
+    sim_tbl = []
+    for m in ms:
+        rows_ = sorted((r for r in m["sim"] if r["t"] is not None and r["roi"] > 0), key=lambda r: -r["t"])[:4]
+        l0 = [r for r in m["sim"] if r["src"] == "weather_L0"]
+        for r in rows_ + [x for x in sorted(l0, key=lambda r: -(r["t"] or -9))[:1] if x not in rows_]:
+            sim_tbl.append([m["label"].split(" · ")[0], f"{r['src']} | edge ≥ {r['thr']}", r["n"], _pct(r["win"], 0).lstrip("+"), _pct(r["roi"]),
+                            "n/a" if r["t"] is None else f"{r['t']:.1f}", "✔ VALIDÉE" if r["ok"] else "à confirmer"])
+    anti_tbl = []
+    for m in ms:
+        for r in ((m["niches"] or {}).get("anti") or [])[:5]:
+            anti_tbl.append([m["label"].split(" · ")[0], r["cell"], r["n"], _pct(r["roi"], 0), "signalée (bloque l'exploration seulement si EXPLORE_ANTI_NICHE=1)"])
+    if sim_tbl:
+        parts += ["<h3>Labo contrefactuel (SIM): meilleures cellules</h3>", _table(["Bot", "Cellule", "n", "Réussite", "ROI/$", "t", "Statut"], sim_tbl)]
+    review = [[m["label"].split(" · ")[0], r["cell"], r["n"], _pct(r["roi"], 0), "à couper après revue (≥30 observations, ROI négatif significatif)"]
+              for m in ms for r in ((m["niches"] or {}).get("anti") or []) if r["n"] >= 30][:8]
+    if review:
+        parts += ["<h3>Revue d'exploration: cellules candidates à la coupe</h3>", _table(["Bot", "Cellule", "n", "ROI", "Recommandation"], review),
+                  "<p style='color:#666;font-size:12px'>Rien n'est coupé automatiquement. Pour appliquer la coupe: EXPLORE_ANTI_NICHE=1.</p>"]
+    if anti_tbl:
+        parts += ["<h3>Zones signalées « à éviter » (exploration non bloquée par défaut)</h3>", _table(["Bot", "Cellule", "n", "ROI", "Effet"], anti_tbl)]
     parts += ["<h3>Progression de l'apprentissage</h3>", _table(["Mesure", *short], learn_rows),
               "<p style='color:#666;font-size:12px;margin-top:-10px'>La mise du livre principal suit la preuve (T0 = mise minimale, T1 ≤ 0,5 % du capital, T2 = plafond normal). "
               "Si T2 ne bat pas T0 une fois n suffisant, les paliers ne prédisent rien et il faut revoir les seuils.</p>"]
@@ -438,6 +476,7 @@ def demo_states() -> dict:
             for q in range(40):
                 sbr.niche_record(nl, ["weather", "final"], sbr.niche_features("NO", 0.55, 0.1, 1500, 0.02, 2, 0, False), 0.8 if rnd.random() < 0.6 else -1.0, event=f"e{q}")
         out[key] = {"cash": eq, "positions": {}, "closed": closed, "bankroll0": b0, "skill_log": sl, "gemini_usage": gu, **nl,
+                    "sim": {"weather_L0|0.12": {"n": 34, "w": 20, "pnl": 5.1, "sq": 60.0}, "final|0.05": {"n": 40, "w": 14, "pnl": -6.0, "sq": 50.0}},
                     "versions": {"2026-12-08-learn1": today.strftime("%Y-%m-%d")},
                     "veto_results": [{"pnl_per_dollar": rnd.choice([-1.0, -1.0, 1.2])} for _ in range(14 + 3 * i)]}
     return out
@@ -465,7 +504,7 @@ def selftest() -> None:
     ms = [analyze(k, lab, st[k]) for k, lab, _ in BOTS]
     assert all(m["all"]["n"] > 50 and m["gemini"]["veto_n"] >= 14 and m["gemini"]["calls_per_day"] > 0 for m in ms)
     subject, plain, html_body = build_email(ms, "2026-12-08", None, False)
-    assert "Progression de l'apprentissage" in html_body and ms[0]["learn"]["obs"] > 0 and ms[0]["by_tier"]
+    assert "Progression de l'apprentissage" in html_body and ms[0]["learn"]["obs"] > 0 and ms[0]["by_tier"] and "Labo contrefactuel (SIM)" in html_body and ms[0]["sim"]
     assert "Comparaison" in subject and "Apport de Gemini" in html_body and "<table" in html_body and "veto" in plain
     assert audit_status({"family": "explore_weather"}) == "NONE" and audit_status({"family": "weather", "why": "(audit Gemini indisponible - mise réduite 50%)"}) == "DEGRADED"
     assert audit_status({"family": "weather", "why": "ok"}) == "APPROVED"

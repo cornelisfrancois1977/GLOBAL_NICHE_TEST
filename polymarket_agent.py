@@ -69,6 +69,11 @@ CLOB = "https://clob.polymarket.com"
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1"
 BANKROLL0 = float(os.environ.get("PAPER_BANKROLL", "1000"))
 STRATEGY_VERSION = os.environ.get("STRATEGY_VERSION", "2026-12-08-learn1")   # étiquette portée par chaque pari: permet de comparer avant/après un changement
+# Exploration = collecte de données: par défaut RIEN n'y est retiré (zones « à éviter » et quarantaine ne s'appliquent qu'au livre principal). 1 pour les activer.
+REAL_MONEY = os.environ.get("REAL_MONEY", "0") == "1"      # passer à 1 en argent réel: active les filtres d'exploration ci-dessous
+EXPLORE_ANTI_NICHE = os.environ.get("EXPLORE_ANTI_NICHE", "1" if REAL_MONEY else "0") == "1"
+EXPLORE_QUARANTINE = os.environ.get("EXPLORE_QUARANTINE", "1" if REAL_MONEY else "0") == "1"
+EXPLORE_BREAKER = os.environ.get("EXPLORE_BREAKER", "1") == "1"   # frein de sécurité: pas de nouvelles positions d'exploration si les pertes dépassent 5 % du capital sur 30 j
 PROFILE = _dc_replace(sbr.BOT_3_PROFILE, bankroll=BANKROLL0)   # règles communes: shared_bot_rules.py
 STATE_FILE = "state/polymarket_state.json"
 TRAIN_FILE = "data/train.csv"
@@ -1483,12 +1488,7 @@ def run_cycle():
         if si[3] > EDGE_SUSPECT:
             print(f"[SKIP-EDGE] {mk['q'][:60]} | edge {si[3]:+.3f} > {EDGE_SUSPECT}: probable erreur de parsing/modèle")
             continue
-        _wr = scored[mid].get("wspec")
-        _fr = (fam_of(scored[mid].get("wspec")) if mid in wspec else "generic")
-        _rk = sbr.rank_key(state, _fr, _wr, sbr.candidate_features(_fr, si, mk, _wr), si[3], mk.get("spread"), niche_found)
-        if _rk is None:
-            continue                                   # zone à éviter
-        ranked.append((_rk, mid, si))                  # tri par valeur (preuve, ROI rétréci), plus par edge brut
+        ranked.append((si[3], mid, si))
     ranked_sorted = sorted(ranked, reverse=True)
     print(f"[RANKED] {len(ranked_sorted)} candidats passent EDGE_MIN ({EDGE_MIN}): " +
           ", ".join(f"{pool[m]['q'][:35]} ({s[0]} edge={s[3]:+.3f})" for _, m, s in ranked_sorted[:5]), flush=True)
@@ -1523,7 +1523,7 @@ def run_cycle():
         if tier < 0:
             print(f"[SKIP-NICHE] {mk['q'][:60]} | zone à éviter: {tier_why}")
             continue
-        tier_cap = sbr.tier_stake_cap(tier, equity, PROFILE)   # la mise suit la preuve (T1 > T0 pour tous les bots)
+        tier_cap = {0: max(MIN_BET, PROFILE.max_explore_stake), 1: max(MIN_BET, 0.005 * equity)}.get(tier)   # la mise suit la preuve
         if tier_cap is not None and stake > tier_cap:
             stake = round(tier_cap, 2)
         wts = w_weights if is_w else weights
@@ -1587,6 +1587,11 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
     """Petits paris papier sur les sources brutes (météo; ML/Gemini en générique), hors blend et hors audit Gemini.
     Le seuil d'edge vient du laboratoire SIM quand la cellule est prouvée (mise doublée), sinon EXPLORE_EDGE_MIN.
     Tenus jusqu'au règlement (pas de sortie par le modèle). Un seul pari par événement."""
+    if EXPLORE_BREAKER:
+        br_ = sbr.explore_breaker(state, PROFILE, now_utc().timestamp(), state.get("bankroll0", BANKROLL0))
+        if br_["tripped"]:
+            print(f"[EXPLORE-BREAKER] exploration en pause: P&L {br_['pnl']:+.2f}$ sur {PROFILE.explore_breaker_days} j (limite -{br_['limit']:.2f}$). Le labo contrefactuel continue.")
+            return 0
     open_x = [p for p in state["positions"].values() if p.get("explore")]
     exp_x = sum(p["cost"] for p in open_x)
     cands = []
@@ -1638,11 +1643,11 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
         if any(q.get("event") == mk["event"] for q in state["positions"].values()):
             continue
         _w = scored[mid].get("wspec")
-        anti = sbr.in_anti_niche(state, src, _w, sbr.candidate_features(src, si, mk, _w), niche_found)
+        anti = sbr.in_anti_niche(state, src, _w, sbr.candidate_features(src, si, mk, _w), niche_found) if EXPLORE_ANTI_NICHE else None
         if anti:
             print(f"[SKIP-NICHE] {mk['q'][:60]} | zone à éviter: {anti}")
             continue
-        q_ok, q_cap, _ = sbr.quarantine_gate(state, f"explore_{src}", PROFILE, now_utc().timestamp())
+        q_ok, q_cap, _ = sbr.quarantine_gate(state, f"explore_{src}", PROFILE, now_utc().timestamp()) if EXPLORE_QUARANTINE else (True, None, "")
         if not q_ok:
             continue
         stake = sbr.explore_stake(PROFILE, equity, EXPLORE_MIN_BET, EXPLORE_FRAC, proven, wsig)
