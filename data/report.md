@@ -1,11 +1,11 @@
-## Polymarket paper — 2026-12-10 22:01 UTC
+## Polymarket paper — 2026-12-10 23:01 UTC
 
-Equity $4,880.23 (départ $5,000, -2.4%) | cash $4,447.70 | 22 paris ouverts | exposition $394.42
+Equity $4,889.94 (départ $5,000, -2.2%) | cash $4,447.70 | 22 paris ouverts | exposition $394.42
 Paris clos: 34 | taux de réussite 50% | ROI sur mises -27.0%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
-**Skill backtest vs prix (Brier):** {'platt': -0.0079, 'logit': 0.0045, 'hgb': -0.0863} sur 284 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: +2.5% (n=34) | ml: -5.4% (n=34) | gemini: -73.6% (n=32) | weather: -90.8% (n=500) | crypto: -24.1% (n=500) | equity: -114.5% (n=50) | final: -0.3% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Skill backtest vs prix (Brier):** {'platt': -0.0076, 'logit': 0.0063, 'hgb': -0.0884} sur 286 marchés
+**Skill LIVE vs prix (résolutions réelles):** stat: +3.6% (n=36) | ml: -4.6% (n=36) | gemini: -107.2% (n=34) | weather: -90.8% (n=500) | crypto: -24.1% (n=500) | equity: -114.5% (n=50) | final: -0.3% (n=500) | weather_raw: n=0, trop tôt | weather_ml: n=0, trop tôt | crypto_raw: n=0, trop tôt | crypto_ml: n=0, trop tôt | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
 **Météo:** poids 0% | 240 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.1/x0.88, ZGSZ -0.1/x0.91, VILK -0.1/x0.75, LFPB +0.2/x1.06, KLGA +0.3/x0.78, KHOU +0.4/x0.99, KSEA +0.2/x0.73, MPMG +0.3/x0.83, ZUCK +0.0/x0.95, MMMX +0.1/x0.77, EFHK +0.2/x0.77, KMIA +0.6/x0.85, CYYZ +0.2/x0.81, EPWA +0.3/x0.80, VHHH +0.1/x0.94, ZUUU -0.1/x1.12, LTAC +0.3/x0.98, LLBG +0.0/x0.93, KORD +0.2/x0.89, ZSQD +0.0/x0.90, LEMD -0.8/x1.22, FACT +0.1/x0.81, KAUS +0.3/x0.87, OPKC +0.4/x0.83, KLAX +0.1/x0.82, SAEZ +0.1/x0.97, RKSI +0.4/x0.87, EGLC +0.2/x0.78, EDDM -0.7/x0.90, UUWW +0.0/x0.89, KDAL +0.2/x0.96, NZWN +0.8/x1.08, KDEN -0.3/x0.95, KSFO +0.2/x0.83, EHAM -0.1/x0.77, OEJN +0.4/x0.82, LTFM -0.1/x0.82, ZHHH -0.0/x1.25, RKPK -0.1/x1.42, WMKK +0.2/x0.86, ZSPD +0.5/x1.07, KATL +0.2/x0.87, LIMC +0.5/x0.86, ZBAA +0.5/x1.00, SBGR -0.1/x0.77, ZGGG +0.4/x1.04, RCSS +0.7/x1.00, RPLL +0.2/x1.02, WSSS +0.6/x0.97
 **Météo skill par horizon:** lead 0: -152.7% (n=352) | mise autorisée aux horizons [0]
 **Paris génériques:** bloqués (ml/gemini sans skill LIVE prouvé)
@@ -37,20 +37,20 @@ Exploration ouverte: 19 paris, $163.21 exposés
 | final | 0.05 | 10 | 50% | +18.3% | 0.3 |  |
 | final | 0.08 | 6 | 33% | -47.5% | -1.4 |  |
 | final | 0.12 | 3 | 33% | -55.6% | -1.3 |  |
-| gemini | 0.02 | 22 | 73% | +7.8% | 0.5 |  |
-| gemini | 0.03 | 21 | 76% | +13.0% | 0.7 |  |
-| gemini | 0.05 | 17 | 71% | +6.0% | 0.3 |  |
-| gemini | 0.08 | 11 | 64% | -13.2% | -0.6 |  |
-| gemini | 0.12 | 6 | 50% | -35.3% | -1.2 |  |
-| gemini | 0.25 | 3 | 0% | -100.0% | n/a |  |
-| ml | 0.02 | 22 | 64% | -16.9% | -1.1 |  |
-| ml | 0.03 | 16 | 56% | -20.1% | -1.0 |  |
-| ml | 0.05 | 11 | 55% | -16.8% | -0.6 |  |
+| gemini | 0.02 | 24 | 67% | -1.1% | -0.1 |  |
+| gemini | 0.03 | 23 | 70% | +3.2% | 0.2 |  |
+| gemini | 0.05 | 19 | 63% | -5.2% | -0.3 |  |
+| gemini | 0.08 | 13 | 54% | -26.6% | -1.3 |  |
+| gemini | 0.12 | 8 | 38% | -51.5% | -2.2 |  |
+| gemini | 0.25 | 5 | 0% | -100.0% | n/a |  |
+| ml | 0.02 | 23 | 65% | -15.5% | -1.1 |  |
+| ml | 0.03 | 17 | 59% | -18.1% | -1.0 |  |
+| ml | 0.05 | 12 | 58% | -14.2% | -0.6 |  |
 | ml | 0.08 | 5 | 60% | +13.5% | 0.3 |  |
 | ml | 0.12 | 5 | 60% | +13.5% | 0.3 |  |
 | ml | 0.25 | 1 | 0% | -100.0% | n/a |  |
-| stat | 0.02 | 6 | 83% | +1.7% | 0.1 |  |
-| stat | 0.03 | 2 | 50% | -27.0% | -0.4 |  |
+| stat | 0.02 | 8 | 88% | +9.4% | 0.6 |  |
+| stat | 0.03 | 4 | 75% | +2.7% | 0.1 |  |
 | weather_L0 | 0.02 | 23 | 39% | -22.8% | -0.8 |  |
 | weather_L0 | 0.03 | 22 | 41% | -19.3% | -0.6 |  |
 | weather_L0 | 0.05 | 21 | 38% | -22.8% | -0.7 |  |
@@ -87,18 +87,18 @@ Exploration ouverte: 19 paris, $163.21 exposés
 
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
-| Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $106.62 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
+| Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $106.51 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $108.26 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $69.76 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026? | NO | $9.80 | 0.75 | $10.76 | 12-11 | exploration gemini edge +0.198 |
-| Will the price of Ethereum be above $1,400 on December 16? | NO | $9.76 | 0.32 | $9.61 | 12-16 | exploration crypto edge +0.219 |
-| US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $9.83 | 12-15 | exploration ml edge +0.160 |
-| Will the price of Bitcoin be above $48,000 on December 14? | NO | $9.76 | 0.57 | $9.85 | 12-14 | exploration crypto edge +0.144 |
-| Will the price of Ethereum be above $1,500 on December 15? | NO | $9.75 | 0.61 | $9.83 | 12-15 | exploration crypto edge +0.148 |
-| Will Ethereum dip to $1,300 December 7-13? | NO | $9.72 | 0.74 | $10.96 | 12-14 | exploration gemini edge +0.205 |
-| Will the price of Bitcoin be above $46,000 on December 16? | NO | $9.72 | 0.38 | $9.59 | 12-16 | exploration crypto edge +0.179 |
-| Will the price of Bitcoin be above $50,000 on December 15? | NO | $9.67 | 0.44 | $16.52 | 12-15 | exploration crypto edge +0.193 |
-| Will the price of Ethereum be above $1,600 on December 11? | YES | $9.66 | 0.23 | $0.85 | 12-11 | exploration crypto edge +0.190 |
-| Will the price of Bitcoin be above $52,000 on December 11? | YES | $9.64 | 0.34 | $0.35 | 12-11 | exploration crypto edge +0.146 |
-| Will the price of Ethereum be between $1,600 and $1,700 on December 13? | YES | $9.64 | 0.21 | $0.94 | 12-13 | exploration crypto edge +0.161 |
-| Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $9.73 | 12-12 | exploration crypto edge +0.206 |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $74.21 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026? | NO | $9.80 | 0.75 | $10.63 | 12-11 | exploration gemini edge +0.198 |
+| Will the price of Ethereum be above $1,400 on December 16? | NO | $9.76 | 0.32 | $10.21 | 12-16 | exploration crypto edge +0.219 |
+| US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $10.11 | 12-15 | exploration ml edge +0.160 |
+| Will the price of Bitcoin be above $48,000 on December 14? | NO | $9.76 | 0.57 | $10.36 | 12-14 | exploration crypto edge +0.144 |
+| Will the price of Ethereum be above $1,500 on December 15? | NO | $9.75 | 0.61 | $10.30 | 12-15 | exploration crypto edge +0.148 |
+| Will Ethereum dip to $1,300 December 7-13? | NO | $9.72 | 0.74 | $10.44 | 12-14 | exploration gemini edge +0.205 |
+| Will the price of Bitcoin be above $46,000 on December 16? | NO | $9.72 | 0.38 | $10.37 | 12-16 | exploration crypto edge +0.179 |
+| Will the price of Bitcoin be above $50,000 on December 15? | NO | $9.67 | 0.44 | $16.95 | 12-15 | exploration crypto edge +0.193 |
+| Will the price of Ethereum be above $1,600 on December 11? | YES | $9.66 | 0.23 | $0.42 | 12-11 | exploration crypto edge +0.190 |
+| Will the price of Bitcoin be above $52,000 on December 11? | YES | $9.64 | 0.34 | $0.32 | 12-11 | exploration crypto edge +0.146 |
+| Will the price of Ethereum be between $1,600 and $1,700 on December 13? | YES | $9.64 | 0.21 | $0.61 | 12-13 | exploration crypto edge +0.161 |
+| Will the price of Bitcoin be between $44,000 and $46,000 on December 12? | YES | $9.47 | 0.18 | $11.26 | 12-12 | exploration crypto edge +0.206 |
