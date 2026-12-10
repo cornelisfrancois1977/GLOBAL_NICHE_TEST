@@ -89,3 +89,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-09T18:01:32+00:00,open,7681559,"Will the price of Bitcoin be above $50,000 on December 15?",NO,21.7303,0.445,,0.3615,0.1935
 2026-12-09T19:00:51+00:00,settle,7537863,"Will the price of Bitcoin be between $50,000 and $52,000 on December 9?",YES,21.1268,1.0,18.1268,,
 2026-12-09T19:00:51+00:00,settle,7537901,"Will the price of Ethereum be between $1,500 and $1,600 on December 9?",YES,11.6005,1.0,1.9605,,
+2026-12-10T09:01:10+00:00,open,7650811,"Will Ethereum dip to $1,300 December 7-13?",NO,13.047,0.745,,0.05,0.205
