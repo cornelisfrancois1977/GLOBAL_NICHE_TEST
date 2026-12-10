@@ -1,0 +1,30 @@
+name: Clean Up Old Workflow Runs
+
+on:
+  schedule:
+    # Runs every Sunday at 00:00 UTC
+    - cron: '0 0 * * 0'
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+permissions:
+  actions: write
+
+jobs:
+  delete-old-runs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete workflow runs older than 7 days
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          # Calculate cutoff date (7 days ago in ISO 8601 format)
+          CUTOFF=$(date -u -d '7 days ago' +'%Y-%m-%dT%H:%M:%SZ')
+          echo "Deleting completed runs created before $CUTOFF..."
+
+          # Fetch and delete completed runs older than CUTOFF
+          gh api --paginate "/repos/$REPO/actions/runs?status=completed&created=<$CUTOFF" \
+            --jq '.workflow_runs[].id' | while read -r run_id; do
+              echo "Deleting run ID: $run_id"
+              gh api -X DELETE "/repos/$REPO/actions/runs/$run_id"
+            done
