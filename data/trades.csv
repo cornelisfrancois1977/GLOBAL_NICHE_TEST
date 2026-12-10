@@ -93,3 +93,8 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-10T11:01:14+00:00,open,7705684,"Will the price of Bitcoin be above $46,000 on December 16?",NO,25.92,0.375,,0.446,0.179
 2026-12-10T13:01:28+00:00,open,7494404,"Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?",NO,13.0319,0.752,,0.05,0.198
 2026-12-10T15:00:55+00:00,settle,2363845,Will James Talarico be TIME Person of the Year 2026?,NO,124.5232,1.0,27.8932,,
+2026-12-10T18:00:48+00:00,settle,7561371,"Will the price of Bitcoin be above $48,000 on December 10?",YES,20.8132,0.0,-9.47,,
+2026-12-10T18:00:48+00:00,settle,7561350,"Will the price of Ethereum be above $1,400 on December 10?",YES,15.12,1.0,5.67,,
+2026-12-10T18:01:39+00:00,open,7705653,"Will the price of Ethereum be above $1,400 on December 16?",NO,30.0308,0.325,,0.4563,0.2187
+2026-12-10T18:01:39+00:00,open,7488574,"US x Iran effective ceasefire continues through December 15, 2026?",YES,14.0432,0.695,,0.8555,0.1605
+2026-12-10T18:01:39+00:00,open,7660145,"Will the price of Bitcoin be above $48,000 on December 14?",NO,17.2743,0.565,,0.2907,0.1443
