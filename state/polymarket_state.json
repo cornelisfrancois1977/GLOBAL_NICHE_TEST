@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.34,
+   "mark": 0.341,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.16263023398033685,
    "edge": 0.06136976601966315,
-   "mark": 0.556,
+   "mark": 0.622,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Le march\u00e9 politique semble coh\u00e9rent et les prix respectent les r\u00e8gles de cl\u00f4ture.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.913,
+   "mark": 0.92,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -117,7 +117,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.79,
+   "mark": 0.8200000000000001,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -137,7 +137,7 @@
    "opened": "2026-12-07",
    "p_final": 0.5637906373470752,
    "edge": 0.24879063734707524,
-   "mark": 0.34,
+   "mark": 0.39,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -177,7 +177,7 @@
    "opened": "2026-12-07",
    "p_final": 0.46379289214640423,
    "edge": 0.23879289214640423,
-   "mark": 0.3,
+   "mark": 0.4,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -197,7 +197,7 @@
    "opened": "2026-12-07",
    "p_final": 0.42445071979363763,
    "edge": 0.22945071979363763,
-   "mark": 0.12,
+   "mark": 0.16,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -217,7 +217,7 @@
    "opened": "2026-12-08",
    "p_final": 0.43704950618784816,
    "edge": 0.17204950618784814,
-   "mark": 0.07,
+   "mark": 0.09,
    "family": "explore_crypto",
    "explore": true,
    "audit": "NONE",
@@ -237,7 +237,7 @@
    "opened": "2026-12-08",
    "p_final": 0.6166419412436844,
    "edge": 0.16164194124368442,
-   "mark": 0.9,
+   "mark": 0.82,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -258,7 +258,7 @@
    "opened": "2026-12-08",
    "p_final": 0.390557580240459,
    "edge": 0.205557580240459,
-   "mark": 0.04,
+   "mark": 0.07,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -279,7 +279,7 @@
    "opened": "2026-12-08",
    "p_final": 0.2791890437462071,
    "edge": 0.15418904374620712,
-   "mark": 0.015,
+   "mark": 0.021,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -300,7 +300,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.92,
+   "mark": 0.9,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -321,7 +321,7 @@
    "opened": "2026-12-09",
    "p_final": 0.7698827531303116,
    "edge": 0.14488275313031163,
-   "mark": 0.965,
+   "mark": 0.955,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -342,7 +342,7 @@
    "opened": "2026-12-09",
    "p_final": 0.4807491249951856,
    "edge": 0.14574912499518555,
-   "mark": 0.26,
+   "mark": 0.18,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -363,7 +363,7 @@
    "opened": "2026-12-09",
    "p_final": 0.3657633319392719,
    "edge": 0.1607633319392719,
-   "mark": 0.11,
+   "mark": 0.09,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -384,7 +384,7 @@
    "opened": "2026-12-09",
    "p_final": 0.41827498287603704,
    "edge": 0.19027498287603703,
-   "mark": 0.129,
+   "mark": 0.09,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -405,7 +405,7 @@
    "opened": "2026-12-09",
    "p_final": 0.36153196821756733,
    "edge": 0.19346803178243277,
-   "mark": 0.45999999999999996,
+   "mark": 0.52,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -11573,6 +11573,12 @@
    "equity": 4828.35,
    "cash": 4376.33,
    "open": 20
+  },
+  {
+   "date": "2026-12-10",
+   "equity": 4836.9,
+   "cash": 4376.33,
+   "open": 20
   }
  ],
  "eval": {
@@ -18865,7 +18871,7 @@
    "q": "Will Gukesh Dommaraju vs. Javokhir Sindarov end in a draw on 2026-12-08?"
   },
   "7643930": {
-   "date": "2026-12-07",
+   "date": "2026-12-10",
    "p": 0.05,
    "conf": "high",
    "q": "Next Israeli government formed by December 11, 2026?"
@@ -18877,7 +18883,7 @@
    "q": "Will Ethereum dip to $1,000 December 7-13?"
   },
   "7650813": {
-   "date": "2026-12-07",
+   "date": "2026-12-10",
    "p": 0.05,
    "conf": "low",
    "q": "Will Ethereum dip to $1,200 December 7-13?"
@@ -20386,7 +20392,7 @@
    }
   },
   "2026-12-10": {
-   "equity": 4828.35,
+   "equity": 4836.9,
    "skill": {
     "stat": 0.0111,
     "ml": -0.0729,
@@ -22941,8 +22947,8 @@
    "postmortem:OK": 5
   },
   "2026-12-10": {
-   "probs:CACHE": 20,
-   "probs:OK": 3
+   "probs:CACHE": 41,
+   "probs:OK": 5
   }
  },
  "versions": {
