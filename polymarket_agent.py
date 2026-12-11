@@ -52,6 +52,7 @@ import metar_obs as mo
 import niche_markets as nm
 import weather_markets as wm
 import shared_bot_rules as sbr
+import family_gate as fg
 from dataclasses import replace as _dc_replace
 
 try:
@@ -71,8 +72,9 @@ BANKROLL0 = float(os.environ.get("PAPER_BANKROLL", "1000"))
 STRATEGY_VERSION = os.environ.get("STRATEGY_VERSION", "2026-12-08-learn1")   # étiquette portée par chaque pari: permet de comparer avant/après un changement
 # Exploration = collecte de données: par défaut RIEN n'y est retiré (zones « à éviter » et quarantaine ne s'appliquent qu'au livre principal). 1 pour les activer.
 REAL_MONEY = os.environ.get("REAL_MONEY", "0") == "1"      # passer à 1 en argent réel: active les filtres d'exploration ci-dessous
-EXPLORE_ANTI_NICHE = os.environ.get("EXPLORE_ANTI_NICHE", "1" if REAL_MONEY else "0") == "1"
-EXPLORE_QUARANTINE = os.environ.get("EXPLORE_QUARANTINE", "1" if REAL_MONEY else "0") == "1"
+EXPLORE_ANTI_NICHE = os.environ.get("EXPLORE_ANTI_NICHE", "1") == "1"
+EXPLORE_QUARANTINE = os.environ.get("EXPLORE_QUARANTINE", "1") == "1"
+EXPLORE_BANDIT = os.environ.get("EXPLORE_BANDIT", "1") == "1"   # coupe/favorise les familles d'exploration selon les bornes d'ROI (family_gate.py)
 EXPLORE_BREAKER = os.environ.get("EXPLORE_BREAKER", "1") == "1"   # frein de sécurité: pas de nouvelles positions d'exploration si les pertes dépassent 5 % du capital sur 30 j
 PROFILE = _dc_replace(sbr.BOT_3_PROFILE, bankroll=BANKROLL0)   # règles communes: shared_bot_rules.py
 STATE_FILE = "state/polymarket_state.json"
@@ -144,6 +146,7 @@ EVAL_KEEP = 500
 # Gemini
 GEMINI_MODE = os.environ.get("GEMINI_MODE", "shadow")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "auto")
+GEMINI_PROBS = os.environ.get("GEMINI_PROBS", "0") == "1"   # 0 = plus d'appels de probabilité (le veto/audit reste actif)
 GEMINI_N, GEMINI_EXPLORE, GEMINI_TTL_DAYS = 12, 4, 3
 GEMINI_AUDIT = os.environ.get("GEMINI_AUDIT", "1") == "1"   # Gemini peut OPPOSER SON VETO à un pari (jamais en ajouter)
 AUDIT_MAX_PER_CYCLE = int(os.environ.get("AUDIT_MAX_PER_CYCLE", "10"))
@@ -1405,7 +1408,7 @@ def run_cycle():
     # Gemini: les marchés où le quant voit un edge + quelques marchés tirés au hasard (sinon la mesure de Gemini est biaisée).
     # Les marchés météo en sont exclus: un modèle de prévision numérique est la bonne source, pas un LLM.
     g = {}
-    if get_gemini():
+    if get_gemini() and GEMINI_PROBS:
         def gap(mid):
             p0 = pool[mid]["p"]
             return max([abs(v - p0) for v in scored[mid]["srcs"].values() if v is not None] or [0.0])
@@ -1650,8 +1653,15 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
         q_ok, q_cap, _ = sbr.quarantine_gate(state, f"explore_{src}", PROFILE, now_utc().timestamp()) if EXPLORE_QUARANTINE else (True, None, "")
         if not q_ok:
             continue
+        g_dec, g_mult, g_info = fg.decide(state["closed"], f"explore_{src}") if EXPLORE_BANDIT else ("keep", 1.0, "")
+        if g_dec == "cut":
+            print(f"[SKIP-FAMILLE] explore_{src} coupée: {g_info}")
+            continue
         stake = sbr.explore_stake(PROFILE, equity, EXPLORE_MIN_BET, EXPLORE_FRAC, proven, wsig)
         stake = min(stake, q_cap) if q_cap else stake
+        if g_mult > 1.0:
+            stake = min(stake * g_mult, max(stake, PROFILE.max_explore_stake))
+            print(f"[BOOST-FAMILLE] explore_{src} x{g_mult}: {g_info}")
         stake = round(min(stake, state["cash"], 0.02 * mk["liq"]), 2)
         if stake < EXPLORE_MIN_BET or exp_x + stake > EXPLORE_MAX_FRAC * equity:
             continue
