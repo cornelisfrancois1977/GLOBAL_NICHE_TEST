@@ -128,7 +128,7 @@ def extract_semantic_signature(question: str) -> str:
 
 
 def correlation_error(question: str, event, proposed_stake: float, open_positions: Iterable[dict],
-                      equity: float, profile: BotProfile, skip_event: bool = False) -> Optional[str]:
+                      equity: float, profile: BotProfile, skip_event: bool = False, end_ts=None) -> Optional[str]:
     """Raison du blocage (str) ou None. Lit les positions de l'agent: clés "q", "event", "cost".
 
     - même event_id déjà ouvert (désactivable: l'agent le fait déjà pour alimenter son entonnoir)
@@ -140,6 +140,8 @@ def correlation_error(question: str, event, proposed_stake: float, open_position
     asset = extract_underlying_asset(question)
     can_dedupe = not sig.startswith("misc::")
     asset_sum = 0.0
+    day_ = _res_day(end_ts) if end_ts is not None else None
+    cl_sum = 0.0
     for pos in open_positions:
         if not skip_event and pos.get("event") is not None and str(pos["event"]) == str(event):
             return f"événement {event} déjà ouvert"
@@ -148,9 +150,13 @@ def correlation_error(question: str, event, proposed_stake: float, open_position
             return f"doublon sémantique ({sig}) avec « {pq[:50]} »"
         if asset and extract_underlying_asset(pq) == asset:
             asset_sum += float(pos.get("cost", 0.0))
+            if day_ and _res_day(pos.get("end_ts")) == day_:
+                cl_sum += float(pos.get("cost", 0.0))
     cap = equity * profile.max_asset_exposure_frac
     if asset and asset_sum + proposed_stake > cap:
         return f"plafond {asset}: ${asset_sum + proposed_stake:.2f} > ${cap:.2f}"
+    if asset and day_ and cl_sum + proposed_stake > CLUSTER_FRAC * equity:
+        return f"plafond grappe {asset}/{day_}: ${cl_sum + proposed_stake:.2f} > ${CLUSTER_FRAC * equity:.2f}"
     return None
 
 
@@ -396,6 +402,40 @@ def niche_record(state: dict, keys, feats: dict, ret: float, event=None) -> None
             d["r"], d["e"] = d["r"][-NICHE_KEEP:], d["e"][-NICHE_KEEP:]
 
 
+def wilson_lb(wins: int, n: int, z: float) -> float:
+    """Borne basse de Wilson du taux de réussite (robuste quand le taux observé est proche de 100 %,
+    cas où l'écart-type du ROI par pari est minuscule et la borne normale trop optimiste)."""
+    if n <= 0:
+        return 0.0
+    ph = wins / n
+    z2 = z * z
+    den = 1.0 + z2 / n
+    ctr = ph + z2 / (2 * n)
+    mar = z * ((ph * (1 - ph) / n + z2 / (4 * n * n)) ** 0.5)
+    return (ctr - mar) / den
+
+
+HIGH_PX = 0.75           # au-dessus de ce prix d'entrée: gain max limité (≈ +15 %), perte max = -100 %
+HIGH_PX_FRAC = 0.005     # mise max (part de l'equity) sur ces paris
+CLUSTER_FRAC = 0.006     # exposition max (part de l'equity) par sous-jacent ET jour de résolution
+
+
+def high_px_cap(entry_price: float, stake: float, equity: float) -> float:
+    """Plafonne la mise des achats à prix élevé (profil de gain asymétrique défavorable)."""
+    if entry_price is not None and entry_price > HIGH_PX:
+        return round(min(stake, HIGH_PX_FRAC * equity), 2)
+    return stake
+
+
+def _res_day(end_ts) -> Optional[str]:
+    try:
+        if isinstance(end_ts, (int, float)):
+            return time.strftime("%Y-%m-%d", time.gmtime(float(end_ts)))
+        return str(end_ts)[:10] if end_ts else None
+    except Exception:
+        return None
+
+
 def _cell_stats(r: list):
     n = len(r)
     xs = [v / 100.0 for v in r]
@@ -420,11 +460,18 @@ def discover_niches(state: dict, min_n: int = NICHE_MIN_N) -> dict:
         lcb, ucb = mean - z * se, mean + z * se
         row = {"cell": cell, "n": n, "roi": mean, "lcb": lcb, "t": (mean / se if se > 0 else None), "h1": m1, "h2": m2,
                "win": sum(1 for v in d["r"] if v > 0) / n}
+        wins = [v for v in d["r"] if v > 0]
+        be = (sum(1.0 / (1.0 + v / 100.0) for v in wins) / len(wins)) if wins else None   # prix moyen d'entrée des paris gagnants ≈ taux de rentabilité
+        wl95 = wilson_lb(len(wins), n, 1.645)
+        wlz = wilson_lb(len(wins), n, z)
+        row["wil"], row["be"] = wl95, be
+        robust95 = be is not None and wl95 >= be      # le taux de réussite doit dépasser le seuil de rentabilité, même dans le pire cas à 95 %
+        robustz = be is not None and wlz > be
         if mean > 0 and m1 > 0 and m2 > 0:
-            if n >= 30 and lcb > 0:
+            if n >= 30 and lcb > 0 and robustz:
                 row["status"] = "CONFIRMÉE"
                 niches.append(row)
-            elif row["t"] is not None and row["t"] >= 1.5 and mean >= 0.10:
+            elif row["t"] is not None and row["t"] >= 1.5 and mean >= 0.10 and robust95:
                 row["status"] = "CANDIDATE"
                 niches.append(row)
         if n >= 20 and ucb < 0 and mean <= -0.15:
