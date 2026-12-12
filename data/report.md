@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-12 10:58 UTC
+## Polymarket paper — 2026-12-12 11:01 UTC
 
-Equity $4,854.31 (départ $5,000, -2.9%) | cash $4,452.97 | 19 paris ouverts | exposition $378.96
+Equity $4,854.34 (départ $5,000, -2.9%) | cash $4,452.97 | 19 paris ouverts | exposition $378.96
 Paris clos: 39 | taux de réussite 49% | ROI sur mises -27.1%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
