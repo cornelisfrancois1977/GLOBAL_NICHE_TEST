@@ -26,7 +26,7 @@ CHANGELOG = [
 
 FLAG_NAMES = ["GEMINI_MODE", "GEMINI_PROBS", "GEMINI_AUDIT", "GEMINI_HARM_SKILL", "EXPLORE_BANDIT", "EXPLORE_ANTI_NICHE",
               "EXPLORE_QUARANTINE", "EXPLORE_BREAKER", "EXPLORE_AUDIT", "EXPLORE_AUDIT_SRCS", "WEATHER_BLOCK_SKILL",
-              "HIST_MAX", "SCORE_TIMEOUT", "GENERIC_BET", "STRATEGY_VERSION"]
+              "HIST_MAX", "SCORE_TIMEOUT", "GENERIC_ENABLED", "GENERIC_BET", "STRATEGY_VERSION"]
 
 BRIEF = (
     "Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: "
@@ -62,6 +62,10 @@ def _alerts(state, flags):
     today = time.strftime("%Y-%m-%d", time.gmtime())
     alerts = []
     gi, gs = diag.get("gen_items"), diag.get("gen_scored")
+    if gi == 0 and diag.get("raw") == 0:
+        alerts.append("Scan générique vide (0 marché lu): GENERIC désactivé dans le workflow (GENERIC=0) ou API Gamma muette. Aucun marché générique -> ni stat, ni ML, ni Gemini-probabilités.")
+    elif gi == 0:
+        alerts.append("Aucun marché générique à scorer (0 candidat tradable après filtres).")
     if gi and not gs:
         alerts.append(f"Scoring générique vide ({gs}/{gi}): aucun marché générique scoré, donc ni stat, ni ML, ni Gemini-probabilités. "
                       "Vérifier les historiques de prix (HIST_MAX, SCORE_TIMEOUT).")

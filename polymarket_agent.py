@@ -1335,6 +1335,7 @@ def run_cycle():
     pool = {mk["id"]: mk for mk in cands}
     pool.update(held)
     print(f"[SCAN] {len(raw)} marchés lus, {len(cands)} candidats retenus, {len(held)} positions suivies.")
+    ac.record_cycle(state, raw=len(raw), cands=len(cands))
 
     # --- Familles spécialisées: tranches météo, crypto, actions, niches (voir _scan_family) ---
     wspec, wmks = {}, {}
