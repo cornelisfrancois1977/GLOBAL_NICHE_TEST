@@ -64,8 +64,10 @@ def _alerts(state, flags):
     gi, gs = diag.get("gen_items"), diag.get("gen_scored")
     if gi == 0 and diag.get("raw") == 0:
         alerts.append("Scan générique vide (0 marché lu): GENERIC désactivé dans le workflow (GENERIC=0) ou API Gamma muette. Aucun marché générique -> ni stat, ni ML, ni Gemini-probabilités.")
+    elif gi == 0 and "raw" not in diag:
+        alerts.append("Aucun marché générique scoré, cause inconnue: cet état date d'un run sans le compteur de scan (ancien code, pas encore redéployé ou pas encore relancé). À réévaluer après le prochain run.")
     elif gi == 0:
-        alerts.append("Aucun marché générique à scorer (0 candidat tradable après filtres).")
+        alerts.append(f"Aucun marché générique à scorer ({diag.get('raw')} marchés lus, {diag.get('cands')} candidats tradables après filtres).")
     if gi and not gs:
         alerts.append(f"Scoring générique vide ({gs}/{gi}): aucun marché générique scoré, donc ni stat, ni ML, ni Gemini-probabilités. "
                       "Vérifier les historiques de prix (HIST_MAX, SCORE_TIMEOUT).")
