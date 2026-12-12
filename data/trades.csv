@@ -108,3 +108,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-11T19:00:49+00:00,settle,7580406,"Will the price of Ethereum be above $1,600 on December 11?",YES,42.3684,0.0,-9.66,,
 2026-12-11T19:00:49+00:00,settle,7580398,"Will the price of Bitcoin be between $46,000 and $48,000 on December 11?",YES,15.3846,1.0,12.3846,,
 2026-12-11T20:00:51+00:00,settle,7494404,"Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?",NO,13.0319,0.0,-9.8,,
+2026-12-12T18:01:06+00:00,settle,7611448,"Will the price of Ethereum be between $1,300 and $1,400 on December 12?",YES,11.3208,0.0,-3.0,,
+2026-12-12T18:01:06+00:00,settle,7611430,"Will the price of Bitcoin be between $44,000 and $46,000 on December 12?",YES,51.1892,0.0,-9.47,,
