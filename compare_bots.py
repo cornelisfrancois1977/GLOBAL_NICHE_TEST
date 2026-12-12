@@ -30,6 +30,11 @@ try:
 except Exception:      # le comparateur reste utilisable sans le module commun
     sbr = None
 
+try:
+    import analysis_context as ac     # bloc « Contexte d'analyse » (changelog, réglages, alertes) à coller dans Claude
+except Exception as _e:
+    ac, _AC_ERR = None, str(_e)
+
 BOTS = [("bot1", "Bot 1 · météo/générique", "BOT1_STATE"),
         ("bot2", "Bot 2 · multi-familles", "BOT2_STATE"),
         ("bot3", "Bot 3 · niches/intraday", "BOT3_STATE")]
@@ -322,7 +327,7 @@ def _chart(ms: list):
     return buf.getvalue()
 
 
-def build_email(ms: list, today: str, narrative, has_chart: bool):
+def build_email(ms: list, today: str, narrative, has_chart: bool, context: str | None = None):
     short = [m["label"].split(" · ")[0] for m in ms]
     bullets = explain(ms)
     perf_rows = [
@@ -428,9 +433,12 @@ def build_email(ms: list, today: str, narrative, has_chart: bool):
         parts += ["<h3>Niches détectées (labo contrefactuel)</h3>", _table(["Bot", "Cellule", "n", "ROI", "Borne basse", "Statut"], niche_rows)]
     parts.append("<p style='color:#888;font-size:12px'>Veto: ROI hypothétique = ce qu'aurait rapporté, par dollar, un pari bloqué par Gemini (négatif = Gemini a évité une perte). "
                  "Skill: 1 − Brier(source)/Brier(prix du marché).</p></div>")
+    if context:
+        parts.append(f"<div style='{_CSS}'><h3>Contexte d'analyse (à coller avec ce rapport dans Claude)</h3>"
+                     f"<pre style='white-space:pre-wrap;font-family:inherit;font-size:12px;background:#f7f7f7;border:1px solid #ddd;padding:10px'>{_h.escape(context)}</pre></div>")
     best = max((m for m in ms if m["perf"] is not None), key=lambda m: m["perf"], default=None)
     subject = f"Comparaison bots Polymarket — {today}" + (f" — en tête: {best['label'].split(' · ')[0]} ({_pct(best['perf'])})" if best else "")
-    plain = subject + "\n\n" + "\n".join("- " + b for b in bullets) + ("\n\n" + narrative if narrative else "")
+    plain = subject + "\n\n" + "\n".join("- " + b for b in bullets) + ("\n\n" + narrative if narrative else "") + ("\n\n" + context if context else "")
     return subject, plain, "".join(parts)
 
 
@@ -465,7 +473,7 @@ def demo_states() -> dict:
             win = rnd.random() < (0.55 if fam == "weather" else 0.42)
             cost = rnd.choice([5.0, 10.0]) if not fam.startswith("explore") else 2.0
             pnl = cost * (1.0 if win else -1.0)
-            closed.append({"id": str(j), "family": fam, "cost": cost, "pnl": pnl, "outcome": "YES" if win else "NO", "p_final": rnd.uniform(0.3, 0.7),
+            closed.append({"id": str(j), "q": "Highest temperature in Paris", "ts": today.timestamp() - j * 3600, "closed": (today - timedelta(days=j // 4)).strftime("%Y-%m-%d"), "family": fam, "cost": cost, "pnl": pnl, "outcome": "YES" if win else "NO", "p_final": rnd.uniform(0.3, 0.7),
                            "srcs": {"gemini": rnd.uniform(0.2, 0.8)} if rnd.random() < 0.5 else {}, "why": "ok", "audit": None if fam.startswith("explore") else "OK", "ver": "2026-12-08-learn1" if j > 30 else None,
                            "tier": None if fam.startswith("explore") else rnd.choice([0, 0, 1, 2])})
             eq += pnl
@@ -478,8 +486,20 @@ def demo_states() -> dict:
         out[key] = {"cash": eq, "positions": {}, "closed": closed, "bankroll0": b0, "skill_log": sl, "gemini_usage": gu, **nl,
                     "sim": {"weather_L0|0.12": {"n": 34, "w": 20, "pnl": 5.1, "sq": 60.0}, "final|0.05": {"n": 40, "w": 14, "pnl": -6.0, "sq": 50.0}},
                     "versions": {"2026-12-08-learn1": today.strftime("%Y-%m-%d")},
+                    "diag": {"ts": today.strftime("%Y-%m-%d %H:%M UTC"), "scored_total": 285, "pool": 503, "gen_items": 40, "gen_scored": 0 if key == "bot2" else 22,
+                             "opened": 0, "explored": 1, "flags": {"GEMINI_PROBS": key != "bot3", "EXPLORE_BANDIT": True, "STRATEGY_VERSION": "2026-12-08-learn1"}},
                     "veto_results": [{"pnl_per_dollar": rnd.choice([-1.0, -1.0, 1.2])} for _ in range(14 + 3 * i)]}
     return out
+
+
+def analysis_context_text(states: dict) -> str:
+    """Texte à coller dans Claude avec le rapport: consigne, alertes, changements livrés, réglages et diagnostics par bot."""
+    if ac is None:
+        return f"(contexte d'analyse indisponible: analysis_context.py / family_gate.py / shared_bot_rules.py introuvables à côté de compare_bots.py — {_AC_ERR})"
+    try:
+        return ac.build_many([(lab, states[k]) for k, lab, _ in BOTS if k in states])
+    except Exception as e:
+        return f"(contexte d'analyse indisponible: {e})"
 
 
 def run(states: dict, dry: bool) -> None:
@@ -487,7 +507,7 @@ def run(states: dict, dry: bool) -> None:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     narrative = gemini_narrative(ms, explain(ms))
     png = _chart(ms)
-    subject, plain, html_body = build_email(ms, today, narrative, png is not None)
+    subject, plain, html_body = build_email(ms, today, narrative, png is not None, analysis_context_text(states))
     if dry:
         os.makedirs("out", exist_ok=True)
         with open("out/compare_email.html", "w", encoding="utf-8") as f:
@@ -503,7 +523,9 @@ def selftest() -> None:
     st = demo_states()
     ms = [analyze(k, lab, st[k]) for k, lab, _ in BOTS]
     assert all(m["all"]["n"] > 50 and m["gemini"]["veto_n"] >= 14 and m["gemini"]["calls_per_day"] > 0 for m in ms)
-    subject, plain, html_body = build_email(ms, "2026-12-08", None, False)
+    ctx = analysis_context_text(st)
+    subject, plain, html_body = build_email(ms, "2026-12-08", None, False, ctx)
+    assert "Contexte d'analyse" in html_body and "Contexte d'analyse" in plain and (ac is None or "Scoring générique vide" in ctx)
     assert "Progression de l'apprentissage" in html_body and ms[0]["learn"]["obs"] > 0 and ms[0]["by_tier"] and "Labo contrefactuel (SIM)" in html_body and ms[0]["sim"]
     assert "Comparaison" in subject and "Apport de Gemini" in html_body and "<table" in html_body and "veto" in plain
     assert audit_status({"family": "explore_weather"}) == "NONE" and audit_status({"family": "weather", "why": "(audit Gemini indisponible - mise réduite 50%)"}) == "DEGRADED"
