@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.408,
+   "mark": 0.402,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.9319999999999999,
+   "mark": 0.935,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.91,
+   "mark": 0.92,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-05",
    "p_final": 0.05,
    "edge": 0.18499999999999994,
-   "mark": 0.18999999999999995,
+   "mark": 0.10999999999999999,
    "family": "explore_gemini",
    "explore": true,
    "audit": "NONE",
@@ -117,7 +117,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.986,
+   "mark": 0.984,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -201,7 +201,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.26,
+   "mark": 0.25,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -222,7 +222,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4562574037355479,
    "edge": 0.21874259626445214,
-   "mark": 0.20999999999999996,
+   "mark": 0.21999999999999997,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -264,7 +264,7 @@
    "opened": "2026-12-10",
    "p_final": 0.2906978132266364,
    "edge": 0.14430218677336348,
-   "mark": 0.56,
+   "mark": 0.5700000000000001,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -285,7 +285,7 @@
    "opened": "2026-12-10",
    "p_final": 0.23708139467438874,
    "edge": 0.1479186053256113,
-   "mark": 0.63,
+   "mark": 0.64,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -306,7 +306,7 @@
    "opened": "2026-12-11",
    "p_final": 0.38218305475355663,
    "edge": 0.24281694524644337,
-   "mark": 0.13,
+   "mark": 0.12,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -13958,6 +13958,39 @@
    "spread": 0.011,
    "dl": 6.2493357257407025,
    "ev": "1550353"
+  },
+  "7775531": {
+   "ts": 1797166851.536084,
+   "p_mkt": 0.041,
+   "crypto": 0.015438150413145979,
+   "crypto_raw": 0.026921531422480993,
+   "crypto_ml": 0.012810116599000507,
+   "gemini": null,
+   "final": 0.04100000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1700.0,
+    "hi": 1800.0,
+    "strike": null,
+    "end_ts": 1797699600.0,
+    "date": "2026-12-19",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1474.78,
+    "tau_h": 147.98,
+    "vol_ann": 0.653,
+    "iv_ann": 0.724,
+    "ml_active": true
+   },
+   "ask": 0.07,
+   "bid": 0.012,
+   "liq": 12800.36135,
+   "spread": 0.05800000000000001,
+   "dl": 6.165910669976363,
+   "ev": "1550344"
   }
  },
  "cooldown": {
@@ -15907,6 +15940,12 @@
   {
    "date": "2026-12-13",
    "equity": 4855.06,
+   "cash": 4464.72,
+   "open": 16
+  },
+  {
+   "date": "2026-12-13",
+   "equity": 4854.57,
    "cash": 4464.72,
    "open": 16
   }
@@ -25509,7 +25548,7 @@
    }
   },
   "2026-12-13": {
-   "equity": 4855.06,
+   "equity": 4854.57,
    "skill": {
     "stat": 0.0419,
     "ml": -0.0141,
@@ -28819,11 +28858,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 329,
-  "pool": 651,
+  "scored_total": 334,
+  "pool": 660,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2026-12-13 12:01 UTC",
+  "ts": "2026-12-13 13:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -28847,7 +28886,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 103,
+  "raw": 106,
   "cands": 25
  }
 }
