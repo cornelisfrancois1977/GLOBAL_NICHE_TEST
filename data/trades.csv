@@ -112,3 +112,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-12T18:01:06+00:00,settle,7611430,"Will the price of Bitcoin be between $44,000 and $46,000 on December 12?",YES,51.1892,0.0,-9.47,,
 2026-12-13T08:00:51+00:00,settle,6364436,Government shutdown by December 12?,NO,11.7516,1.0,2.2916,,
 2026-12-13T17:00:57+00:00,settle,6684984,Will FURIA Win the PGL Major Singapore 2026?,NO,12.366,0.0,-9.46,,
+2026-12-13T17:25:14+00:00,settle,7638293,"Will the price of Ethereum be between $1,600 and $1,700 on December 13?",YES,47.0244,0.0,-9.64,,
+2026-12-13T17:25:14+00:00,settle,7638246,"Will the price of Bitcoin be between $42,000 and $44,000 on December 13?",YES,75.76,0.0,-9.47,,
