@@ -110,3 +110,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-11T20:00:51+00:00,settle,7494404,"Will Elon Musk post 380-399 tweets from December 4 to December 11, 2026?",NO,13.0319,0.0,-9.8,,
 2026-12-12T18:01:06+00:00,settle,7611448,"Will the price of Ethereum be between $1,300 and $1,400 on December 12?",YES,11.3208,0.0,-3.0,,
 2026-12-12T18:01:06+00:00,settle,7611430,"Will the price of Bitcoin be between $44,000 and $46,000 on December 12?",YES,51.1892,0.0,-9.47,,
+2026-12-13T08:00:51+00:00,settle,6364436,Government shutdown by December 12?,NO,11.7516,1.0,2.2916,,
