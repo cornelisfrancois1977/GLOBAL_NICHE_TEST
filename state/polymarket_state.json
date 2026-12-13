@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.502,
+   "mark": 0.493,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-08",
    "p_final": 0.05,
    "edge": 0.1449999999999999,
-   "mark": 0.993,
+   "mark": 0.992,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -97,7 +97,7 @@
    "opened": "2026-12-09",
    "p_final": 0.36153196821756733,
    "edge": 0.19346803178243277,
-   "mark": 0.81,
+   "mark": 0.8200000000000001,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-10",
    "p_final": 0.05,
    "edge": 0.20499999999999996,
-   "mark": 0.991,
+   "mark": 0.99,
    "ver": "2026-12-08-learn1",
    "family": "explore_gemini",
    "explore": true,
@@ -202,7 +202,7 @@
    "opened": "2026-12-10",
    "p_final": 0.2906978132266364,
    "edge": 0.14430218677336348,
-   "mark": 0.48,
+   "mark": 0.5,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -286,7 +286,7 @@
    "opened": "2026-12-13",
    "p_final": 0.5569182037728517,
    "edge": 0.1519182037728517,
-   "mark": 0.405,
+   "mark": 0.4,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -12792,6 +12792,50 @@
    "spread": 0.009999999999999995,
    "dl": 6.774113852649375,
    "ev": "1487211"
+  },
+  "7491738": {
+   "ts": 1797192051.976483,
+   "p_mkt": 0.08,
+   "stat": 0.05309997815268887,
+   "ml": 0.06325145001337852,
+   "gemini": null,
+   "final": 0.07997295618973012,
+   "x": {
+    "logit_p": -2.4423470353692043,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.03678982818611
+   },
+   "wspec": null,
+   "ask": 0.09,
+   "bid": 0.07,
+   "liq": 6554.9088,
+   "spread": 0.01999999999999999,
+   "dl": 6.665960606273126,
+   "ev": "1487211"
+  },
+  "7491741": {
+   "ts": 1797192051.976483,
+   "p_mkt": 0.175,
+   "stat": 0.14329165406072006,
+   "ml": 0.16205321777245238,
+   "gemini": null,
+   "final": 0.17498061258080708,
+   "x": {
+    "logit_p": -1.550597412411167,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.0367898282811407
+   },
+   "wspec": null,
+   "ask": 0.18,
+   "bid": 0.17,
+   "liq": 5200.7734,
+   "spread": 0.009999999999999981,
+   "dl": 6.665960607001627,
+   "ev": "1487211"
   }
  },
  "cooldown": {
@@ -14789,6 +14833,12 @@
   {
    "date": "2026-12-13",
    "equity": 4867.13,
+   "cash": 4454.99,
+   "open": 14
+  },
+  {
+   "date": "2026-12-13",
+   "equity": 4865.81,
    "cash": 4454.99,
    "open": 14
   }
@@ -24441,7 +24491,7 @@
    }
   },
   "2026-12-13": {
-   "equity": 4867.13,
+   "equity": 4865.81,
    "skill": {
     "stat": 0.0345,
     "ml": 0.0002,
@@ -24505,8 +24555,8 @@
    "b_mkt": null
   }
  },
- "last_email_ts": 1797105671.724827,
- "last_email_date": "2026-12-12",
+ "last_email_ts": 1797192089.368617,
+ "last_email_date": "2026-12-13",
  "weather_events": 240,
  "weather_cal": {
   "RJTT": [
@@ -27782,13 +27832,13 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 286,
-  "pool": 535,
-  "gen_items": 24,
-  "gen_scored": 24,
-  "ts": "2026-12-13 19:01 UTC",
+  "scored_total": 290,
+  "pool": 531,
+  "gen_items": 28,
+  "gen_scored": 28,
+  "ts": "2026-12-13 20:01 UTC",
   "opened": 0,
-  "explored": 1,
+  "explored": 0,
   "flags": {
    "GEMINI_MODE": "blend",
    "GEMINI_PROBS": false,
@@ -27810,7 +27860,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 97,
-  "cands": 21
+  "raw": 99,
+  "cands": 25
  }
 }
