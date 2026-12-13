@@ -22,11 +22,12 @@ CHANGELOG = [
     ("2026-12-11", "Livre principal: plus de pari météo si skill météo live < -50 % (n>=100)", "WEATHER_BLOCK_SKILL"),
     ("2026-12-11", "Veto Gemini aussi sur l'exploration (familles listées, défaut: equity)", "EXPLORE_AUDIT=0, EXPLORE_AUDIT_SRCS"),
     ("2026-12-12", "Vetos d'exploration suivis en contrefactuel (veto_results[].explore=True)", "-"),
+    ("2026-12-12", "Skill gate: mise plafonnée à la probation si skill live de la source < -15 % (n>=30, fenêtre 100); ne bloque pas, se libère seul", "SKILL_GATE=0"),
 ]
 
 FLAG_NAMES = ["GEMINI_MODE", "GEMINI_PROBS", "GEMINI_AUDIT", "GEMINI_HARM_SKILL", "EXPLORE_BANDIT", "EXPLORE_ANTI_NICHE",
               "EXPLORE_QUARANTINE", "EXPLORE_BREAKER", "EXPLORE_AUDIT", "EXPLORE_AUDIT_SRCS", "WEATHER_BLOCK_SKILL",
-              "HIST_MAX", "SCORE_TIMEOUT", "GENERIC_ENABLED", "GENERIC_BET", "STRATEGY_VERSION"]
+              "HIST_MAX", "SCORE_TIMEOUT", "SKILL_GATE", "GENERIC_ENABLED", "GENERIC_BET", "STRATEGY_VERSION"]
 
 BRIEF = (
     "Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: "

@@ -1545,6 +1545,10 @@ def run_cycle():
             continue
         if q_cap:
             stake = min(stake, q_cap)
+        _s_ok, _s_cap, _s_why = sbr.skill_gate(state, fam, PROFILE)
+        if _s_cap and stake > _s_cap:
+            print(f"[SKILL-GATE] {mk['q'][:60]} | {_s_why}")
+            stake = min(stake, _s_cap)
         _w = scored[mid].get("wspec")
         tier, tier_why = sbr.evidence_tier(state, fam, _w, sbr.candidate_features(fam, si, mk, _w), niche_found)
         if tier < 0:
@@ -1688,6 +1692,7 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
         q_ok, q_cap, _ = sbr.quarantine_gate(state, f"explore_{src}", PROFILE, now_utc().timestamp()) if EXPLORE_QUARANTINE else (True, None, "")
         if not q_ok:
             continue
+        q_cap = sbr.merge_caps(q_cap, sbr.skill_gate(state, f"explore_{src}", PROFILE)[1])      # skill live négatif => mise plafonnée
         g_dec, g_mult, g_info = fg.decide(state["closed"], f"explore_{src}") if EXPLORE_BANDIT else ("keep", 1.0, "")
         if g_dec == "cut":
             print(f"[SKIP-FAMILLE] explore_{src} coupée: {g_info}")

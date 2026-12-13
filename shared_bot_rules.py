@@ -49,6 +49,9 @@ class BotProfile:
     q_hours: float = 48.0                # durée d'exclusion (les règlements sont lents: 6 h ne laisse rien changer)
     q_probation_trials: int = 5          # paris clos sous probation avant réintégration
     q_probation_stake: float = 2.0       # mise plafonnée sous probation
+    q_skill_floor: float = -0.15         # skill live (1 - Brier source / Brier prix) sous ce seuil => mise plafonnée (probation)
+    q_skill_min_n: int = 30              # observations minimum du skill avant d'appliquer ce plafond
+    q_skill_keep: int = 100              # fenêtre glissante: la famille se libère seule quand son skill remonte
     explore_breaker_frac: float = 0.05   # frein: pertes d'exploration > 5 % du capital sur la fenêtre => plus de NOUVELLES positions d'exploration
     explore_breaker_days: int = 30       # (le labo contrefactuel continue: la collecte de données ne s'arrête pas)
 
@@ -299,6 +302,31 @@ def quarantine_update(state: dict, closed_rec: dict, profile: BotProfile, now: f
     if reasons:
         qs[key] = {"status": "QUARANTINED", "until": now + profile.q_hours * 3600.0, "since": now, "why": "; ".join(reasons)}
         print(f"[QUARANTINE-ON] {key}: {'; '.join(reasons)} -> exclu {profile.q_hours:.0f} h")
+
+
+SKILL_GATE = os.environ.get("SKILL_GATE", "1") == "1"      # SKILL_GATE=0 pour désactiver
+
+
+def skill_gate(state: dict, family: str, profile: BotProfile):
+    """(autorisé, plafond_de_mise ou None, raison). Plafonne la mise (au niveau « probation ») quand le skill LIVE de la
+    source est nettement négatif: le modèle fait pire que le prix du marché. Ne bloque jamais: le pari reste possible
+    à petite mise, donc le skill continue d'être mesuré et la famille se libère seule quand il remonte (fenêtre glissante).
+    `family`: 'weather', 'crypto', 'equity', 'gemini', 'ml', 'stat' ou 'explore_<src>'; 'generic' -> source 'final'."""
+    if not SKILL_GATE:
+        return True, None, ""
+    src = family[len("explore_"):] if family.startswith("explore_") else family
+    if src == "generic":
+        src = "final"
+    sk, n = _live_skill_src(state, src, keep=profile.q_skill_keep)
+    if sk is not None and n >= profile.q_skill_min_n and sk < profile.q_skill_floor:
+        return True, profile.q_probation_stake, f"SKILL {src} {sk:+.0%} < {profile.q_skill_floor:+.0%} (n={n}) -> mise <= ${profile.q_probation_stake:.2f}"
+    return True, None, ""
+
+
+def merge_caps(*caps):
+    """Plus petit plafond de mise non nul (None si aucun)."""
+    c = [x for x in caps if x]
+    return min(c) if c else None
 
 
 def quarantine_report(state: dict, now: float) -> list:
@@ -656,6 +684,13 @@ def selftest() -> None:
     assert not is_weather_signal(["weather_L0"], 0.20, BOT_2_PROFILE) and is_weather_signal(["weather_L0"], 0.20, BOT_1_PROFILE)
     assert not is_weather_signal(["weather_L0"], 0.90, BOT_2_PROFILE) and not is_weather_signal(["weather_L0"], 0.30, BOT_1_PROFILE)
     assert is_weather_signal(["weather_L0"], 0.30, BOT_2_PROFILE) and not is_weather_signal(["weather_L0"], 0.40, BOT_3_PROFILE)
+    # Skill gate: plafonne quand le skill live est nettement négatif, jamais de blocage, désactivable
+    _bad = {"eval": {"crypto": [[0.30, 0.25]] * 40, "weather": [[0.20, 0.25]] * 40, "equity": [[0.5, 0.25]] * 10}}
+    assert skill_gate(_bad, "crypto", BOT_2_PROFILE) == (True, 2.0, skill_gate(_bad, "crypto", BOT_2_PROFILE)[2]) and skill_gate(_bad, "explore_crypto", BOT_2_PROFILE)[1] == 2.0
+    assert skill_gate(_bad, "weather", BOT_2_PROFILE)[1] is None            # skill positif
+    assert skill_gate(_bad, "equity", BOT_2_PROFILE)[1] is None             # n < 30: rien conclure
+    assert skill_gate(_bad, "inconnu", BOT_2_PROFILE)[1] is None            # source sans historique
+    assert merge_caps(None, 2.0, 0.5) == 0.5 and merge_caps(None, None) is None
     # http résilient
     import tempfile
     calls = {"n": 0, "fail": False}
