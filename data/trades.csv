@@ -116,3 +116,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-13T17:25:14+00:00,settle,7638246,"Will the price of Bitcoin be between $42,000 and $44,000 on December 13?",YES,75.76,0.0,-9.47,,
 2026-12-13T19:01:18+00:00,open,7660121,"Will the price of Bitcoin be between $46,000 and $48,000 on December 14?",YES,24.0247,0.405,,0.5569,0.1519
 2026-12-14T03:01:06+00:00,open,7742800,Will Tesla (TSLA) close above $350 on December 14?,NO,5.7971,0.345,,0.4647,0.1903
+2026-12-14T06:00:58+00:00,settle,7650780,"Will Bitcoin dip to $42,000 December 7-13?",NO,11.764,1.0,2.294,,
+2026-12-14T06:00:58+00:00,settle,7650811,"Will Ethereum dip to $1,300 December 7-13?",NO,13.047,1.0,3.327,,
