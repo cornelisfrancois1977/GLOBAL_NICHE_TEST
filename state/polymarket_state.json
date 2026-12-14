@@ -14628,6 +14628,12 @@
    "equity": 4873.83,
    "cash": 4477.8,
    "open": 13
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 4873.83,
+   "cash": 4477.8,
+   "open": 13
   }
  ],
  "eval": {
@@ -28061,10 +28067,10 @@
  },
  "diag": {
   "scored_total": 282,
-  "pool": 557,
+  "pool": 556,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2026-12-14 07:01 UTC",
+  "ts": "2026-12-14 07:42 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -28088,7 +28094,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 99,
+  "raw": 97,
   "cands": 25
  }
 }
