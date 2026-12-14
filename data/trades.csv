@@ -118,3 +118,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-14T03:01:06+00:00,open,7742800,Will Tesla (TSLA) close above $350 on December 14?,NO,5.7971,0.345,,0.4647,0.1903
 2026-12-14T06:00:58+00:00,settle,7650780,"Will Bitcoin dip to $42,000 December 7-13?",NO,11.764,1.0,2.294,,
 2026-12-14T06:00:58+00:00,settle,7650811,"Will Ethereum dip to $1,300 December 7-13?",NO,13.047,1.0,3.327,,
+2026-12-14T09:01:18+00:00,open,7799389,"Will the price of Ethereum be above $1,300 on December 20?",NO,84.9565,0.115,,0.6874,0.1976

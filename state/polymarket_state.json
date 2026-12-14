@@ -1,5 +1,5 @@
 {
- "cash": 4477.804057667294,
+ "cash": 4468.034057667293,
  "bankroll0": 5000.0,
  "positions": {
   "678416": {
@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.531,
+   "mark": 0.522,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.9359999999999999,
+   "mark": 0.952,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.88,
+   "mark": 0.89,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-09",
    "p_final": 0.36153196821756733,
    "edge": 0.19346803178243277,
-   "mark": 0.9,
+   "mark": 0.94,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -97,7 +97,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.25,
+   "mark": 0.31000000000000005,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4562574037355479,
    "edge": 0.21874259626445214,
-   "mark": 0.14,
+   "mark": 0.16000000000000003,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -139,7 +139,7 @@
    "opened": "2026-12-10",
    "p_final": 0.8554649783392785,
    "edge": 0.16046497833927853,
-   "mark": 0.76,
+   "mark": 0.75,
    "ver": "2026-12-08-learn1",
    "family": "explore_ml",
    "explore": true,
@@ -160,7 +160,7 @@
    "opened": "2026-12-10",
    "p_final": 0.2906978132266364,
    "edge": 0.14430218677336348,
-   "mark": 0.6699999999999999,
+   "mark": 0.83,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -181,7 +181,7 @@
    "opened": "2026-12-10",
    "p_final": 0.23708139467438874,
    "edge": 0.1479186053256113,
-   "mark": 0.61,
+   "mark": 0.6799999999999999,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -202,7 +202,7 @@
    "opened": "2026-12-11",
    "p_final": 0.38218305475355663,
    "edge": 0.24281694524644337,
-   "mark": 0.09999999999999998,
+   "mark": 0.13,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -223,7 +223,7 @@
    "opened": "2026-12-11",
    "p_final": 0.24923528095741387,
    "edge": 0.14323528095741386,
-   "mark": 0.004,
+   "mark": 0.002,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -244,7 +244,7 @@
    "opened": "2026-12-13",
    "p_final": 0.5569182037728517,
    "edge": 0.1519182037728517,
-   "mark": 0.61,
+   "mark": 0.65,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -265,7 +265,7 @@
    "opened": "2026-12-14",
    "p_final": 0.4646960091547161,
    "edge": 0.19030399084528393,
-   "mark": 0.030000000000000027,
+   "mark": 0.28,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -273,6 +273,27 @@
    "why": "exploration equity edge +0.190",
    "srcs": {
     "equity": 0.4647
+   }
+  },
+  "7799389": {
+   "side": "NO",
+   "shares": 84.95652173913044,
+   "cost": 9.77,
+   "entry_price": 0.11499999999999999,
+   "q": "Will the price of Ethereum be above $1,300 on December 20?",
+   "event": "1555644",
+   "end_ts": 1797786000.0,
+   "opened": "2026-12-14",
+   "p_final": 0.6874285302149993,
+   "edge": 0.19757146978500073,
+   "mark": 0.11499999999999999,
+   "ver": "2026-12-08-learn1",
+   "family": "explore_crypto",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration crypto edge +0.198",
+   "srcs": {
+    "crypto": 0.6874
    }
   }
  },
@@ -10732,28 +10753,6 @@
    "dl": 3.1242410195370516,
    "ev": "1509647"
   },
-  "7728388": {
-   "ts": 1797138052.076623,
-   "p_mkt": 0.075,
-   "stat": 0.04857968288329467,
-   "ml": 0.05867732452064071,
-   "gemini": null,
-   "final": 0.075,
-   "x": {
-    "logit_p": -2.512305623976115,
-    "chg_1d": 0.0,
-    "chg_7d": 0.0,
-    "std_7d": 0.0,
-    "log_days": 0.9160113985588594
-   },
-   "wspec": null,
-   "ask": 0.08,
-   "bid": 0.07,
-   "liq": 11170.082,
-   "spread": 0.009999999999999995,
-   "dl": 1.4993017642365563,
-   "ev": "1540462"
-  },
   "7491740": {
    "ts": 1797138052.076623,
    "p_mkt": 0.26,
@@ -12557,6 +12556,303 @@
    "spread": 0.016,
    "dl": 6.249304681332023,
    "ev": "1487211"
+  },
+  "7799384": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.985,
+   "crypto": 0.9653977021545695,
+   "crypto_raw": 0.995,
+   "crypto_ml": 0.935458305067069,
+   "gemini": null,
+   "final": 0.9850000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.999,
+   "bid": 0.971,
+   "liq": 15729.56915,
+   "spread": 0.028000000000000025,
+   "dl": 6.332643242812267,
+   "ev": "1555644"
+  },
+  "7799386": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.981,
+   "crypto": 0.9531312532890511,
+   "crypto_raw": 0.995,
+   "crypto_ml": 0.9048315622479585,
+   "gemini": null,
+   "final": 0.9810000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1100.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.999,
+   "bid": 0.963,
+   "liq": 15703.83978,
+   "spread": 0.03600000000000003,
+   "dl": 6.332643242558396,
+   "ev": "1555644"
+  },
+  "7799387": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.9685,
+   "crypto": 0.8880465633082967,
+   "crypto_raw": 0.9841551518842181,
+   "crypto_ml": 0.7997835021481428,
+   "gemini": null,
+   "final": 0.9685000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1200.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.995,
+   "bid": 0.942,
+   "liq": 15281.17498,
+   "spread": 0.05300000000000005,
+   "dl": 6.332643242304524,
+   "ev": "1555644"
+  },
+  "7799389": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.92,
+   "crypto": 0.6874285302149993,
+   "crypto_raw": 0.9264131277976174,
+   "crypto_ml": 0.5514543046184224,
+   "gemini": null,
+   "final": 0.92,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1300.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.95,
+   "bid": 0.89,
+   "liq": 15790.8702,
+   "spread": 0.05999999999999994,
+   "dl": 6.33264324205893,
+   "ev": "1555644"
+  },
+  "7799394": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.42,
+   "crypto": 0.12617161926137926,
+   "crypto_raw": 0.37117554270342956,
+   "crypto_ml": 0.08282292945088124,
+   "gemini": null,
+   "final": 0.41999999999999993,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1500.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.45,
+   "bid": 0.39,
+   "liq": 18056.3358,
+   "spread": 0.06,
+   "dl": 6.332643241551187,
+   "ev": "1555644"
+  },
+  "7799397": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.045,
+   "crypto": 0.01205637028172619,
+   "crypto_raw": 0.04018974014247523,
+   "crypto_ml": 0.00802606869576869,
+   "gemini": null,
+   "final": 0.04500000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1700.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.07,
+   "bid": 0.02,
+   "liq": 15615.6503,
+   "spread": 0.05,
+   "dl": 6.332643241040684,
+   "ev": "1555644"
+  },
+  "7799400": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.023,
+   "crypto": 0.0064274051241914616,
+   "crypto_raw": 0.013612907457760226,
+   "crypto_ml": 0.005,
+   "gemini": null,
+   "final": 0.023,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1800.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.044,
+   "bid": 0.002,
+   "liq": 15791.47909,
+   "spread": 0.041999999999999996,
+   "dl": 6.332643240797851,
+   "ev": "1555644"
+  },
+  "7799401": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.017,
+   "crypto": 0.005068134283222494,
+   "crypto_raw": 0.0052781288308723084,
+   "crypto_ml": 0.005,
+   "gemini": null,
+   "final": 0.017,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1900.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.032,
+   "bid": 0.002,
+   "liq": 15887.40943,
+   "spread": 0.03,
+   "dl": 6.332643240543979,
+   "ev": "1555644"
+  },
+  "7799404": {
+   "ts": 1797238852.885136,
+   "p_mkt": 0.0155,
+   "crypto": 0.005000000000000001,
+   "crypto_raw": 0.005,
+   "crypto_ml": 0.005,
+   "gemini": null,
+   "final": 0.0155,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 2000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1797786000.0,
+    "date": "2026-12-20",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1469.23,
+    "tau_h": 151.98,
+    "vol_ann": 0.663,
+    "iv_ann": 0.709,
+    "ml_active": true
+   },
+   "ask": 0.03,
+   "bid": 0.001,
+   "liq": 16286.90989,
+   "spread": 0.028999999999999998,
+   "dl": 6.332643240290108,
+   "ev": "1555644"
   }
  },
  "cooldown": {
@@ -14640,6 +14936,12 @@
    "equity": 4874.37,
    "cash": 4477.8,
    "open": 13
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 4885.44,
+   "cash": 4468.03,
+   "open": 14
   }
  ],
  "eval": {
@@ -14983,6 +15285,10 @@
    [
     0.134602,
     0.140625
+   ],
+   [
+    0.00236,
+    0.005625
    ]
   ],
   "ml": [
@@ -15325,6 +15631,10 @@
    [
     0.013892,
     0.140625
+   ],
+   [
+    0.003443,
+    0.005625
    ]
   ],
   "gemini": [
@@ -15634,10 +15944,6 @@
    ]
   ],
   "final": [
-   [
-    0.976173,
-    0.973182
-   ],
    [
     0.000148,
     0.000169
@@ -17633,6 +17939,10 @@
    [
     0.140625,
     0.140625
+   ],
+   [
+    0.005625,
+    0.005625
    ]
   ],
   "weather": [
@@ -22912,13 +23222,13 @@
  },
  "model_info": {
   "skill": {
-   "platt": 0.0016,
-   "logit": 0.0166,
-   "hgb": -0.0611
+   "platt": 0.0033,
+   "logit": 0.0176,
+   "hgb": -0.0545
   },
   "ml": "logit",
-  "n_rows": 726,
-  "n_markets": 335,
+  "n_rows": 727,
+  "n_markets": 336,
   "date": "2026-12-14"
  },
  "journal": [
@@ -23953,6 +24263,20 @@
    "edge": 0.1903,
    "comment": "exploration equity edge +0.190",
    "family": "explore_equity"
+  },
+  {
+   "ts": 1797238878.370932,
+   "kind": "open",
+   "id": "7799389",
+   "q": "Will the price of Ethereum be above $1,300 on December 20?",
+   "side": "NO",
+   "stake": 9.77,
+   "price": 0.115,
+   "p_side": 0.3126,
+   "p_mkt_side": 0.08,
+   "edge": 0.1976,
+   "comment": "exploration crypto edge +0.198",
+   "family": "explore_crypto"
   }
  ],
  "vetoes_open": {},
@@ -24575,10 +24899,10 @@
    }
   },
   "2026-12-14": {
-   "equity": 4874.37,
+   "equity": 4885.44,
    "skill": {
-    "stat": 0.0433,
-    "ml": 0.0307,
+    "stat": 0.0437,
+    "ml": 0.0309,
     "weather": -0.9079,
     "crypto": -0.1013,
     "equity": -1.1452,
@@ -24588,8 +24912,8 @@
     "niche_econ": null
    },
    "n": {
-    "stat": 85,
-    "ml": 85,
+    "stat": 86,
+    "ml": 86,
     "weather": 500,
     "crypto": 500,
     "equity": 50,
@@ -24600,7 +24924,7 @@
    },
    "w": {
     "stat": 0.35,
-    "ml": 0.277,
+    "ml": 0.293,
     "gemini": 0.0,
     "weather": 0.0,
     "crypto": 0.0,
@@ -28072,13 +28396,13 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 213,
-  "pool": 482,
-  "gen_items": 20,
-  "gen_scored": 20,
-  "ts": "2026-12-14 08:01 UTC",
+  "scored_total": 327,
+  "pool": 609,
+  "gen_items": 25,
+  "gen_scored": 25,
+  "ts": "2026-12-14 09:01 UTC",
   "opened": 0,
-  "explored": 0,
+  "explored": 1,
   "flags": {
    "GEMINI_MODE": "blend",
    "GEMINI_PROBS": false,
@@ -28100,7 +28424,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 79,
-  "cands": 17
+  "raw": 98,
+  "cands": 25
  }
 }
