@@ -97,7 +97,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.22999999999999998,
+   "mark": 0.25,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -160,7 +160,7 @@
    "opened": "2026-12-10",
    "p_final": 0.2906978132266364,
    "edge": 0.14430218677336348,
-   "mark": 0.6599999999999999,
+   "mark": 0.6699999999999999,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -181,7 +181,7 @@
    "opened": "2026-12-10",
    "p_final": 0.23708139467438874,
    "edge": 0.1479186053256113,
-   "mark": 0.6,
+   "mark": 0.61,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -244,7 +244,7 @@
    "opened": "2026-12-13",
    "p_final": 0.5569182037728517,
    "edge": 0.1519182037728517,
-   "mark": 0.56,
+   "mark": 0.61,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -265,7 +265,7 @@
    "opened": "2026-12-14",
    "p_final": 0.4646960091547161,
    "edge": 0.19030399084528393,
-   "mark": 0.29000000000000004,
+   "mark": 0.030000000000000027,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -14634,6 +14634,12 @@
    "equity": 4873.83,
    "cash": 4477.8,
    "open": 13
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 4874.37,
+   "cash": 4477.8,
+   "open": 13
   }
  ],
  "eval": {
@@ -24569,7 +24575,7 @@
    }
   },
   "2026-12-14": {
-   "equity": 4873.83,
+   "equity": 4874.37,
    "skill": {
     "stat": 0.0433,
     "ml": 0.0307,
@@ -28066,11 +28072,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 282,
-  "pool": 556,
-  "gen_items": 27,
-  "gen_scored": 27,
-  "ts": "2026-12-14 07:42 UTC",
+  "scored_total": 213,
+  "pool": 482,
+  "gen_items": 20,
+  "gen_scored": 20,
+  "ts": "2026-12-14 08:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -28094,7 +28100,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 97,
-  "cands": 25
+  "raw": 79,
+  "cands": 17
  }
 }

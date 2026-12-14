@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-14 07:42 UTC
+## Polymarket paper — 2026-12-14 08:01 UTC
 
-Equity $4,873.83 (départ $5,000, -2.5%) | cash $4,477.80 | 13 paris ouverts | exposition $321.00
+Equity $4,874.37 (départ $5,000, -2.5%) | cash $4,477.80 | 13 paris ouverts | exposition $321.00
 Paris clos: 47 | taux de réussite 47% | ROI sur mises -29.2%
 
 **Poids appris:** stat 35%, ml 28%, gemini 0% (le prix garde 37%)
@@ -96,18 +96,18 @@ Exploration ouverte: 10 paris, $89.79 exposés
 | Will the price of Ethereum be between $1,200 and $1,300 on December 14? | YES | $9.82 | 0.11 | $0.37 | 12-14 | exploration crypto edge +0.143 |
 | Will the price of Ethereum be above $1,400 on December 16? | NO | $9.76 | 0.32 | $4.20 | 12-16 | exploration crypto edge +0.219 |
 | US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $10.67 | 12-15 | exploration ml edge +0.160 |
-| Will the price of Bitcoin be above $48,000 on December 14? | NO | $9.76 | 0.57 | $11.40 | 12-14 | exploration crypto edge +0.144 |
-| Will the price of Ethereum be above $1,500 on December 15? | NO | $9.75 | 0.61 | $9.51 | 12-15 | exploration crypto edge +0.148 |
-| Will the price of Bitcoin be between $46,000 and $48,000 on December 14? | YES | $9.73 | 0.41 | $13.45 | 12-14 | exploration crypto edge +0.152 |
-| Will the price of Bitcoin be above $46,000 on December 16? | NO | $9.72 | 0.38 | $5.96 | 12-16 | exploration crypto edge +0.179 |
+| Will the price of Bitcoin be above $48,000 on December 14? | NO | $9.76 | 0.57 | $11.57 | 12-14 | exploration crypto edge +0.144 |
+| Will the price of Ethereum be above $1,500 on December 15? | NO | $9.75 | 0.61 | $9.67 | 12-15 | exploration crypto edge +0.148 |
+| Will the price of Bitcoin be between $46,000 and $48,000 on December 14? | YES | $9.73 | 0.41 | $14.66 | 12-14 | exploration crypto edge +0.152 |
+| Will the price of Bitcoin be above $46,000 on December 16? | NO | $9.72 | 0.38 | $6.48 | 12-16 | exploration crypto edge +0.179 |
 | Will the price of Bitcoin be above $50,000 on December 15? | NO | $9.67 | 0.44 | $19.56 | 12-15 | exploration crypto edge +0.193 |
-| Will Tesla (TSLA) close above $350 on December 14? | NO | $2.00 | 0.34 | $1.68 | 12-14 | exploration equity edge +0.190 |
+| Will Tesla (TSLA) close above $350 on December 14? | NO | $2.00 | 0.34 | $0.17 | 12-14 | exploration equity edge +0.190 |
 
 ## Contexte d'analyse (à coller avec le rapport dans Claude)
 
 Consigne: Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: (1) échantillons petits: ne conclus rien sur n<30 grappes; (2) les paris d'une même grappe (même sous-jacent, même jour) comptent pour un seul résultat; (3) sépare ce que les changements listés ci-dessous ont pu modifier de ce qui est antérieur; (4) traite les « Alertes automatiques » en premier; (5) ne propose aucun réglage automatique de seuil: suggestions à valider par un humain. Termine par 3 actions priorisées et ce qu'il faudra regarder dans le prochain rapport.
 
-Généré: 2026-12-14 07:42 UTC
+Généré: 2026-12-14 08:01 UTC
 
 Bot: bot3_niches_intraday | version stratégie: 2026-12-08-learn1
 
@@ -126,7 +126,7 @@ Changements livrés (dates de livraison, pas forcément de déploiement):
 - 2026-12-12 — Skill gate: mise plafonnée à la probation si skill live de la source < -15 % (n>=30, fenêtre 100); ne bloque pas, se libère seul [SKILL_GATE=0]
 
 Réglages actifs: GEMINI_MODE=blend, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'equity'}, WEATHER_BLOCK_SKILL=-0.5, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
-Dernier cycle (2026-12-14 07:42 UTC): marchés scorés 282/556, génériques 27/27, nouveaux paris principal 0 + exploration 0
+Dernier cycle (2026-12-14 08:01 UTC): marchés scorés 213/482, génériques 20/20, nouveaux paris principal 0 + exploration 0
 Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui {'audit:APPROVE': 1, 'postmortem:OK': 2}; hier {'postmortem:OK': 4}
 Vetos d'exploration en attente de résolution: 0
 Familles d'exploration (grappes, 45 j): explore_crypto: keep (n=16 grappes=10 ROI/grappe +30% IC95 unilat [-99%, +158%]); explore_equity: keep (n=5, grappes=5<10); explore_gemini: keep (n=10 grappes=10 ROI/grappe -3% IC95 unilat [-40%, +34%]); explore_ml: keep (n=2, grappes=2<10)
