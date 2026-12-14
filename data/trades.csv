@@ -115,3 +115,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-13T17:25:14+00:00,settle,7638293,"Will the price of Ethereum be between $1,600 and $1,700 on December 13?",YES,47.0244,0.0,-9.64,,
 2026-12-13T17:25:14+00:00,settle,7638246,"Will the price of Bitcoin be between $42,000 and $44,000 on December 13?",YES,75.76,0.0,-9.47,,
 2026-12-13T19:01:18+00:00,open,7660121,"Will the price of Bitcoin be between $46,000 and $48,000 on December 14?",YES,24.0247,0.405,,0.5569,0.1519
+2026-12-14T03:01:06+00:00,open,7742800,Will Tesla (TSLA) close above $350 on December 14?,NO,5.7971,0.345,,0.4647,0.1903
