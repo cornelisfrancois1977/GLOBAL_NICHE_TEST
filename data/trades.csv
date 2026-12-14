@@ -122,3 +122,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-14T10:01:24+00:00,open,7742769,Will Google (GOOGL) close above $265 on December 14?,NO,13.7931,0.145,,0.6954,0.1596
 2026-12-14T10:01:24+00:00,open,7799419,"Will the price of Bitcoin be above $42,000 on December 20?",NO,67.3793,0.145,,0.6207,0.2343
 2026-12-14T12:01:08+00:00,open,7681549,"Will the price of Ethereum be between $1,300 and $1,400 on December 15?",YES,55.6571,0.175,,0.3278,0.1528
+2026-12-14T15:01:35+00:00,open,7742809,Will NVIDIA (NVDA) close above $125 on December 14?,NO,10.2564,0.195,,0.6608,0.1442

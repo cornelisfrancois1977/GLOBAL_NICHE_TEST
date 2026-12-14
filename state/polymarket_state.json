@@ -1,5 +1,5 @@
 {
- "cash": 4446.524057667293,
+ "cash": 4444.524057667293,
  "bankroll0": 5000.0,
  "positions": {
   "678416": {
@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.4,
+   "mark": 0.423,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.965,
+   "mark": 0.974,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.9,
+   "mark": 0.91,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-09",
    "p_final": 0.36153196821756733,
    "edge": 0.19346803178243277,
-   "mark": 0.96,
+   "mark": 0.969,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -97,7 +97,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.31000000000000005,
+   "mark": 0.35,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4562574037355479,
    "edge": 0.21874259626445214,
-   "mark": 0.18999999999999995,
+   "mark": 0.20999999999999996,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -139,7 +139,7 @@
    "opened": "2026-12-10",
    "p_final": 0.8554649783392785,
    "edge": 0.16046497833927853,
-   "mark": 0.75,
+   "mark": 0.74,
    "ver": "2026-12-08-learn1",
    "family": "explore_ml",
    "explore": true,
@@ -160,7 +160,7 @@
    "opened": "2026-12-10",
    "p_final": 0.2906978132266364,
    "edge": 0.14430218677336348,
-   "mark": 0.89,
+   "mark": 0.96,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -202,7 +202,7 @@
    "opened": "2026-12-11",
    "p_final": 0.38218305475355663,
    "edge": 0.24281694524644337,
-   "mark": 0.13,
+   "mark": 0.16000000000000003,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -244,7 +244,7 @@
    "opened": "2026-12-13",
    "p_final": 0.5569182037728517,
    "edge": 0.1519182037728517,
-   "mark": 0.76,
+   "mark": 0.81,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -265,7 +265,7 @@
    "opened": "2026-12-14",
    "p_final": 0.4646960091547161,
    "edge": 0.19030399084528393,
-   "mark": 0.22999999999999998,
+   "mark": 0.020000000000000018,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -307,7 +307,7 @@
    "opened": "2026-12-14",
    "p_final": 0.6954432783881018,
    "edge": 0.15955672161189816,
-   "mark": 0.14,
+   "mark": 0.0010000000000000009,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -328,7 +328,7 @@
    "opened": "2026-12-14",
    "p_final": 0.620701952407125,
    "edge": 0.23429804759287498,
-   "mark": 0.07999999999999996,
+   "mark": 0.08999999999999997,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -349,7 +349,7 @@
    "opened": "2026-12-14",
    "p_final": 0.32778196189171227,
    "edge": 0.15278196189171225,
-   "mark": 0.13,
+   "mark": 0.12,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -357,6 +357,27 @@
    "why": "exploration crypto edge +0.153",
    "srcs": {
     "crypto": 0.3278
+   }
+  },
+  "7742809": {
+   "side": "NO",
+   "shares": 10.256410256410259,
+   "cost": 2.0,
+   "entry_price": 0.19499999999999995,
+   "q": "Will NVIDIA (NVDA) close above $125 on December 14?",
+   "event": "1544533",
+   "end_ts": 1797282000.0,
+   "opened": "2026-12-14",
+   "p_final": 0.6607501725948832,
+   "edge": 0.14424982740511683,
+   "mark": 0.19499999999999995,
+   "ver": "2026-12-08-learn1",
+   "family": "explore_equity",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration equity edge +0.144",
+   "srcs": {
+    "equity": 0.6608
    }
   }
  },
@@ -15464,6 +15485,12 @@
    "equity": 4861.31,
    "cash": 4446.52,
    "open": 17
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 4869.87,
+   "cash": 4444.52,
+   "open": 18
   }
  ],
  "eval": {
@@ -24865,6 +24892,20 @@
    "edge": 0.1528,
    "comment": "exploration crypto edge +0.153",
    "family": "explore_crypto"
+  },
+  {
+   "ts": 1797260495.404827,
+   "kind": "open",
+   "id": "7742809",
+   "q": "Will NVIDIA (NVDA) close above $125 on December 14?",
+   "side": "NO",
+   "stake": 2.0,
+   "price": 0.195,
+   "p_side": 0.3392,
+   "p_mkt_side": 0.165,
+   "edge": 0.1442,
+   "comment": "exploration equity edge +0.144",
+   "family": "explore_equity"
   }
  ],
  "vetoes_open": {},
@@ -25487,7 +25528,7 @@
    }
   },
   "2026-12-14": {
-   "equity": 4861.31,
+   "equity": 4869.87,
    "skill": {
     "stat": 0.0446,
     "ml": 0.0288,
@@ -28976,7 +29017,7 @@
    "postmortem:OK": 4
   },
   "2026-12-14": {
-   "audit:APPROVE": 2,
+   "audit:APPROVE": 3,
    "postmortem:OK": 2
   }
  },
@@ -28984,13 +29025,13 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 343,
-  "pool": 667,
-  "gen_items": 25,
-  "gen_scored": 25,
-  "ts": "2026-12-14 14:01 UTC",
+  "scored_total": 330,
+  "pool": 653,
+  "gen_items": 24,
+  "gen_scored": 24,
+  "ts": "2026-12-14 15:01 UTC",
   "opened": 0,
-  "explored": 0,
+  "explored": 1,
   "flags": {
    "GEMINI_MODE": "blend",
    "GEMINI_PROBS": false,
@@ -29012,7 +29053,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 109,
+  "raw": 105,
   "cands": 25
  }
 }
