@@ -119,3 +119,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-14T06:00:58+00:00,settle,7650780,"Will Bitcoin dip to $42,000 December 7-13?",NO,11.764,1.0,2.294,,
 2026-12-14T06:00:58+00:00,settle,7650811,"Will Ethereum dip to $1,300 December 7-13?",NO,13.047,1.0,3.327,,
 2026-12-14T09:01:18+00:00,open,7799389,"Will the price of Ethereum be above $1,300 on December 20?",NO,84.9565,0.115,,0.6874,0.1976
+2026-12-14T10:01:24+00:00,open,7742769,Will Google (GOOGL) close above $265 on December 14?,NO,13.7931,0.145,,0.6954,0.1596
+2026-12-14T10:01:24+00:00,open,7799419,"Will the price of Bitcoin be above $42,000 on December 20?",NO,67.3793,0.145,,0.6207,0.2343
