@@ -128,3 +128,7 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-14T18:00:54+00:00,settle,7660145,"Will the price of Bitcoin be above $48,000 on December 14?",NO,17.2743,1.0,7.5143,,
 2026-12-14T18:00:54+00:00,settle,7660138,"Will the price of Ethereum be between $1,200 and $1,300 on December 14?",YES,92.6415,0.0,-9.82,,
 2026-12-14T18:00:54+00:00,settle,7660121,"Will the price of Bitcoin be between $46,000 and $48,000 on December 14?",YES,24.0247,1.0,14.2947,,
+2026-12-14T22:00:53+00:00,settle,7742809,Will NVIDIA (NVDA) close above $125 on December 14?,NO,10.2564,1.0,8.2564,,
+2026-12-14T22:00:53+00:00,settle,7742769,Will Google (GOOGL) close above $265 on December 14?,NO,13.7931,0.0,-2.0,,
+2026-12-14T22:00:53+00:00,settle,7742800,Will Tesla (TSLA) close above $350 on December 14?,NO,5.7971,0.0,-2.0,,
+2026-12-14T22:00:53+00:00,settle,7742794,Will Meta (META) close above $670 on December 14?,NO,5.1948,1.0,3.1948,,

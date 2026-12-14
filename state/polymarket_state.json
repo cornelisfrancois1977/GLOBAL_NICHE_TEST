@@ -1,5 +1,5 @@
 {
- "cash": 4474.123085308504,
+ "cash": 4489.574300759719,
  "bankroll0": 5000.0,
  "positions": {
   "678416": {
@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.276,
+   "mark": 0.268,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.984,
+   "mark": 0.985,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-09",
    "p_final": 0.36153196821756733,
    "edge": 0.19346803178243277,
-   "mark": 0.981,
+   "mark": 0.983,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -97,7 +97,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.37,
+   "mark": 0.4,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4562574037355479,
    "edge": 0.21874259626445214,
-   "mark": 0.28,
+   "mark": 0.31999999999999995,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -139,7 +139,7 @@
    "opened": "2026-12-10",
    "p_final": 0.8554649783392785,
    "edge": 0.16046497833927853,
-   "mark": 0.71,
+   "mark": 0.75,
    "ver": "2026-12-08-learn1",
    "family": "explore_ml",
    "explore": true,
@@ -160,7 +160,7 @@
    "opened": "2026-12-10",
    "p_final": 0.23708139467438874,
    "edge": 0.1479186053256113,
-   "mark": 0.9299999999999999,
+   "mark": 0.95,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -181,7 +181,7 @@
    "opened": "2026-12-11",
    "p_final": 0.38218305475355663,
    "edge": 0.24281694524644337,
-   "mark": 0.14,
+   "mark": 0.16000000000000003,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -189,27 +189,6 @@
    "why": "exploration crypto edge +0.243",
    "srcs": {
     "crypto": 0.3822
-   }
-  },
-  "7742800": {
-   "side": "NO",
-   "shares": 5.797101449275363,
-   "cost": 2.0,
-   "entry_price": 0.345,
-   "q": "Will Tesla (TSLA) close above $350 on December 14?",
-   "event": "1544528",
-   "end_ts": 1797282000.0,
-   "opened": "2026-12-14",
-   "p_final": 0.4646960091547161,
-   "edge": 0.19030399084528393,
-   "mark": 0.0,
-   "ver": "2026-12-08-learn1",
-   "family": "explore_equity",
-   "explore": true,
-   "audit": "NONE",
-   "why": "exploration equity edge +0.190",
-   "srcs": {
-    "equity": 0.4647
    }
   },
   "7799389": {
@@ -223,7 +202,7 @@
    "opened": "2026-12-14",
    "p_final": 0.6874285302149993,
    "edge": 0.19757146978500073,
-   "mark": 0.08999999999999997,
+   "mark": 0.10999999999999999,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -231,27 +210,6 @@
    "why": "exploration crypto edge +0.198",
    "srcs": {
     "crypto": 0.6874
-   }
-  },
-  "7742769": {
-   "side": "NO",
-   "shares": 13.793103448275861,
-   "cost": 2.0,
-   "entry_price": 0.14500000000000002,
-   "q": "Will Google (GOOGL) close above $265 on December 14?",
-   "event": "1544499",
-   "end_ts": 1797282000.0,
-   "opened": "2026-12-14",
-   "p_final": 0.6954432783881018,
-   "edge": 0.15955672161189816,
-   "mark": 0.0010000000000000009,
-   "ver": "2026-12-08-learn1",
-   "family": "explore_equity",
-   "explore": true,
-   "audit": "NONE",
-   "why": "exploration equity edge +0.160",
-   "srcs": {
-    "equity": 0.6954
    }
   },
   "7799419": {
@@ -265,7 +223,7 @@
    "opened": "2026-12-14",
    "p_final": 0.620701952407125,
    "edge": 0.23429804759287498,
-   "mark": 0.07999999999999996,
+   "mark": 0.08999999999999997,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -286,7 +244,7 @@
    "opened": "2026-12-14",
    "p_final": 0.32778196189171227,
    "edge": 0.15278196189171225,
-   "mark": 0.19,
+   "mark": 0.26,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -294,48 +252,6 @@
    "why": "exploration crypto edge +0.153",
    "srcs": {
     "crypto": 0.3278
-   }
-  },
-  "7742809": {
-   "side": "NO",
-   "shares": 10.256410256410259,
-   "cost": 2.0,
-   "entry_price": 0.19499999999999995,
-   "q": "Will NVIDIA (NVDA) close above $125 on December 14?",
-   "event": "1544533",
-   "end_ts": 1797282000.0,
-   "opened": "2026-12-14",
-   "p_final": 0.6607501725948832,
-   "edge": 0.14424982740511683,
-   "mark": 0.9299999999999999,
-   "ver": "2026-12-08-learn1",
-   "family": "explore_equity",
-   "explore": true,
-   "audit": "NONE",
-   "why": "exploration equity edge +0.144",
-   "srcs": {
-    "equity": 0.6608
-   }
-  },
-  "7742794": {
-   "side": "NO",
-   "shares": 5.194805194805195,
-   "cost": 2.0,
-   "entry_price": 0.385,
-   "q": "Will Meta (META) close above $670 on December 14?",
-   "event": "1544523",
-   "end_ts": 1797282000.0,
-   "opened": "2026-12-14",
-   "p_final": 0.46508146865591016,
-   "edge": 0.14991853134408983,
-   "mark": 0.931,
-   "ver": "2026-12-08-learn1",
-   "family": "explore_equity",
-   "explore": true,
-   "audit": "NONE",
-   "why": "exploration equity edge +0.150",
-   "srcs": {
-    "equity": 0.4651
    }
   },
   "7681506": {
@@ -349,7 +265,7 @@
    "opened": "2026-12-14",
    "p_final": 0.3946813772512661,
    "edge": 0.14968137725126612,
-   "mark": 0.28,
+   "mark": 0.32,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -1546,6 +1462,106 @@
    "tier": null,
    "outcome": "YES",
    "comment": "Bonne pioche : mod\u00e8le bien cal\u00e9 avec un edge positif de 15%. La pr\u00e9vision s'est av\u00e9r\u00e9e exacte, validant la strat\u00e9gie d'exploration sur les cryptos. Le\u00e7on : maintenir cette rigueur de mod\u00e9lisation probabiliste."
+  },
+  {
+   "id": "7742809",
+   "q": "Will NVIDIA (NVDA) close above $125 on December 14?",
+   "side": "NO",
+   "cost": 2.0,
+   "pnl": 8.26,
+   "kind": "settle",
+   "p_final": 0.6607501725948832,
+   "edge": 0.14424982740511683,
+   "opened": "2026-12-14",
+   "closed": "2026-12-14",
+   "ts": 1797285653.015852,
+   "family": "explore_equity",
+   "entry": 0.195,
+   "exit": 1.0,
+   "srcs": {
+    "equity": 0.6608
+   },
+   "why": "exploration equity edge +0.144",
+   "audit": "NONE",
+   "ver": "2026-12-08-learn1",
+   "tier": null,
+   "outcome": "NO",
+   "comment": "Erreur de mod\u00e8le : mauvaise calibration de la probabilit\u00e9 malgr\u00e9 un edge apparent. Le\u00e7on : affiner l'\u00e9valuation du risque de rebond sur les seuils psychologiques des actions tech."
+  },
+  {
+   "id": "7742769",
+   "q": "Will Google (GOOGL) close above $265 on December 14?",
+   "side": "NO",
+   "cost": 2.0,
+   "pnl": -2.0,
+   "kind": "settle",
+   "p_final": 0.6954432783881018,
+   "edge": 0.15955672161189816,
+   "opened": "2026-12-14",
+   "closed": "2026-12-14",
+   "ts": 1797285653.016201,
+   "family": "explore_equity",
+   "entry": 0.145,
+   "exit": 0.0,
+   "srcs": {
+    "equity": 0.6954
+   },
+   "why": "exploration equity edge +0.160",
+   "audit": "NONE",
+   "ver": "2026-12-08-learn1",
+   "tier": null,
+   "outcome": "YES",
+   "comment": "Erreur de mod\u00e9lisation : probabilit\u00e9 initiale trop faible (14,5 %) face au rattrapage rapide du titre. Le\u00e7on : affiner l'\u00e9valuation du momentum haussier \u00e0 court terme avant d'entrer sur les options binaires."
+  },
+  {
+   "id": "7742800",
+   "q": "Will Tesla (TSLA) close above $350 on December 14?",
+   "side": "NO",
+   "cost": 2.0,
+   "pnl": -2.0,
+   "kind": "settle",
+   "p_final": 0.4646960091547161,
+   "edge": 0.19030399084528393,
+   "opened": "2026-12-14",
+   "closed": "2026-12-14",
+   "ts": 1797285653.016524,
+   "family": "explore_equity",
+   "entry": 0.345,
+   "exit": 0.0,
+   "srcs": {
+    "equity": 0.4647
+   },
+   "why": "exploration equity edge +0.190",
+   "audit": "NONE",
+   "ver": "2026-12-08-learn1",
+   "tier": null,
+   "outcome": "YES",
+   "comment": "Erreur de mod\u00e8le : mauvaise calibration face \u00e0 la volatilit\u00e9 haussi\u00e8re de Tesla. Le\u00e7on : int\u00e9grer un tampon de s\u00e9curit\u00e9 plus large pour les actions \u00e0 forte dynamique."
+  },
+  {
+   "id": "7742794",
+   "q": "Will Meta (META) close above $670 on December 14?",
+   "side": "NO",
+   "cost": 2.0,
+   "pnl": 3.19,
+   "kind": "settle",
+   "p_final": 0.46508146865591016,
+   "edge": 0.14991853134408983,
+   "opened": "2026-12-14",
+   "closed": "2026-12-14",
+   "ts": 1797285653.016728,
+   "family": "explore_equity",
+   "entry": 0.385,
+   "exit": 1.0,
+   "srcs": {
+    "equity": 0.4651
+   },
+   "why": "exploration equity edge +0.150",
+   "audit": "NONE",
+   "ver": "2026-12-08-learn1",
+   "tier": null,
+   "outcome": "NO",
+   "comment": "Bon trade. Bonne calibration du mod\u00e8le et opportunit\u00e9 bien saisie malgr\u00e9 le bruit. Le\u00e7on : maintenir la rigueur sur l'exploration d'edge."
   }
  ],
  "pending_eval": {
@@ -6773,1021 +6789,6 @@
    "spread": 0.010000000000000009,
    "dl": 4.373689483042669,
    "ev": "1375815"
-  },
-  "7742730": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.92,
-   "equity": 0.9536277677137315,
-   "gemini": null,
-   "final": 0.92,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AAPL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 330.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 338.65,
-    "n_days": 1.0,
-    "sigma_d": 0.01578,
-    "px_source": "yahoo"
-   },
-   "ask": 0.95,
-   "bid": 0.89,
-   "liq": 634.8586,
-   "spread": 0.05999999999999994,
-   "dl": 2.915930875763297,
-   "ev": "1544480"
-  },
-  "7742731": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.795,
-   "equity": 0.7810996351658879,
-   "gemini": null,
-   "final": 0.795,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AAPL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 335.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 338.65,
-    "n_days": 1.0,
-    "sigma_d": 0.01578,
-    "px_source": "yahoo"
-   },
-   "ask": 0.82,
-   "bid": 0.77,
-   "liq": 843.6041,
-   "spread": 0.04999999999999993,
-   "dl": 2.915930875208643,
-   "ev": "1544480"
-  },
-  "7742732": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.46,
-   "equity": 0.38052400993537816,
-   "gemini": null,
-   "final": 0.46,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AAPL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 340.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 338.65,
-    "n_days": 1.0,
-    "sigma_d": 0.01578,
-    "px_source": "yahoo"
-   },
-   "ask": 0.49,
-   "bid": 0.43,
-   "liq": 797.03,
-   "spread": 0.06,
-   "dl": 2.915930874734013,
-   "ev": "1544480"
-  },
-  "7742733": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.155,
-   "equity": 0.09851626033895422,
-   "gemini": null,
-   "final": 0.155,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AAPL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 345.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 338.65,
-    "n_days": 1.0,
-    "sigma_d": 0.01578,
-    "px_source": "yahoo"
-   },
-   "ask": 0.19,
-   "bid": 0.12,
-   "liq": 897.07,
-   "spread": 0.07,
-   "dl": 2.9159308742483456,
-   "ev": "1544480"
-  },
-  "7742735": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.031,
-   "equity": 0.02125376731701345,
-   "gemini": null,
-   "final": 0.031000000000000007,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AAPL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 350.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 338.65,
-    "n_days": 1.0,
-    "sigma_d": 0.01578,
-    "px_source": "yahoo"
-   },
-   "ask": 0.051,
-   "bid": 0.011,
-   "liq": 688.51159,
-   "spread": 0.039999999999999994,
-   "dl": 2.915930873784754,
-   "ev": "1544480"
-  },
-  "7742737": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.9545,
-   "equity": 0.9667132670721196,
-   "gemini": null,
-   "final": 0.9545000000000001,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "MSFT",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 420.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 439.91,
-    "n_days": 1.0,
-    "sigma_d": 0.02517,
-    "px_source": "yahoo"
-   },
-   "ask": 0.979,
-   "bid": 0.93,
-   "liq": 661.26108,
-   "spread": 0.04899999999999993,
-   "dl": 2.9159308733680733,
-   "ev": "1544483"
-  },
-  "7742738": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.8,
-   "equity": 0.8418218202141934,
-   "gemini": null,
-   "final": 0.8,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "MSFT",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 430.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 439.91,
-    "n_days": 1.0,
-    "sigma_d": 0.02517,
-    "px_source": "yahoo"
-   },
-   "ask": 0.82,
-   "bid": 0.78,
-   "liq": 787.142,
-   "spread": 0.039999999999999925,
-   "dl": 2.9159308728134192,
-   "ev": "1544483"
-  },
-  "7742740": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.56,
-   "equity": 0.4902916160493116,
-   "gemini": null,
-   "final": 0.56,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "MSFT",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 440.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 439.91,
-    "n_days": 1.0,
-    "sigma_d": 0.02517,
-    "px_source": "yahoo"
-   },
-   "ask": 0.58,
-   "bid": 0.54,
-   "liq": 704.2701,
-   "spread": 0.039999999999999925,
-   "dl": 2.9159308723387896,
-   "ev": "1544483"
-  },
-  "7742741": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.195,
-   "equity": 0.15305733556210888,
-   "gemini": null,
-   "final": 0.195,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "MSFT",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 450.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 439.91,
-    "n_days": 1.0,
-    "sigma_d": 0.02517,
-    "px_source": "yahoo"
-   },
-   "ask": 0.23,
-   "bid": 0.16,
-   "liq": 777.95,
-   "spread": 0.07,
-   "dl": 2.9159308718972734,
-   "ev": "1544483"
-  },
-  "7742742": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.0545,
-   "equity": 0.035652480836151246,
-   "gemini": null,
-   "final": 0.0545,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "MSFT",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 460.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 439.91,
-    "n_days": 1.0,
-    "sigma_d": 0.02517,
-    "px_source": "yahoo"
-   },
-   "ask": 0.08,
-   "bid": 0.029,
-   "liq": 778.149,
-   "spread": 0.051000000000000004,
-   "dl": 2.9159308714585173,
-   "ev": "1544483"
-  },
-  "7742744": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.958,
-   "equity": 0.9717091839621335,
-   "gemini": null,
-   "final": 0.958,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AMZN",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 240.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 252.39,
-    "n_days": 1.0,
-    "sigma_d": 0.02599,
-    "px_source": "yahoo"
-   },
-   "ask": 0.984,
-   "bid": 0.932,
-   "liq": 702.19099,
-   "spread": 0.051999999999999935,
-   "dl": 2.9159308710197607,
-   "ev": "1544486"
-  },
-  "7742745": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.905,
-   "equity": 0.8922493958977911,
-   "gemini": null,
-   "final": 0.9049999999999999,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AMZN",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 245.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 252.39,
-    "n_days": 1.0,
-    "sigma_d": 0.02599,
-    "px_source": "yahoo"
-   },
-   "ask": 0.93,
-   "bid": 0.88,
-   "liq": 1043.5004,
-   "spread": 0.050000000000000044,
-   "dl": 2.9159308705561693,
-   "ev": "1544486"
-  },
-  "7742746": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.69,
-   "equity": 0.6597371581644322,
-   "gemini": null,
-   "final": 0.69,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AMZN",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 250.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 252.39,
-    "n_days": 1.0,
-    "sigma_d": 0.02599,
-    "px_source": "yahoo"
-   },
-   "ask": 0.72,
-   "bid": 0.66,
-   "liq": 754.1119,
-   "spread": 0.05999999999999994,
-   "dl": 2.9159308701036153,
-   "ev": "1544486"
-  },
-  "7742747": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.37,
-   "equity": 0.31719859295082875,
-   "gemini": null,
-   "final": 0.37,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AMZN",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 255.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 252.39,
-    "n_days": 1.0,
-    "sigma_d": 0.02599,
-    "px_source": "yahoo"
-   },
-   "ask": 0.4,
-   "bid": 0.34,
-   "liq": 820.23,
-   "spread": 0.06,
-   "dl": 2.915930869653821,
-   "ev": "1544486"
-  },
-  "7742749": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.1,
-   "equity": 0.10329629413742702,
-   "gemini": null,
-   "final": 0.10000000000000002,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "AMZN",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 260.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 252.39,
-    "n_days": 1.0,
-    "sigma_d": 0.02599,
-    "px_source": "yahoo"
-   },
-   "ask": 0.13,
-   "bid": 0.07,
-   "liq": 884.672,
-   "spread": 0.06,
-   "dl": 2.915930869212305,
-   "ev": "1544486"
-  },
-  "7742761": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.958,
-   "equity": 0.9556112356014921,
-   "gemini": null,
-   "final": 0.958,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "GOOGL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 255.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 268.85,
-    "n_days": 1.0,
-    "sigma_d": 0.03162,
-    "px_source": "yahoo"
-   },
-   "ask": 0.985,
-   "bid": 0.931,
-   "liq": 935.76812,
-   "spread": 0.05399999999999994,
-   "dl": 2.9159308687625107,
-   "ev": "1544499"
-  },
-  "7742762": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.9,
-   "equity": 0.8756051248194907,
-   "gemini": null,
-   "final": 0.8999999999999999,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "GOOGL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 260.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 268.85,
-    "n_days": 1.0,
-    "sigma_d": 0.03162,
-    "px_source": "yahoo"
-   },
-   "ask": 0.93,
-   "bid": 0.87,
-   "liq": 855.4949,
-   "spread": 0.06000000000000005,
-   "dl": 2.9159308682740837,
-   "ev": "1544499"
-  },
-  "7742769": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.76,
-   "equity": 0.6954432783881018,
-   "gemini": null,
-   "final": 0.7599999999999999,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "GOOGL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 265.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 268.85,
-    "n_days": 1.0,
-    "sigma_d": 0.03162,
-    "px_source": "yahoo"
-   },
-   "ask": 0.79,
-   "bid": 0.73,
-   "liq": 823.7215,
-   "spread": 0.06000000000000005,
-   "dl": 2.915930867813252,
-   "ev": "1544499"
-  },
-  "7742774": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.51,
-   "equity": 0.4297825655991725,
-   "gemini": null,
-   "final": 0.51,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "GOOGL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 270.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 268.85,
-    "n_days": 1.0,
-    "sigma_d": 0.03162,
-    "px_source": "yahoo"
-   },
-   "ask": 0.54,
-   "bid": 0.48,
-   "liq": 745.592,
-   "spread": 0.06000000000000005,
-   "dl": 2.915930867360698,
-   "ev": "1544499"
-  },
-  "7742776": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.26,
-   "equity": 0.202544223771697,
-   "gemini": null,
-   "final": 0.26,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "GOOGL",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 275.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 268.85,
-    "n_days": 1.0,
-    "sigma_d": 0.03162,
-    "px_source": "yahoo"
-   },
-   "ask": 0.29,
-   "bid": 0.23,
-   "liq": 818.788,
-   "spread": 0.05999999999999997,
-   "dl": 2.9159308669219413,
-   "ev": "1544499"
-  },
-  "7742789": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.969,
-   "equity": 0.9766359050323701,
-   "gemini": null,
-   "final": 0.969,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "META",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 640.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 687.34,
-    "n_days": 1.0,
-    "sigma_d": 0.03471,
-    "px_source": "yahoo"
-   },
-   "ask": 0.989,
-   "bid": 0.949,
-   "liq": 771.88423,
-   "spread": 0.040000000000000036,
-   "dl": 2.91593086645835,
-   "ev": "1544523"
-  },
-  "7742791": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.945,
-   "equity": 0.950452676501003,
-   "gemini": null,
-   "final": 0.9450000000000001,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "META",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 650.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 687.34,
-    "n_days": 1.0,
-    "sigma_d": 0.03471,
-    "px_source": "yahoo"
-   },
-   "ask": 0.97,
-   "bid": 0.92,
-   "liq": 935.941,
-   "spread": 0.04999999999999993,
-   "dl": 2.9159308659726824,
-   "ev": "1544523"
-  },
-  "7742793": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.905,
-   "equity": 0.8960344966681288,
-   "gemini": null,
-   "final": 0.9049999999999999,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "META",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 660.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 687.34,
-    "n_days": 1.0,
-    "sigma_d": 0.03471,
-    "px_source": "yahoo"
-   },
-   "ask": 0.93,
-   "bid": 0.88,
-   "liq": 886.514,
-   "spread": 0.050000000000000044,
-   "dl": 2.9159308654980527,
-   "ev": "1544523"
-  },
-  "7742794": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.805,
-   "equity": 0.7937346201004561,
-   "gemini": null,
-   "final": 0.805,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "META",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 670.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 687.34,
-    "n_days": 1.0,
-    "sigma_d": 0.03471,
-    "px_source": "yahoo"
-   },
-   "ask": 0.83,
-   "bid": 0.78,
-   "liq": 790.9115,
-   "spread": 0.04999999999999993,
-   "dl": 2.915930865034461,
-   "ev": "1544523"
-  },
-  "7742795": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.66,
-   "equity": 0.6335546392909193,
-   "gemini": null,
-   "final": 0.66,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "META",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 680.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 687.34,
-    "n_days": 1.0,
-    "sigma_d": 0.03471,
-    "px_source": "yahoo"
-   },
-   "ask": 0.68,
-   "bid": 0.64,
-   "liq": 759.7118,
-   "spread": 0.040000000000000036,
-   "dl": 2.915930864584667,
-   "ev": "1544523"
-  },
-  "7742798": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.93,
-   "equity": 0.9101529319069163,
-   "gemini": null,
-   "final": 0.93,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "TSLA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 330.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 349.17,
-    "n_days": 1.0,
-    "sigma_d": 0.04473,
-    "px_source": "yahoo"
-   },
-   "ask": 0.95,
-   "bid": 0.91,
-   "liq": 827.9146,
-   "spread": 0.039999999999999925,
-   "dl": 2.91593086409624,
-   "ev": "1544528"
-  },
-  "7742799": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.835,
-   "equity": 0.745276151697635,
-   "gemini": null,
-   "final": 0.835,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "TSLA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 340.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 349.17,
-    "n_days": 1.0,
-    "sigma_d": 0.04473,
-    "px_source": "yahoo"
-   },
-   "ask": 0.87,
-   "bid": 0.8,
-   "liq": 11191.2563,
-   "spread": 0.06999999999999995,
-   "dl": 2.9159308636795593,
-   "ev": "1544528"
-  },
-  "7742800": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.54,
-   "equity": 0.4646960091547161,
-   "gemini": null,
-   "final": 0.54,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "TSLA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 350.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 349.17,
-    "n_days": 1.0,
-    "sigma_d": 0.04473,
-    "px_source": "yahoo"
-   },
-   "ask": 0.56,
-   "bid": 0.52,
-   "liq": 717.79,
-   "spread": 0.040000000000000036,
-   "dl": 2.9159308632628784,
-   "ev": "1544528"
-  },
-  "7742801": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.205,
-   "equity": 0.21048452634355996,
-   "gemini": null,
-   "final": 0.20499999999999996,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "TSLA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 360.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 349.17,
-    "n_days": 1.0,
-    "sigma_d": 0.04473,
-    "px_source": "yahoo"
-   },
-   "ask": 0.22,
-   "bid": 0.19,
-   "liq": 700.9805,
-   "spread": 0.03,
-   "dl": 2.9159308628599954,
-   "ev": "1544528"
-  },
-  "7742804": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.0545,
-   "equity": 0.0788563974607206,
-   "gemini": null,
-   "final": 0.0545,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "TSLA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 370.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 349.17,
-    "n_days": 1.0,
-    "sigma_d": 0.04473,
-    "px_source": "yahoo"
-   },
-   "ask": 0.069,
-   "bid": 0.04,
-   "liq": 1044.60832,
-   "spread": 0.029000000000000005,
-   "dl": 2.9159308624653906,
-   "ev": "1544528"
-  },
-  "7742807": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.968,
-   "equity": 0.9464321890465606,
-   "gemini": null,
-   "final": 0.9679999999999999,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "NVDA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 115.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 127.53,
-    "n_days": 1.0,
-    "sigma_d": 0.06551,
-    "px_source": "yahoo"
-   },
-   "ask": 0.99,
-   "bid": 0.946,
-   "liq": 788.46566,
-   "spread": 0.04400000000000004,
-   "dl": 2.915930862070786,
-   "ev": "1544533"
-  },
-  "7742808": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.92,
-   "equity": 0.8427992030860809,
-   "gemini": null,
-   "final": 0.92,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "NVDA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 120.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 127.53,
-    "n_days": 1.0,
-    "sigma_d": 0.06551,
-    "px_source": "yahoo"
-   },
-   "ask": 0.94,
-   "bid": 0.9,
-   "liq": 777.4548,
-   "spread": 0.039999999999999925,
-   "dl": 2.91593086167894,
-   "ev": "1544533"
-  },
-  "7742809": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.725,
-   "equity": 0.6253158643709598,
-   "gemini": null,
-   "final": 0.725,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "NVDA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 125.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 127.53,
-    "n_days": 1.0,
-    "sigma_d": 0.06551,
-    "px_source": "yahoo"
-   },
-   "ask": 0.75,
-   "bid": 0.7,
-   "liq": 888.902,
-   "spread": 0.050000000000000044,
-   "dl": 2.9159308612153487,
-   "ev": "1544533"
-  },
-  "7742810": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.36,
-   "equity": 0.35193492854646213,
-   "gemini": null,
-   "final": 0.36,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "NVDA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 130.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 127.53,
-    "n_days": 1.0,
-    "sigma_d": 0.06551,
-    "px_source": "yahoo"
-   },
-   "ask": 0.38,
-   "bid": 0.34,
-   "liq": 846.706,
-   "spread": 0.03999999999999998,
-   "dl": 2.915930860845579,
-   "ev": "1544533"
-  },
-  "7742811": {
-   "ts": 1797030051.202753,
-   "p_mkt": 0.11,
-   "equity": 0.15586916723940425,
-   "gemini": null,
-   "final": 0.10999999999999999,
-   "x": null,
-   "wspec": {
-    "kind": "equity",
-    "asset": "NVDA",
-    "atype": "stock",
-    "mode": "above",
-    "lo": 135.0,
-    "hi": null,
-    "end_ts": 1797282000.0,
-    "date": "2026-12-14",
-    "src": "",
-    "spot": 127.53,
-    "n_days": 1.0,
-    "sigma_d": 0.06551,
-    "px_source": "yahoo"
-   },
-   "ask": 0.14,
-   "bid": 0.08,
-   "liq": 604.8966,
-   "spread": 0.06000000000000001,
-   "dl": 2.915930860462012,
-   "ev": "1544533"
   },
   "7687064": {
    "ts": 1797033650.536172,
@@ -14921,6 +13922,12 @@
    "equity": 4864.87,
    "cash": 4474.12,
    "open": 17
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 4875.78,
+   "cash": 4489.57,
+   "open": 13
   }
  ],
  "eval": {
@@ -15959,146 +14966,6 @@
    ]
   ],
   "final": [
-   [
-    5e-06,
-    2e-06
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    0.020603,
-    6.4e-05
-   ],
-   [
-    6.1e-05,
-    9e-05
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    0.001402,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    3e-06,
-    0.0
-   ],
-   [
-    5e-06,
-    2e-06
-   ],
-   [
-    0.002109,
-    0.002809
-   ],
-   [
-    0.138475,
-    0.141
-   ],
-   [
-    0.087916,
-    0.091809
-   ],
-   [
-    0.002225,
-    0.0025
-   ],
-   [
-    0.012352,
-    0.013572
-   ],
-   [
-    0.019053,
-    5.6e-05
-   ],
-   [
-    0.022118,
-    0.021025
-   ],
-   [
-    0.982815,
-    0.98109
-   ],
-   [
-    0.734284,
-    0.731025
-   ],
-   [
-    0.002278,
-    0.002352
-   ],
-   [
-    0.000351,
-    0.00042
-   ],
-   [
-    0.011805,
-    0.0121
-   ],
-   [
-    0.027715,
-    0.027225
-   ],
-   [
-    0.000476,
-    0.0006
-   ],
-   [
-    0.000168,
-    0.000182
-   ],
-   [
-    0.019007,
-    0.0196
-   ],
-   [
-    0.464926,
-    0.4624
-   ],
-   [
-    0.05018,
-    0.0484
-   ],
-   [
-    9.6e-05,
-    0.000121
-   ],
-   [
-    0.112657,
-    0.1089
-   ],
-   [
-    0.057616,
-    0.0576
-   ],
-   [
-    0.001319,
-    0.001521
-   ],
-   [
-    0.000153,
-    0.00021
-   ],
    [
     3e-06,
     2e-06
@@ -17958,6 +16825,146 @@
    [
     0.019182,
     0.019182
+   ],
+   [
+    0.0064,
+    0.0064
+   ],
+   [
+    0.1369,
+    0.1369
+   ],
+   [
+    0.003025,
+    0.003025
+   ],
+   [
+    0.000961,
+    0.000961
+   ],
+   [
+    0.0121,
+    0.0121
+   ],
+   [
+    0.3136,
+    0.3136
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.027225,
+    0.027225
+   ],
+   [
+    0.819025,
+    0.819025
+   ],
+   [
+    0.632025,
+    0.632025
+   ],
+   [
+    0.001024,
+    0.001024
+   ],
+   [
+    0.01,
+    0.01
+   ],
+   [
+    0.0049,
+    0.0049
+   ],
+   [
+    0.024025,
+    0.024025
+   ],
+   [
+    0.00297,
+    0.00297
+   ],
+   [
+    0.1296,
+    0.1296
+   ],
+   [
+    0.000961,
+    0.000961
+   ],
+   [
+    0.64,
+    0.64
+   ],
+   [
+    0.038025,
+    0.038025
+   ],
+   [
+    0.0676,
+    0.0676
+   ],
+   [
+    0.525625,
+    0.525625
+   ],
+   [
+    0.001764,
+    0.001764
+   ],
+   [
+    0.00207,
+    0.00207
+   ],
+   [
+    0.001764,
+    0.001764
+   ],
+   [
+    0.2116,
+    0.2116
+   ],
+   [
+    0.0576,
+    0.0576
+   ],
+   [
+    0.2601,
+    0.2601
+   ],
+   [
+    0.632025,
+    0.632025
+   ],
+   [
+    0.0064,
+    0.0064
+   ],
+   [
+    0.00297,
+    0.00297
+   ],
+   [
+    0.009025,
+    0.009025
+   ],
+   [
+    0.2116,
+    0.2116
+   ],
+   [
+    0.0961,
+    0.0961
+   ],
+   [
+    0.4356,
+    0.4356
+   ],
+   [
+    0.648025,
+    0.648025
    ]
   ],
   "weather": [
@@ -22516,6 +21523,146 @@
    [
     0.290342,
     0.319225
+   ],
+   [
+    0.024712,
+    0.0064
+   ],
+   [
+    0.100615,
+    0.1369
+   ],
+   [
+    0.002455,
+    0.003025
+   ],
+   [
+    0.000452,
+    0.000961
+   ],
+   [
+    0.024295,
+    0.0121
+   ],
+   [
+    0.240386,
+    0.3136
+   ],
+   [
+    0.01067,
+    0.01
+   ],
+   [
+    0.064884,
+    0.027225
+   ],
+   [
+    0.802878,
+    0.819025
+   ],
+   [
+    0.610117,
+    0.632025
+   ],
+   [
+    0.00287,
+    0.001024
+   ],
+   [
+    0.015474,
+    0.01
+   ],
+   [
+    0.008072,
+    0.0049
+   ],
+   [
+    0.009705,
+    0.024025
+   ],
+   [
+    0.001271,
+    0.00297
+   ],
+   [
+    0.123858,
+    0.1296
+   ],
+   [
+    0.000546,
+    0.000961
+   ],
+   [
+    0.708664,
+    0.64
+   ],
+   [
+    0.023427,
+    0.038025
+   ],
+   [
+    0.041024,
+    0.0676
+   ],
+   [
+    0.39102,
+    0.525625
+   ],
+   [
+    0.00197,
+    0.001764
+   ],
+   [
+    0.001108,
+    0.00207
+   ],
+   [
+    0.0008,
+    0.001764
+   ],
+   [
+    0.144799,
+    0.2116
+   ],
+   [
+    0.092755,
+    0.0576
+   ],
+   [
+    0.184713,
+    0.2601
+   ],
+   [
+    0.623335,
+    0.632025
+   ],
+   [
+    0.00215,
+    0.0064
+   ],
+   [
+    0.006218,
+    0.00297
+   ],
+   [
+    0.01161,
+    0.009025
+   ],
+   [
+    0.28655,
+    0.2116
+   ],
+   [
+    0.115779,
+    0.0961
+   ],
+   [
+    0.401391,
+    0.4356
+   ],
+   [
+    0.630015,
+    0.648025
    ]
   ],
   "crypto_raw": [
@@ -25354,15 +24501,15 @@
    }
   },
   "2026-12-14": {
-   "equity": 4864.87,
+   "equity": 4875.78,
    "skill": {
     "stat": 0.0456,
     "ml": 0.0292,
     "weather": -0.9079,
     "crypto": -0.0393,
-    "equity": -1.1452,
+    "equity": -0.5717,
     "gemini": -1.1866,
-    "final": -0.0015,
+    "final": -0.0005,
     "niche_baserate": null,
     "niche_econ": null
    },
@@ -25371,7 +24518,7 @@
     "ml": 90,
     "weather": 500,
     "crypto": 500,
-    "equity": 50,
+    "equity": 85,
     "gemini": 77,
     "final": 500,
     "niche_baserate": 0,
@@ -25409,10 +24556,10 @@
    "b_mkt": 0.1156
   },
   "equity": {
-   "n": 54,
-   "n_dates": 2,
+   "n": 89,
+   "n_dates": 3,
    "active": false,
-   "reason": "donn\u00e9es insuffisantes (54/150 lignes, 2/8 dates)",
+   "reason": "donn\u00e9es insuffisantes (89/150 lignes, 3/8 dates)",
    "b_raw": null,
    "b_ml": null,
    "b_mkt": null
@@ -26514,7 +25661,8 @@
  ],
  "equity_days": [
   "2026-11-30",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-14"
  ],
  "sim": {
   "weather|0.02": {
@@ -26710,22 +25858,22 @@
    "sq": 42.23721900658283
   },
   "equity|0.02": {
-   "n": 15,
-   "w": 5,
-   "pnl": 2.12504730105875,
-   "sq": 67.34347578109781
+   "n": 23,
+   "w": 10,
+   "pnl": 4.48848838024719,
+   "sq": 78.30882912615003
   },
   "equity|0.03": {
-   "n": 15,
-   "w": 5,
-   "pnl": 2.12504730105875,
-   "sq": 67.34347578109781
+   "n": 21,
+   "w": 9,
+   "pnl": 5.1981657996020285,
+   "sq": 77.22454192531757
   },
   "equity|0.05": {
-   "n": 11,
-   "w": 3,
-   "pnl": -0.982679178395478,
-   "sq": 39.731521746582594
+   "n": 13,
+   "w": 4,
+   "pnl": 0.29600934619468555,
+   "sq": 45.923943138681494
   },
   "equity|0.08": {
    "n": 7,
@@ -27491,10 +26639,12 @@
   },
   "equity|px>.70": {
    "r": [
-    5
+    5,
+    29
    ],
    "e": [
-    17430
+    17430,
+    694227
    ]
   },
   "equity|e<.05": {
@@ -27502,13 +26652,21 @@
     5,
     506,
     -100,
-    -100
+    -100,
+    115,
+    -100,
+    29,
+    74
    ],
    "e": [
     17430,
     775223,
     0,
-    0
+    0,
+    705111,
+    629066,
+    694227,
+    619006
    ]
   },
   "equity|liq<2k": {
@@ -27516,13 +26674,23 @@
     5,
     506,
     -100,
-    141
+    141,
+    115,
+    29,
+    228,
+    74,
+    -100
    ],
    "e": [
     17430,
     775223,
     757371,
-    961778
+    961778,
+    705111,
+    694227,
+    341626,
+    619006,
+    629066
    ]
   },
   "equity|spr>=.06": {
@@ -27530,13 +26698,19 @@
     5,
     506,
     -100,
-    141
+    141,
+    -100,
+    74,
+    -100
    ],
    "e": [
     17430,
     775223,
     757371,
-    961778
+    961778,
+    629066,
+    619006,
+    694227
    ]
   },
   "equity|dl<1j": {
@@ -27568,6 +26742,8 @@
     -100,
     -100,
     545,
+    -100,
+    -100,
     -100
    ],
    "e": [
@@ -27576,7 +26752,9 @@
     17430,
     0,
     961778,
-    757371
+    757371,
+    629066,
+    694227
    ]
   },
   "equity|YES&px.15-.30": {
@@ -27596,11 +26774,21 @@
   "equity|NO": {
    "r": [
     -100,
-    141
+    141,
+    115,
+    -100,
+    29,
+    228,
+    74
    ],
    "e": [
     757371,
-    961778
+    961778,
+    705111,
+    629066,
+    694227,
+    341626,
+    619006
    ]
   },
   "equity|px.30-.50": {
@@ -27609,6 +26797,9 @@
     -100,
     141,
     -100,
+    -100,
+    115,
+    228,
     -100
    ],
    "e": [
@@ -27616,29 +26807,42 @@
     0,
     961778,
     0,
-    17430
+    17430,
+    705111,
+    341626,
+    629066
    ]
   },
   "equity|e.05-.08": {
    "r": [
     -100,
     -100,
-    141
+    141,
+    228,
+    -100
    ],
    "e": [
     757371,
     0,
-    961778
+    961778,
+    341626,
+    629066
    ]
   },
   "equity|NO&px.30-.50": {
    "r": [
     -100,
-    141
+    141,
+    115,
+    228,
+    -100
    ],
    "e": [
     757371,
-    961778
+    961778,
+    705111,
+    341626,
+    629066
    ]
   },
   "equity|e>.25": {
@@ -27741,20 +26945,34 @@
   },
   "equity|dl<3j": {
    "r": [
-    545
+    545,
+    115,
+    -100,
+    29,
+    228,
+    74
    ],
    "e": [
-    961778
+    961778,
+    705111,
+    629066,
+    694227,
+    341626,
+    619006
    ]
   },
   "equity|NO&px.15-.30": {
    "r": [
     545,
+    -100,
+    -100,
     -100
    ],
    "e": [
     961778,
-    757371
+    757371,
+    629066,
+    694227
    ]
   },
   "ml|e.05-.08": {
@@ -28982,6 +28200,56 @@
    "e": [
     680983
    ]
+  },
+  "equity|spr<.06": {
+   "r": [
+    115,
+    29,
+    228,
+    -100
+   ],
+   "e": [
+    705111,
+    694227,
+    341626,
+    629066
+   ]
+  },
+  "equity|liq>=10k": {
+   "r": [
+    -100
+   ],
+   "e": [
+    629066
+   ]
+  },
+  "equity|NO&px>.70": {
+   "r": [
+    29
+   ],
+   "e": [
+    694227
+   ]
+  },
+  "equity|px.50-.70": {
+   "r": [
+    74,
+    90
+   ],
+   "e": [
+    619006,
+    694227
+   ]
+  },
+  "equity|NO&px.50-.70": {
+   "r": [
+    74,
+    90
+   ],
+   "e": [
+    619006,
+    694227
+   ]
   }
  },
  "quarantine": {},
@@ -29017,18 +28285,18 @@
   },
   "2026-12-14": {
    "audit:APPROVE": 4,
-   "postmortem:OK": 5
+   "postmortem:OK": 9
   }
  },
  "versions": {
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 290,
-  "pool": 508,
+  "scored_total": 285,
+  "pool": 490,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2026-12-14 21:01 UTC",
+  "ts": "2026-12-14 22:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -29052,7 +28320,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 90,
+  "raw": 91,
   "cands": 25
  },
  "fam_live": {
