@@ -1,5 +1,5 @@
 {
- "cash": 4456.264057667293,
+ "cash": 4446.524057667293,
  "bankroll0": 5000.0,
  "positions": {
   "678416": {
@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.442,
+   "mark": 0.441,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.964,
+   "mark": 0.963,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.89,
+   "mark": 0.9,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-09",
    "p_final": 0.36153196821756733,
    "edge": 0.19346803178243277,
-   "mark": 0.94,
+   "mark": 0.95,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -97,7 +97,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4460439680502269,
    "edge": 0.17895603194977316,
-   "mark": 0.33999999999999997,
+   "mark": 0.31999999999999995,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-10",
    "p_final": 0.4562574037355479,
    "edge": 0.21874259626445214,
-   "mark": 0.20999999999999996,
+   "mark": 0.18999999999999995,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -139,7 +139,7 @@
    "opened": "2026-12-10",
    "p_final": 0.8554649783392785,
    "edge": 0.16046497833927853,
-   "mark": 0.68,
+   "mark": 0.62,
    "ver": "2026-12-08-learn1",
    "family": "explore_ml",
    "explore": true,
@@ -181,7 +181,7 @@
    "opened": "2026-12-10",
    "p_final": 0.23708139467438874,
    "edge": 0.1479186053256113,
-   "mark": 0.77,
+   "mark": 0.81,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -202,7 +202,7 @@
    "opened": "2026-12-11",
    "p_final": 0.38218305475355663,
    "edge": 0.24281694524644337,
-   "mark": 0.15000000000000002,
+   "mark": 0.14,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -223,7 +223,7 @@
    "opened": "2026-12-11",
    "p_final": 0.24923528095741387,
    "edge": 0.14323528095741386,
-   "mark": 0.001,
+   "mark": 0.003,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -244,7 +244,7 @@
    "opened": "2026-12-13",
    "p_final": 0.5569182037728517,
    "edge": 0.1519182037728517,
-   "mark": 0.66,
+   "mark": 0.68,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -265,7 +265,7 @@
    "opened": "2026-12-14",
    "p_final": 0.4646960091547161,
    "edge": 0.19030399084528393,
-   "mark": 0.28,
+   "mark": 0.25,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -286,7 +286,7 @@
    "opened": "2026-12-14",
    "p_final": 0.6874285302149993,
    "edge": 0.19757146978500073,
-   "mark": 0.06999999999999995,
+   "mark": 0.07999999999999996,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -307,7 +307,7 @@
    "opened": "2026-12-14",
    "p_final": 0.6954432783881018,
    "edge": 0.15955672161189816,
-   "mark": 0.16000000000000003,
+   "mark": 0.13,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -336,6 +336,27 @@
    "why": "exploration crypto edge +0.234",
    "srcs": {
     "crypto": 0.6207
+   }
+  },
+  "7681549": {
+   "side": "YES",
+   "shares": 55.65714285714285,
+   "cost": 9.74,
+   "entry_price": 0.17500000000000002,
+   "q": "Will the price of Ethereum be between $1,300 and $1,400 on December 15?",
+   "event": "1529425",
+   "end_ts": 1797354000.0,
+   "opened": "2026-12-14",
+   "p_final": 0.32778196189171227,
+   "edge": 0.15278196189171225,
+   "mark": 0.17500000000000002,
+   "ver": "2026-12-08-learn1",
+   "family": "explore_crypto",
+   "explore": true,
+   "audit": "NONE",
+   "why": "exploration crypto edge +0.153",
+   "srcs": {
+    "crypto": 0.3278
    }
   }
  },
@@ -13225,6 +13246,50 @@
    "spread": 0.06,
    "dl": 6.249271485021821,
    "ev": "1555644"
+  },
+  "7745903": {
+   "ts": 1797249643.72057,
+   "p_mkt": 0.355,
+   "stat": 0.3392720637104615,
+   "ml": 0.37469277606736906,
+   "gemini": null,
+   "final": 0.3598741340034666,
+   "x": {
+    "logit_p": -0.5971325273203567,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.542159022460559
+   },
+   "wspec": null,
+   "ask": 0.37,
+   "bid": 0.34,
+   "liq": 14165.6113,
+   "spread": 0.02999999999999997,
+   "dl": 11.707076238901527,
+   "ev": "1486517"
+  },
+  "5178324": {
+   "ts": 1797249643.72057,
+   "p_mkt": 0.2,
+   "stat": 0.16086815966655152,
+   "ml": 0.1879257514020725,
+   "gemini": null,
+   "final": 0.19693174527797652,
+   "x": {
+    "logit_p": -1.3862943611198906,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.139918258708057
+   },
+   "wspec": null,
+   "ask": 0.21,
+   "bid": 0.19,
+   "liq": 7994.5902,
+   "spread": 0.01999999999999999,
+   "dl": 7.498742902267862,
+   "ev": "1114162"
   }
  },
  "cooldown": {
@@ -15326,6 +15391,12 @@
    "equity": 4868.1,
    "cash": 4456.26,
    "open": 16
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 4868.58,
+   "cash": 4446.52,
+   "open": 17
   }
  ],
  "eval": {
@@ -24713,6 +24784,20 @@
    "edge": 0.2343,
    "comment": "exploration crypto edge +0.234",
    "family": "explore_crypto"
+  },
+  {
+   "ts": 1797249668.273396,
+   "kind": "open",
+   "id": "7681549",
+   "q": "Will the price of Ethereum be between $1,300 and $1,400 on December 15?",
+   "side": "YES",
+   "stake": 9.74,
+   "price": 0.175,
+   "p_side": 0.3278,
+   "p_mkt_side": 0.155,
+   "edge": 0.1528,
+   "comment": "exploration crypto edge +0.153",
+   "family": "explore_crypto"
   }
  ],
  "vetoes_open": {},
@@ -25335,7 +25420,7 @@
    }
   },
   "2026-12-14": {
-   "equity": 4868.1,
+   "equity": 4868.58,
    "skill": {
     "stat": 0.0446,
     "ml": 0.0288,
@@ -28832,13 +28917,13 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 342,
-  "pool": 644,
-  "gen_items": 25,
-  "gen_scored": 25,
-  "ts": "2026-12-14 11:01 UTC",
+  "scored_total": 339,
+  "pool": 654,
+  "gen_items": 24,
+  "gen_scored": 24,
+  "ts": "2026-12-14 12:01 UTC",
   "opened": 0,
-  "explored": 0,
+  "explored": 1,
   "flags": {
    "GEMINI_MODE": "blend",
    "GEMINI_PROBS": false,
@@ -28860,7 +28945,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 101,
+  "raw": 99,
   "cands": 25
  }
 }
