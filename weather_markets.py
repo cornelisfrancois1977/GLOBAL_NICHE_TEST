@@ -233,7 +233,7 @@ def band_prob(lo, hi, mu, s):
     return max(0.0, b - a)
 
 
-def calibration(residuals, shrink=8.0):
+def calibration(residuals, shrink=8.0, lead=None):
     """residuals: liste de [résidu °C (observé - prévu), sigma prior utilisé]. Retourne (biais °C, facteur d'échelle de sigma)."""
     arr = residuals[-60:]
     n = len(arr)
