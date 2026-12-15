@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.33,
+   "mark": 0.292,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -160,7 +160,7 @@
    "opened": "2026-12-10",
    "p_final": 0.23708139467438874,
    "edge": 0.1479186053256113,
-   "mark": 0.987,
+   "mark": 0.986,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -265,7 +265,7 @@
    "opened": "2026-12-14",
    "p_final": 0.3946813772512661,
    "edge": 0.14968137725126612,
-   "mark": 0.45,
+   "mark": 0.46,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -11849,6 +11849,28 @@
    "spread": 0.0040000000000000036,
    "dl": 6.0025273588079,
    "ev": "1558463"
+  },
+  "7687065": {
+   "ts": 1797310858.844788,
+   "p_mkt": 0.925,
+   "stat": 0.961574392083606,
+   "ml": 0.9616452615798428,
+   "gemini": null,
+   "final": 0.9496450294728046,
+   "x": {
+    "logit_p": 2.5123056239761152,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.707954813297552
+   },
+   "wspec": null,
+   "ask": 0.93,
+   "bid": 0.92,
+   "liq": 54018.3332,
+   "spread": 0.010000000000000009,
+   "dl": 13.99856925116921,
+   "ev": "711714"
   }
  },
  "cooldown": {
@@ -14056,6 +14078,12 @@
   {
    "date": "2026-12-15",
    "equity": 4957.47,
+   "cash": 4489.57,
+   "open": 13
+  },
+  {
+   "date": "2026-12-15",
+   "equity": 4950.51,
    "cash": 4489.57,
    "open": 13
   }
@@ -24674,7 +24702,7 @@
    }
   },
   "2026-12-15": {
-   "equity": 4957.47,
+   "equity": 4950.51,
    "skill": {
     "stat": 0.0462,
     "ml": 0.0297,
@@ -28465,11 +28493,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 283,
-  "pool": 542,
-  "gen_items": 20,
-  "gen_scored": 20,
-  "ts": "2026-12-15 04:56 UTC",
+  "scored_total": 284,
+  "pool": 543,
+  "gen_items": 21,
+  "gen_scored": 21,
+  "ts": "2026-12-15 05:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -28493,7 +28521,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 101,
+  "raw": 87,
   "cands": 25
  },
  "fam_live": {
