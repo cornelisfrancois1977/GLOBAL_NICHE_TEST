@@ -2,7 +2,7 @@ name: Compare bots Polymarket
 
 on:
   schedule:
-    - cron: "30 23 * * 0"        # chaque dimanche, 23h30 UTC
+    - cron: "0 4 * * *"          # chaque nuit, 04h00 UTC (23h00 EST / 00h00 EDT)
   workflow_dispatch:
 
 jobs:
