@@ -136,3 +136,7 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-15T18:00:56+00:00,settle,7681512,"Will the price of Ethereum be above $1,500 on December 15?",NO,15.8537,1.0,6.1037,,
 2026-12-15T18:00:56+00:00,settle,7681559,"Will the price of Bitcoin be above $50,000 on December 15?",NO,21.7303,1.0,12.0603,,
 2026-12-15T18:00:56+00:00,settle,7681549,"Will the price of Ethereum be between $1,300 and $1,400 on December 15?",YES,55.6571,1.0,45.9171,,
+2026-12-15T19:00:53+00:00,settle,7681506,"Will the price of Bitcoin be between $44,000 and $46,000 on December 15?",YES,39.5918,1.0,29.8918,,
+2026-12-15T19:00:53+00:00,settle,7681559,"Will the price of Bitcoin be above $50,000 on December 15?",NO,21.7303,1.0,12.0603,,
+2026-12-15T19:00:53+00:00,settle,7681512,"Will the price of Ethereum be above $1,500 on December 15?",NO,15.8537,1.0,6.1037,,
+2026-12-15T19:00:53+00:00,settle,7681549,"Will the price of Ethereum be between $1,300 and $1,400 on December 15?",YES,55.6571,1.0,45.9171,,
