@@ -754,7 +754,7 @@ def selftest() -> None:
     # Quarantaine
     st = {"closed": [], "quarantine": {}}
     P = BOT_2_PROFILE
-    for i in range(12):
+    for i in range(P.q_min_closed):
         st["closed"].append({"family": "explore_weather", "cost": 2.0, "pnl": -1.0, "ts": 1000.0 + i})
         quarantine_update(st, st["closed"][-1], P, 1000.0 + i, 1000.0)
     ok, cap, why = quarantine_gate(st, "explore_weather", P, 1100.0)
