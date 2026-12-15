@@ -661,6 +661,140 @@ def gemini_usage(state: dict, kind: str, verdict: str = "OK", today: Optional[st
 
 
 # ---------------------------------------------------------------------------
+# 4e. Gouvernance adaptative (PROMOTED / ACTIVE / CONTAINED / STOPPED) & ML+Gemini
+# ---------------------------------------------------------------------------
+
+
+def signal_governance(state: dict, family: str, wspec: Optional[dict], feats: dict,
+                      found: Optional[dict] = None, profile: Optional[BotProfile] = None,
+                      sim_proven: bool = False, now: Optional[float] = None) -> dict:
+    """Arbitre chaque candidat: PROMOTED (validé / niche), ACTIVE, CONTAINED (incertain -> petite mise),
+    ou STOPPED (anti-niche / quarantaine / signal live ou ROI nettement négatif)."""
+    profile = profile or BOT_2_PROFILE
+    found = found or discover_niches(state)
+    now_ts = time.time() if now is None else now
+    q_ok, q_cap, q_why = quarantine_gate(state, family, profile, now_ts)
+    if not q_ok:
+        return {"state": "STOPPED", "mult": 0.0, "cap": 0.0, "reason": q_why,
+                "niche_status": None, "niche_cell": None}
+
+    is_explore = family.startswith("explore_")
+    src = family[len("explore_"):] if is_explore else family
+    skill_src = "final" if src == "generic" else src
+    cells: set = set()
+    keys = cell_keys(src, wspec if src == "weather" else None)
+    cells |= set(_cells_for(keys, feats))
+    if not is_explore:
+        cells |= set(_cells_for(["final"], feats))
+
+    for r in found.get("anti", []):
+        if r["cell"] in cells:
+            return {"state": "STOPPED", "mult": 0.0, "cap": 0.0,
+                    "reason": f"anti-niche {r['cell']} ({r['roi']:+.0%}, n={r['n']})",
+                    "niche_status": "À ÉVITER", "niche_cell": r["cell"]}
+
+    niche_status, niche_cell = None, None
+    for r in found.get("niches", []):
+        if r["cell"] in cells:
+            if r["status"] == "CONFIRMÉE":
+                niche_status, niche_cell = "CONFIRMÉE", r["cell"]
+                break
+            if niche_status is None:
+                niche_status, niche_cell = r["status"], r["cell"]
+
+    sk, n_sk = _live_skill_src(state, skill_src, keep=profile.q_skill_keep)
+    n_cl, _, roi_cl = _recent_family_stats(state, family, 0.0, window=30)
+    validated = (niche_status == "CONFIRMÉE") or bool(sim_proven)
+
+    if not validated:
+        if sk is not None and n_sk >= 25 and sk < -0.15:
+            return {"state": "STOPPED", "mult": 0.0, "cap": 0.0,
+                    "reason": f"skill {skill_src} {sk:+.1%} < -15% (n={n_sk})",
+                    "niche_status": niche_status, "niche_cell": niche_cell}
+        if n_cl >= 15 and roi_cl < -0.15:
+            return {"state": "STOPPED", "mult": 0.0, "cap": 0.0,
+                    "reason": f"ROI {family} {roi_cl:+.1%} < -15% (n={n_cl})",
+                    "niche_status": niche_status, "niche_cell": niche_cell}
+
+    if q_cap is not None:
+        return {"state": "CONTAINED", "mult": 0.65, "cap": q_cap,
+                "reason": q_why or "probation",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+
+    if niche_status == "CONFIRMÉE":
+        return {"state": "PROMOTED", "mult": 2.0, "cap": None,
+                "reason": f"niche CONFIRMÉE {niche_cell}",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+    if sim_proven:
+        return {"state": "PROMOTED", "mult": 1.75, "cap": None,
+                "reason": "cellule SIM validée",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+    if niche_status == "CANDIDATE":
+        return {"state": "PROMOTED", "mult": 1.35, "cap": None,
+                "reason": f"niche CANDIDATE {niche_cell}",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+    if sk is not None and n_sk >= 25 and sk >= 0.03 and n_cl >= 10 and roi_cl > 0:
+        return {"state": "PROMOTED", "mult": 1.5, "cap": None,
+                "reason": f"skill {skill_src} {sk:+.1%} & ROI {roi_cl:+.1%}",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+
+    if sk is not None and n_sk >= 10 and -0.15 <= sk < 0.02:
+        return {"state": "CONTAINED", "mult": 0.65, "cap": profile.q_probation_stake,
+                "reason": f"skill incertain {skill_src} {sk:+.1%} (n={n_sk})",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+    if n_cl >= 8 and -0.15 <= roi_cl < 0.03:
+        return {"state": "CONTAINED", "mult": 0.65, "cap": profile.q_probation_stake,
+                "reason": f"ROI mixte {family} {roi_cl:+.1%} (n={n_cl})",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+    if n_sk < 15 and n_cl < 15:
+        return {"state": "CONTAINED", "mult": 0.65, "cap": profile.q_probation_stake,
+                "reason": f"échantillon faible (n_sk={n_sk}, n_cl={n_cl})",
+                "niche_status": niche_status, "niche_cell": niche_cell}
+
+    return {"state": "ACTIVE", "mult": 1.0, "cap": None, "reason": "active",
+            "niche_status": niche_status, "niche_cell": niche_cell}
+
+
+def ml_gemini_collaboration(srcs: dict, mk_p: float, wspec: Optional[dict] = None,
+                            gov: Optional[dict] = None, api_sig: Optional[dict] = None) -> dict:
+    """Déclenche une revue conjointe Gemini quand ML diverge du modèle brut/marché, qu'une gouvernance
+    est PROMOTED/CONTAINED, ou qu'un signal API lève un drapeau."""
+    reasons: list[str] = []
+    kind = (wspec or {}).get("kind") or ("weather" if wspec else None)
+    ml_p = srcs.get(f"{kind}_ml") if kind else srcs.get("ml")
+    raw_p = srcs.get(f"{kind}_raw") if kind else srcs.get("stat")
+    ml_raw_gap = None if (ml_p is None or raw_p is None) else round(abs(ml_p - raw_p), 4)
+    ml_mkt_gap = None if ml_p is None else round(abs(ml_p - mk_p), 4)
+
+    if ml_raw_gap is not None and ml_raw_gap >= 0.12:
+        reasons.append(f"ml_raw_gap={ml_raw_gap:.2f}")
+    if ml_mkt_gap is not None and ml_mkt_gap >= 0.15:
+        reasons.append(f"ml_mkt_gap={ml_mkt_gap:.2f}")
+    if (gov or {}).get("state") in ("CONTAINED", "PROMOTED"):
+        reasons.append(f"gov={gov['state']}")
+    if (api_sig or {}).get("needs_audit"):
+        flags = ",".join((api_sig or {}).get("flags") or ["flag"])
+        reasons.append(f"api={flags}")
+    return {"force_audit": bool(reasons), "reasons": reasons,
+            "ml_raw_gap": ml_raw_gap, "ml_mkt_gap": ml_mkt_gap}
+
+
+def governance_report(state: dict, now: Optional[float] = None) -> list:
+    """Résumé Markdown de l'état de gouvernance des poches observées."""
+    fams = sorted({c.get("family") for c in state.get("closed", []) if c.get("family")}
+                  | set(state.get("quarantine", {}).keys()))
+    if not fams:
+        return []
+    found = discover_niches(state)
+    out = ["", "**Gouvernance des signaux** (PROMOTED / ACTIVE / CONTAINED / STOPPED):", "",
+           "| Poche | État | Mult | Raison |", "|---|---|---|---|"]
+    for fam in fams:
+        g = signal_governance(state, fam, None, {}, found=found, now=now)
+        out.append(f"| {fam} | {g['state']} | x{g['mult']:.2f} | {g['reason']} |")
+    return out
+
+
+# ---------------------------------------------------------------------------
 # 5. Badge du rapport contrefactuel
 # ---------------------------------------------------------------------------
 
@@ -812,6 +946,22 @@ def selftest() -> None:
     ra = explore_rank({"niche_lab": {}}, (0.20, "a", "crypto", 0.5, ("NO", 0.2, 0.5, 0.2)), pool_t, sc_t, {"niches": [], "anti": []})
     rb = explore_rank({"niche_lab": {}}, (0.10, "b", "crypto", 0.5, ("NO", 0.2, 0.5, 0.1)), pool_t, sc_t, {"niches": [], "anti": []})
     assert rb > ra                                                                  # résolution rapide devant un edge un peu plus grand
+    # Gouvernance adaptative & collaboration ML + Gemini
+    gov_stop = signal_governance(lab, "explore_crypto", None, feats_n, found=f, profile=P)
+    assert gov_stop["state"] == "STOPPED" and gov_stop["mult"] == 0.0
+    gov_bad_sk = signal_governance({"eval": {"crypto": [[0.40, 0.25]] * 30}, "closed": []}, "crypto", None, feats_n, profile=P)
+    assert gov_bad_sk["state"] == "STOPPED"
+    gov_prom = signal_governance(lab, "weather", {"lead": 0, "intraday": True}, feats_w, found=f, profile=P)
+    assert gov_prom["state"] == "PROMOTED" and gov_prom["mult"] == 2.0
+    gov_sim = signal_governance({"eval": {}, "closed": []}, "weather", None, feats_w, profile=P, sim_proven=True)
+    assert gov_sim["state"] == "PROMOTED" and gov_sim["mult"] == 1.75
+    gov_prob = signal_governance({"quarantine": {"explore_equity": {"status": "PROBATION", "left": 3, "since": 0.0}}, "eval": {}, "closed": []}, "explore_equity", None, feats_n, profile=P)
+    assert gov_prob["state"] == "CONTAINED" and gov_prob["cap"] == P.q_probation_stake
+    gov_imm = signal_governance({"eval": {}, "closed": []}, "equity", None, feats_n, profile=P)
+    assert gov_imm["state"] == "CONTAINED" and gov_imm["cap"] == P.q_probation_stake
+    col = ml_gemini_collaboration({"weather_raw": 0.40, "weather_ml": 0.60}, 0.45, {"kind": "weather"}, gov=gov_prom, api_sig={"needs_audit": True, "flags": ["high_ens_spread"]})
+    assert col["force_audit"] and col["ml_raw_gap"] == 0.20 and any("api=high_ens_spread" in r for r in col["reasons"])
+    assert any("Gouvernance des signaux" in l for l in governance_report({"closed": [{"family": "explore_crypto", "cost": 2.0, "pnl": -1.0}] * 20}))
     print("shared_bot_rules: tous les tests passent.")
 
 
