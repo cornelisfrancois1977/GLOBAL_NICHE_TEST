@@ -43,13 +43,13 @@ class BotProfile:
     weather_signal_max_edge: float = 0.35   # au-delà: donnée aberrante, pas un signal (bot 1: 0.25)
     weather_signal_stake: float = 2.0
     # quarantaine automatique d'une famille/poche qui perd (ACTIVE -> QUARANTINED -> PROBATION -> ACTIVE)
-    q_min_closed: int = 12               # clos (fenêtre récente) avant de juger
-    q_min_roi: float = -0.20             # ROI réalisé sous ce seuil => quarantaine
+    q_min_closed: int = 25               # fenêtre d'évaluation élargie (évite de couper sur bruit externe)
+    q_min_roi: float = 0.0               # tout ce qui traîne sous 0 % après évaluation passe en quarantaine
     q_max_loss_frac: float = 0.04        # perte cumulée > 4% de l'equity de départ => quarantaine
     q_hours: float = 48.0                # durée d'exclusion (les règlements sont lents: 6 h ne laisse rien changer)
     q_probation_trials: int = 5          # paris clos sous probation avant réintégration
     q_probation_stake: float = 2.0       # mise plafonnée sous probation
-    q_skill_floor: float = -0.15         # skill live (1 - Brier source / Brier prix) sous ce seuil => mise plafonnée (probation)
+    q_skill_floor: float = 0.0           # skill live < 0 % après 30 obs => mise plafonnée (probation)
     q_skill_min_n: int = 30              # observations minimum du skill avant d'appliquer ce plafond
     q_skill_keep: int = 100              # fenêtre glissante: la famille se libère seule quand son skill remonte
     explore_breaker_frac: float = 0.05   # frein: pertes d'exploration > 5 % du capital sur la fenêtre => plus de NOUVELLES positions d'exploration
@@ -207,10 +207,26 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
     root = Path(cache_dir)
     gap = float(os.getenv("METEO_MIN_INTERVAL_S", "0.25")) if min_interval_s is None else min_interval_s   # pacing: 4 req/s max
     lock, last = threading.Lock(), [0.0]
+    stats = {"hosts": {}}
+
+    def _rec(host, field, ms=0.0):
+        with lock:
+            h = stats["hosts"].setdefault(host, {"calls": 0, "hits": 0, "stale": 0, "errors": 0, "ms": 0.0})
+            h[field] = h.get(field, 0) + 1
+            h["ms"] = round(h.get("ms", 0.0) + ms, 1)
 
     def _get(url, params=None, **kw):
+        host = url.split("/")[2] if "://" in url else "unknown"
+        t0 = time.monotonic()
         if not any(h in url for h in hosts):
-            return http_get(url, params, **kw)
+            _rec(host, "calls")
+            try:
+                res = http_get(url, params, **kw)
+                _rec(host, "ms_only", (time.monotonic() - t0) * 1000.0)
+                return res
+            except Exception:
+                _rec(host, "errors", (time.monotonic() - t0) * 1000.0)
+                raise
         key = hashlib.sha256(json.dumps({"u": url, "p": params}, sort_keys=True, default=str).encode()).hexdigest()
         path = root / f"{key}.json"
         age = (time.time() - path.stat().st_mtime) if path.exists() else None
@@ -224,6 +240,7 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
         if age is not None and age < ttl_s:
             data = _cached()
             if data:
+                _rec(host, "hits", (time.monotonic() - t0) * 1000.0)
                 return data
         try:
             with lock:                       # cadence les appels réels (les hits de cache ne sont pas ralentis)
@@ -231,6 +248,7 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
                 if wait > 0:
                     time.sleep(wait)
                 last[0] = time.time()
+            _rec(host, "calls")
             data = http_get(url, params, **kw)
             if not data:
                 raise ValueError("réponse vide")
@@ -241,15 +259,30 @@ def resilient_get(http_get: Callable, cache_dir: str = ".cache_http", ttl_s: int
                 path.write_text(json.dumps(data), encoding="utf-8")
             except OSError:
                 pass
+            _rec(host, "ms_only", (time.monotonic() - t0) * 1000.0)
             return data
         except Exception as e:
             if age is not None and age < stale_s:
                 data = _cached()
                 if data:
+                    _rec(host, "stale", (time.monotonic() - t0) * 1000.0)
                     print(f"[HTTP-CACHE] {url.split('?')[0]} indisponible ({type(e).__name__}); repli sur cache de {age / 60:.0f} min.")
                     return data
+            _rec(host, "errors", (time.monotonic() - t0) * 1000.0)
             raise
 
+    def _flush_runtime_cache():
+        try:
+            root.mkdir(parents=True, exist_ok=True)
+            p = root / "runtime_cache.json"
+            hist = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+            hist.append({"ts": int(time.time()), "hosts": stats["hosts"]})
+            p.write_text(json.dumps(hist[-50:], indent=2), encoding="utf-8")
+        except OSError:
+            pass
+
+    _get.stats = stats
+    _get.flush_runtime_cache = _flush_runtime_cache
     return _get
 
 
