@@ -127,6 +127,7 @@ EXPLORE_MAX_OPEN = int(os.environ.get("EXPLORE_MAX_OPEN", "30"))
 EXPLORE_MAX_NEW = int(os.environ.get("EXPLORE_MAX_NEW", "8"))            # par cycle
 EXPLORE_MAX_FRAC = float(os.environ.get("EXPLORE_MAX_FRAC", "0.08"))        # exposition totale du livre d'exploration, en part de l'equity
 EXPLORE_MIN_Q, EXPLORE_MIN_COST = 0.15, 0.10
+EXPLORE_MIN_SKILL = -0.35      # pas d'exploration sur une source dont le skill LIVE (n>=LIVE_MIN_N) est < -35%, sauf cellule SIM prouvée
 WEATHER_REQUIRE_INTRADAY = os.environ.get("WEATHER_REQUIRE_INTRADAY", "1") == "1"   # lead 0 sans METAR = simple prévision, déjà dans le prix
 GENERIC_BET = os.environ.get("GENERIC_BET", "0") == "1"   # force les paris génériques même sans skill LIVE prouvé (ml/gemini)
 WEATHER_BET_LEADS = {int(x) for x in os.environ.get("WEATHER_BET_LEADS", "0").split(",") if x.strip()}   # horizons météo autorisés (0 = jour même, METAR)
@@ -1667,6 +1668,9 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
             proven = next((t for t in (sim_proven_threshold(state, k) for k in keys) if t is not None), None)
             thr = proven if proven is not None else EXPLORE_EDGE_MIN
             wsig = sbr.is_weather_signal(keys, si[3], PROFILE)   # poche signal: météo L0/intraday à fort edge, mise <= 2 $
+            sk_, n_ = live_skill(state, src)
+            if proven is None and not wsig and n_ >= LIVE_MIN_N and sk_ is not None and sk_ < EXPLORE_MIN_SKILL:
+                continue
             edge_cap = PROFILE.weather_signal_max_edge if wsig else EXPLORE_EDGE_MAX
             if thr <= si[3] <= edge_cap and si[2] >= max(min_q, EXPLORE_MIN_Q) and si[1] >= EXPLORE_MIN_COST:
                 if best is None or si[3] > best[3][3]:
