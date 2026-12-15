@@ -1,0 +1,114 @@
+name: Auto-Fix Failed Run
+
+on:
+  workflow_run:
+    workflows: ["polymarket-agent", "Compare bots Polymarket"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Failed workflow run ID to inspect"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: autofix-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  autofix:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install google-genai pytest pydantic
+
+      - name: Fetch failed log & generate patch with Gemini
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
+        run: |
+          gh run view "$FAILED_RUN_ID" --log-failed | tail -n 250 > failed_log.txt || true
+          python3 - << 'EOF'
+          import os, pathlib
+          from google import genai
+          from google.genai import types
+          from pydantic import BaseModel
+
+          class Patch(BaseModel):
+              file: str
+              search: str
+              replace: str
+              summary: str
+
+          log_text = pathlib.Path("failed_log.txt").read_text(errors="replace")
+          py_files = [str(p) for p in sorted(pathlib.Path(".").glob("*.py")) if p.stat().st_size < 250_000]
+          context = "\n\n".join(f"=== {f} ===\n" + pathlib.Path(f).read_text(errors="replace") for f in py_files[:6])
+
+          prompt = (
+              "A GitHub Actions run failed. Return a minimal, exact search-and-replace patch to fix the root cause.\n"
+              "The `search` string must match the existing file verbatim.\n\n"
+              f"FAILED LOG (tail):\n{log_text}\n\nFILES:\n{context}"
+          )
+          client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+          resp = client.models.generate_content(
+              model="gemini-2.5-flash",
+              contents=prompt,
+              config=types.GenerateContentConfig(
+                  response_mime_type="application/json",
+                  response_schema=Patch,
+                  temperature=0.0,
+              ),
+          )
+          patch = Patch.model_validate_json(resp.text)
+          target = pathlib.Path(patch.file)
+          text = target.read_text()
+          if patch.search not in text:
+              raise RuntimeError(f"Search block not found in {patch.file}")
+          target.write_text(text.replace(patch.search, patch.replace, 1))
+          pathlib.Path("pr_summary.txt").write_text(patch.summary)
+          print(f"Patched {patch.file}: {patch.summary}")
+          EOF
+
+      - name: Verify fix with local tests
+        run: |
+          if [ -f shared_bot_rules.py ]; then python3 shared_bot_rules.py; fi
+          if [ -f growth_agent.py ]; then python3 growth_agent.py --selftest; fi
+          if ls test_*.py 1> /dev/null 2>&1; then python3 -m pytest -q -m "not integration"; fi
+
+      - name: Open Pull Request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FAILED_RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
+        run: |
+          rm -f failed_log.txt
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          BRANCH="autofix/run-${FAILED_RUN_ID}"
+          SUMMARY=$(cat pr_summary.txt)
+          rm -f pr_summary.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "Auto-fix: $SUMMARY"
+          git push -u origin "$BRANCH"
+          gh pr create --title "Auto-fix: $SUMMARY" --body "Automated fix for failed run #$FAILED_RUN_ID. All local checks passed after patching."
