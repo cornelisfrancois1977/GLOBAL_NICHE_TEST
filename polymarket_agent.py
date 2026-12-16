@@ -577,6 +577,8 @@ def _ask_gemini(client, mk, today):
 
 
 def gemini_probs(state, mks, today):
+    if not GEMINI_PROBS or gemini_harmful(state):
+        return {}
     client = get_gemini()
     if not client:
         return {}
@@ -1340,6 +1342,7 @@ def run_cycle():
         print("[ML] Pas assez de données d'entraînement (lance --bootstrap). Seul le prix du marché est utilisé: aucun pari.")
     weights = source_weights(state, models)
     print(f"[WEIGHTS] {weights} | Gemini mode: {GEMINI_MODE}")
+    print(f"[CFG] GENERIC_ENABLED={GENERIC_ENABLED} | HIST_MAX={HIST_MAX} | GEMINI_PROBS={GEMINI_PROBS} | GEMINI_AUDIT={GEMINI_AUDIT} | GEMINI_HARM_SKILL={GEMINI_HARM_SKILL} | WEATHER_BLOCK_SKILL={WEATHER_BLOCK_SKILL}")
 
     raw = fetch_open_markets() if GENERIC_ENABLED else []
     cands = [mk for mk in (parse_market(m) for m in raw) if tradable(mk)]
@@ -1423,20 +1426,25 @@ def run_cycle():
     # 3. Scorer les marchés génériques en parallèle (8 threads au lieu de 80 appels séquentiels)
     gen_items = [(mid, mk) for mid, mk in pool.items() if mid not in wspec]
     ex = ThreadPoolExecutor(max_workers=8)
+    gen_err, gen_first_err = 0, None
     try:
         futs = {ex.submit(score_market, mk, models, now_ts): mid for mid, mk in gen_items}
-        for fut in as_completed(futs, timeout=45):
+        for fut in as_completed(futs, timeout=float(os.environ.get("SCORE_TIMEOUT", "90"))):
             mid = futs[fut]
             try:
                 s = fut.result(timeout=1)
                 if s:
                     scored[mid] = s
-            except Exception:
-                pass
+            except Exception as _e:
+                gen_err += 1
+                if gen_first_err is None:
+                    gen_first_err = f"{type(_e).__name__}: {_e}"
     except TimeoutError:
         print("[SCORE] Timeout partiel sur le scoring générique, poursuite du cycle...", flush=True)
     finally:
         ex.shutdown(wait=False, cancel_futures=True)
+    if gen_err:
+        print(f"[SCORE] {gen_err} erreur(s) sur le scoring générique (ex: {gen_first_err})", flush=True)
     print(f"[SCORE] Total scorés : {len(scored)}/{len(pool)}", flush=True)
     ac.record_cycle(state, scored_total=len(scored), pool=len(pool), gen_items=len(gen_items),
                     gen_scored=sum(1 for _m in scored if _m not in wspec))

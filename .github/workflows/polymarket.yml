@@ -77,6 +77,7 @@ jobs:
       GEMINI_MODE: ${{ vars.GEMINI_MODE || 'blend' }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'auto' }}
       GEMINI_AUDIT: ${{ vars.GEMINI_AUDIT || '1' }}
+      GEMINI_PROBS: ${{ vars.GEMINI_PROBS || '0' }}
       AUDIT_FAIL_CLOSED: ${{ vars.AUDIT_FAIL_CLOSED || '0' }}
       AUDIT_MAX_PER_CYCLE: ${{ vars.AUDIT_MAX_PER_CYCLE || '8' }}
       GEMINI_MIN_INTERVAL_S: ${{ vars.GEMINI_MIN_INTERVAL_S || '13.0' }}
