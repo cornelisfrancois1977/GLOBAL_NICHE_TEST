@@ -140,3 +140,13 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-15T19:00:53+00:00,settle,7681559,"Will the price of Bitcoin be above $50,000 on December 15?",NO,21.7303,1.0,12.0603,,
 2026-12-15T19:00:53+00:00,settle,7681512,"Will the price of Ethereum be above $1,500 on December 15?",NO,15.8537,1.0,6.1037,,
 2026-12-15T19:00:53+00:00,settle,7681549,"Will the price of Ethereum be between $1,300 and $1,400 on December 15?",YES,55.6571,1.0,45.9171,,
+2026-12-16T18:01:06+00:00,settle,7705653,"Will the price of Ethereum be above $1,400 on December 16?",NO,30.0308,1.0,20.2708,,
+2026-12-16T18:01:06+00:00,settle,7705684,"Will the price of Bitcoin be above $46,000 on December 16?",NO,25.92,1.0,16.2,,
+2026-12-16T18:02:56+00:00,open,7775464,"Will the price of Ethereum be above $1,400 on December 19?",NO,11.5385,0.845,,0.0902,0.0648
+2026-12-16T18:03:02+00:00,open,7837779,"Will the price of Bitcoin be above $46,000 on December 22?",NO,14.1509,0.795,,0.0623,0.1427
+2026-12-16T18:03:03+00:00,open,7747374,"Will the price of Ethereum be between $1,200 and $1,300 on December 18?",YES,49.1803,0.305,,0.4873,0.1823
+2026-12-16T18:03:03+00:00,open,7727042,"Will the price of Ethereum be between $1,300 and $1,400 on December 17?",YES,19.5652,0.575,,0.7266,0.1516
+2026-12-16T18:03:03+00:00,open,7747346,"Will the price of Bitcoin be between $40,000 and $42,000 on December 18?",YES,70.4225,0.213,,0.3608,0.1478
+2026-12-16T18:03:03+00:00,open,7775519,"Will the price of Bitcoin be above $40,000 on December 19?",NO,66.568,0.169,,0.7316,0.0994
+2026-12-16T18:03:04+00:00,open,7727020,"Will the price of Bitcoin be between $44,000 and $46,000 on December 17?",YES,69.7674,0.215,,0.2969,0.0819
+2026-12-16T18:03:04+00:00,open,7837726,"Will the price of Ethereum be above $1,200 on December 22?",NO,47.561,0.205,,0.598,0.197
