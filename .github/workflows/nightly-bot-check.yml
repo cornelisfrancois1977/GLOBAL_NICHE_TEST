@@ -1,0 +1,36 @@
+name: Nightly Bot Sync & Commit
+
+on:
+  schedule:
+    - cron: '15 6 * * *' # Daily at 01:15 AM EST (06:15 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check Python syntax
+        run: python -m compileall -q .
+
+      - name: Commit and push updates (if any)
+        run: |
+          git config user.name "cornelisfrancois1977"
+          git config user.email "328832473+cornelisfrancois1977@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore: automated cloud update"
+            git push
+          else
+            echo "No changes to commit."
+          fi
