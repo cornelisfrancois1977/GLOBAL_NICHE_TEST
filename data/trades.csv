@@ -155,3 +155,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-16T23:01:26+00:00,open,7819094,"Will the price of Bitcoin be between $46,000 and $48,000 on December 21?",NO,17.7515,0.845,,0.0914,0.0636
 2026-12-17T02:16:46+00:00,open,7819097,"Will the price of Ethereum be above $1,500 on December 21?",NO,11.0169,0.885,,0.0589,0.0561
 2026-12-17T09:01:32+00:00,open,7866390,"Will the price of Ethereum be between $1,500 and $1,600 on December 23?",NO,11.0169,0.885,,0.0647,0.0503
+2026-12-17T15:02:48+00:00,open,7866372,"Will the price of Ethereum be above $1,600 on December 23?",NO,11.0795,0.88,,0.0461,0.0739
