@@ -161,3 +161,4 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-17T18:01:08+00:00,settle,7727042,"Will the price of Ethereum be between $1,300 and $1,400 on December 17?",YES,19.5652,0.0,-11.25,,
 2026-12-18T18:01:07+00:00,settle,7747374,"Will the price of Ethereum be between $1,200 and $1,300 on December 18?",YES,49.1803,0.0,-15.0,,
 2026-12-18T18:01:07+00:00,settle,7747346,"Will the price of Bitcoin be between $40,000 and $42,000 on December 18?",YES,70.4225,0.0,-15.0,,
+2026-12-18T23:01:13+00:00,settle,7488574,"US x Iran effective ceasefire continues through December 15, 2026?",YES,14.0432,1.0,4.2832,,
