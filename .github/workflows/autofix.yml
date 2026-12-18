@@ -88,11 +88,9 @@ jobs:
               ("groq", "qwen/qwen3.8-27b"),
               ("openrouter", "google/gemma-4-31b-it:free"),
               ("openrouter", "google/gemma-4-26b-a4b-it:free"),
-              ("gemini", "gemini-3-flash-preview"),
               ("gemini", "gemini-3.5-flash-lite"),
               ("groq", "openai/gpt-oss-20b"),
               ("openrouter", "nvidia/nemotron-3.5-lightning:free"),
-              ("gemini", "gemini-3.1-flash-lite"),
               ("openrouter", "openrouter/free"),
           ]
 
