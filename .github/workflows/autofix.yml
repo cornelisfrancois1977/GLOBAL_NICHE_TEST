@@ -74,26 +74,36 @@ jobs:
 
           raw = None
           if os.environ.get("GEMINI_API_KEY"):
-              try:
-                  from google import genai
-                  from google.genai import types
-                  client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-                  resp = client.models.generate_content(
-                      model="gemini-3.5-flash-lite",
-                      contents=prompt,
-                      config=types.GenerateContentConfig(
-                          response_mime_type="application/json",
-                          response_schema=Patch,
-                          temperature=0.0,
-                      ),
-                  )
-                  raw = resp.text
-                  print("Generated patch with Gemini.")
-              except Exception as e:
-                  print(f"Gemini failed ({e}), falling back to Groq/OpenRouter...")
+              from google import genai
+              from google.genai import types
+              client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+              for model in (
+                  "gemini-4-hydrogen",
+                  "gemini-3.8-flash",
+                  "gemini-3.6-flash",
+                  "gemini-3-flash-preview",
+                  "gemini-3.5-flash-lite",
+                  "gemini-3.1-flash-lite",
+                  "gemini-2.5-flash-lite",
+              ):
+                  try:
+                      resp = client.models.generate_content(
+                          model=model,
+                          contents=prompt,
+                          config=types.GenerateContentConfig(
+                              response_mime_type="application/json",
+                              response_schema=Patch,
+                              temperature=0.0,
+                          ),
+                      )
+                      raw = resp.text
+                      print(f"Generated patch with Gemini ({model}).")
+                      break
+                  except Exception as e:
+                      print(f"Gemini {model} failed: {e}")
 
           if raw is None and os.environ.get("GROQ_API_KEY"):
-              for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b"):
+              for model in ("openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"):
                   try:
                       r = requests.post(
                           "https://api.groq.com/openai/v1/chat/completions",
@@ -114,19 +124,32 @@ jobs:
                       print(f"Groq {model} failed: {e}")
 
           if raw is None and os.environ.get("OPENROUTER_API_KEY"):
-              r = requests.post(
-                  "https://openrouter.ai/api/v1/chat/completions",
-                  headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
-                  json={
-                      "model": "openrouter/free",
-                      "temperature": 0.0,
-                      "messages": [{"role": "user", "content": prompt}],
-                  },
-                  timeout=90,
-              )
-              r.raise_for_status()
-              raw = extract_json(r.json()["choices"][0]["message"]["content"])
-              print("Generated patch with OpenRouter (openrouter/free).")
+              for model in (
+                  "z-ai/glm-5.3:free",
+                  "nvidia/nemotron-3-ultra-550b-a55b:free",
+                  "nvidia/nemotron-3.5-super-vl:free",
+                  "google/gemma-4-31b-it:free",
+                  "google/gemma-4-26b-a4b-it:free",
+                  "nvidia/nemotron-3.5-lightning:free",
+                  "openrouter/free",
+              ):
+                  try:
+                      r = requests.post(
+                          "https://openrouter.ai/api/v1/chat/completions",
+                          headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
+                          json={
+                              "model": model,
+                              "temperature": 0.0,
+                              "messages": [{"role": "user", "content": prompt}],
+                          },
+                          timeout=90,
+                      )
+                      r.raise_for_status()
+                      raw = extract_json(r.json()["choices"][0]["message"]["content"])
+                      print(f"Generated patch with OpenRouter ({model}).")
+                      break
+                  except Exception as e:
+                      print(f"OpenRouter {model} failed: {e}")
 
           if not raw:
               raise RuntimeError("No free LLM provider succeeded (GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY).")
