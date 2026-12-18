@@ -177,21 +177,21 @@ jobs:
       - name: Tests internes
         if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'selftest'
         run: |
-          python polymarket_agent.py --selftest
+          python polymarket_agent_llm_arena.py --selftest
           python test_niche.py
 
       # Premier lancement: le ML principal a besoin de data/train.csv (marchés déjà résolus).
       - name: Bootstrap du jeu d'entraînement (si absent)
         if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE == 'cycle' && hashFiles('data/train.csv') == ''
-        run: python polymarket_agent.py --bootstrap
+        run: python polymarket_agent_llm_arena.py --bootstrap
 
       - name: Exécuter
         if: steps.schedule_gate.outputs.should_run == 'true' && env.MODE != 'selftest'
         run: |
           case "$MODE" in
-            cycle)     python polymarket_agent.py ;;
-            bootstrap) python polymarket_agent.py --bootstrap ;;
-            report)    python polymarket_agent.py --report ;;
+            cycle)     python polymarket_agent_llm_arena.py ;;
+            bootstrap) python polymarket_agent_llm_arena.py --bootstrap ;;
+            report)    python polymarket_agent_llm_arena.py --report ;;
           esac
 
       - name: Commit état et données

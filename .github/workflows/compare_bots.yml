@@ -15,7 +15,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests matplotlib
       - name: Comparer les 3 bots et envoyer l'e-mail
-        run: python compare_bots.py
+        run: python compare_bots_llm_arena.py
         env:
           # URL du fichier d'état de chaque dépôt, ex.:
           # https://api.github.com/repos/OWNER/REPO/contents/state/polymarket_state.json?ref=main
