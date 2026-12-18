@@ -136,7 +136,7 @@ def gemini_block(st: dict, closed: list, days: int = 30) -> dict:
 
 
 def llm_provider_block(st: dict, closed: list, provider: str, days: int = 30) -> dict:
-    """Stats comparables (appels/j, skill vs prix, Brier apparié, audits) pour mistral ou deepseek."""
+    """Stats comparables (appels/j, skill vs prix, Brier apparié, audits) pour groq ou openrouter."""
     cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
     usage = {d: u for d, u in ((st.get("llm_usage") or {}).get(provider) or {}).items() if d >= cutoff}
     tot = Counter()
@@ -234,7 +234,7 @@ def analyze(key: str, label: str, st: dict) -> dict:
         "week": (eq / past[-1] - 1.0 if past else None), "mdd": mdd if curve else None, "cash": st.get("cash", 0.0),
         "all": _agg(closed), "main": _agg(main), "explore": _agg(explore), "families": {k: _agg(v) for k, v in fam.items()},
         "open_n": len(pos), "open_cost": sum(p.get("cost", 0.0) for p in pos.values()),
-        "quarantine": st.get("quarantine") or {}, "curve": curve, "gemini": gemini_block(st, closed), "mistral": llm_provider_block(st, closed, "mistral"), "deepseek": llm_provider_block(st, closed, "deepseek"),
+        "quarantine": st.get("quarantine") or {}, "curve": curve, "gemini": gemini_block(st, closed), "groq": llm_provider_block(st, closed, "groq"), "openrouter": llm_provider_block(st, closed, "openrouter"),
         "skills": {k: (v, ((st.get("skill_log") or {}).get(max(st["skill_log"]), {}).get("n") or {}).get(k, 0))
                    for k, v in (((st.get("skill_log") or {}).get(max(st["skill_log"]), {}).get("skill") or {}).items() if st.get("skill_log") else [])},
         "niches": (sbr.discover_niches(st) if sbr and st.get("niche_lab") else None),
@@ -434,14 +434,14 @@ def build_email(ms: list, today: str, narrative, has_chart: bool, context: str |
     parts += ["<h3>Performance</h3>", _table(["Indicateur", *short], perf_rows),
               "<h3>Par famille de marché</h3>", _table(["Famille", *short], fam_rows or [["—", "—", "—", "—"]]),
               "<h3>Apport de Gemini</h3>", _table(["Mesure", *short], g_rows), _table(["Bot", "Verdict"], verdict_rows),
-              "<h3>Comparaison LLMs (Gemini vs Mistral 5 vs DeepSeek)</h3>",
+              "<h3>Comparaison LLMs (Gemini vs Groq vs OpenRouter Free)</h3>",
               _table(["Bot · LLM", "Skill vs prix (n)", "Brier LLM / final (n)", "Appels/j", "Audits"],
                      [[f"{m['label'].split(' · ')[0]} · {prov.title()}",
                        "—" if m[prov]["skill"] is None else f"{m[prov]['skill']:+.1%} (n={m[prov]['skill_n']})",
                        "—" if m[prov]["brier_n"] == 0 else f"{m[prov]['brier_llm' if prov != 'gemini' else 'brier_gemini']:.3f} / {m[prov]['brier_final']:.3f} (n={m[prov]['brier_n']})",
                        "—" if m[prov]["calls_per_day"] is None else f"{m[prov]['calls_per_day']:.1f}",
                        " · ".join(f"{k}:{v}" for k, v in sorted(m[prov]["audits"].items())) or "—"]
-                      for m in ms for prov in ("gemini", "mistral", "deepseek")])]
+                      for m in ms for prov in ("gemini", "groq", "openrouter")])]
     sim_tbl = []
     for m in ms:
         rows_ = sorted((r for r in m["sim"] if r["t"] is not None and r["roi"] > 0), key=lambda r: -r["t"])[:4]
