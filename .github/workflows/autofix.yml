@@ -38,17 +38,17 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install google-genai pytest pydantic
 
-      - name: Fetch failed log & generate patch with Gemini
+      - name: Fetch failed log & generate patch with Free LLM Router (Gemini -> Groq -> OpenRouter)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           FAILED_RUN_ID: ${{ github.event.workflow_run.id || github.event.inputs.run_id }}
         run: |
           gh run view "$FAILED_RUN_ID" --log-failed | tail -n 250 > failed_log.txt || true
           python3 - << 'EOF'
-          import os, pathlib
-          from google import genai
-          from google.genai import types
+          import json, os, pathlib, re, requests
           from pydantic import BaseModel
 
           class Patch(BaseModel):
@@ -63,20 +63,75 @@ jobs:
 
           prompt = (
               "A GitHub Actions run failed. Return a minimal, exact search-and-replace patch to fix the root cause.\n"
+              "Return ONLY a JSON object with keys: file, search, replace, summary.\n"
               "The `search` string must match the existing file verbatim.\n\n"
               f"FAILED LOG (tail):\n{log_text}\n\nFILES:\n{context}"
           )
-          client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-          resp = client.models.generate_content(
-              model="gemini-3.5-flash-lite",
-              contents=prompt,
-              config=types.GenerateContentConfig(
-                  response_mime_type="application/json",
-                  response_schema=Patch,
-                  temperature=0.0,
-              ),
-          )
-          patch = Patch.model_validate_json(resp.text)
+
+          def extract_json(raw: str) -> str:
+              m = re.search(r"\{.*\}", raw or "", re.S)
+              return m.group(0) if m else (raw or "")
+
+          raw = None
+          if os.environ.get("GEMINI_API_KEY"):
+              try:
+                  from google import genai
+                  from google.genai import types
+                  client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+                  resp = client.models.generate_content(
+                      model="gemini-3.5-flash-lite",
+                      contents=prompt,
+                      config=types.GenerateContentConfig(
+                          response_mime_type="application/json",
+                          response_schema=Patch,
+                          temperature=0.0,
+                      ),
+                  )
+                  raw = resp.text
+                  print("Generated patch with Gemini.")
+              except Exception as e:
+                  print(f"Gemini failed ({e}), falling back to Groq/OpenRouter...")
+
+          if raw is None and os.environ.get("GROQ_API_KEY"):
+              for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b"):
+                  try:
+                      r = requests.post(
+                          "https://api.groq.com/openai/v1/chat/completions",
+                          headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
+                          json={
+                              "model": model,
+                              "temperature": 0.0,
+                              "response_format": {"type": "json_object"},
+                              "messages": [{"role": "user", "content": prompt}],
+                          },
+                          timeout=90,
+                      )
+                      r.raise_for_status()
+                      raw = extract_json(r.json()["choices"][0]["message"]["content"])
+                      print(f"Generated patch with Groq ({model}).")
+                      break
+                  except Exception as e:
+                      print(f"Groq {model} failed: {e}")
+
+          if raw is None and os.environ.get("OPENROUTER_API_KEY"):
+              r = requests.post(
+                  "https://openrouter.ai/api/v1/chat/completions",
+                  headers={"Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}"},
+                  json={
+                      "model": "openrouter/free",
+                      "temperature": 0.0,
+                      "messages": [{"role": "user", "content": prompt}],
+                  },
+                  timeout=90,
+              )
+              r.raise_for_status()
+              raw = extract_json(r.json()["choices"][0]["message"]["content"])
+              print("Generated patch with OpenRouter (openrouter/free).")
+
+          if not raw:
+              raise RuntimeError("No free LLM provider succeeded (GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY).")
+
+          patch = Patch.model_validate_json(raw)
           target = pathlib.Path(patch.file)
           text = target.read_text()
           if patch.search not in text:
