@@ -1,15 +1,15 @@
-## Polymarket paper — 2026-12-17 23:01 UTC
+## Polymarket paper — 2026-12-18 00:02 UTC
 
-Equity $4,892.86 (départ $5,000, -2.1%) | cash $4,586.13 | 18 paris ouverts | exposition $396.26
+Equity $4,912.71 (départ $5,000, -1.7%) | cash $4,586.13 | 18 paris ouverts | exposition $396.26
 Paris clos: 63 | taux de réussite 52% | ROI sur mises -2.1%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0069, 'logit': 0.0003, 'hgb': -0.0801} sur 364 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: +0.7% (n=114) | ml: +1.1% (n=114) | gemini: -60.6% (n=86) | weather: -313.2% (n=500) | crypto: +1.7% (n=500) | equity: -57.2% (n=85) | final: -0.2% (n=500) | weather_raw: -313.2% (n=500) | weather_ml: -0.5% (n=500) | crypto_raw: +3.9% (n=176) | crypto_ml: -2.5% (n=176) | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
-**Météo:** poids 0% | 334 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.0/x0.85, ZGSZ -0.1/x0.88, VILK -0.4/x1.05, LFPB +0.3/x1.00, KLGA +0.1/x0.87, KHOU +0.4/x0.95, KSEA +0.1/x0.73, MPMG +0.3/x0.81, ZUCK +0.0/x0.89, MMMX +0.1/x0.80, EFHK +0.1/x0.79, KMIA +0.5/x0.88, CYYZ +0.2/x0.79, EPWA +0.5/x0.91, VHHH +0.1/x0.94, ZUUU -0.1/x1.06, LTAC +0.3/x0.99, LLBG -0.0/x1.02, KORD +0.3/x0.87, ZSQD +0.0/x0.92, LEMD -0.4/x1.34, FACT +0.1/x0.80, KAUS +0.4/x0.90, OPKC +0.3/x0.85, KLAX +0.2/x0.80, SAEZ +0.2/x0.98, RKSI +0.3/x0.87, EGLC +0.3/x0.79, EDDM -0.3/x1.10, UUWW +0.1/x0.84, KDAL +0.3/x0.92, NZWN +0.7/x1.06, KDEN -0.1/x1.00, KSFO +0.0/x0.88, EHAM -0.0/x0.77, OEJN +0.4/x0.81, LTFM -0.0/x0.79, ZHHH +0.1/x1.18, RKPK +0.0/x1.29, WMKK +0.3/x0.87, ZSPD +0.4/x1.09, KATL +0.1/x0.91, LIMC +0.5/x0.84, ZBAA +0.5/x0.95, SBGR -0.1/x0.77, ZGGG +0.4/x1.04, RCSS +0.6/x0.95, RPLL +0.2/x1.02, WSSS +0.4/x0.96
-**Météo skill par horizon:** lead 0: -313.2% (n=500) | mise autorisée aux horizons [0]
+**Skill LIVE vs prix (résolutions réelles):** stat: +0.7% (n=114) | ml: +1.1% (n=114) | gemini: -60.6% (n=86) | weather: -392.3% (n=500) | crypto: +1.7% (n=500) | equity: -57.2% (n=85) | final: -0.2% (n=500) | weather_raw: -392.3% (n=500) | weather_ml: +1.7% (n=500) | crypto_raw: +3.9% (n=176) | crypto_ml: -2.5% (n=176) | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Météo:** poids 0% | 340 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.0/x0.85, ZGSZ -0.1/x0.88, VILK -0.4/x1.05, LFPB +0.3/x0.97, KLGA +0.1/x0.87, KHOU +0.4/x0.95, KSEA +0.1/x0.73, MPMG +0.3/x0.81, ZUCK +0.0/x0.89, MMMX +0.1/x0.80, EFHK +0.1/x0.79, KMIA +0.5/x0.88, CYYZ +0.2/x0.79, EPWA +0.5/x0.88, VHHH +0.1/x0.94, ZUUU -0.1/x1.06, LTAC +0.3/x0.99, LLBG -0.0/x1.02, KORD +0.3/x0.87, ZSQD +0.0/x0.92, LEMD -0.3/x1.30, FACT +0.1/x0.80, KAUS +0.4/x0.90, OPKC +0.3/x0.85, KLAX +0.2/x0.80, SAEZ +0.2/x0.98, RKSI +0.3/x0.87, EGLC +0.3/x0.79, EDDM -0.4/x1.07, UUWW +0.1/x0.84, KDAL +0.3/x0.92, NZWN +0.7/x1.06, KDEN -0.1/x1.00, KSFO +0.0/x0.88, EHAM -0.0/x0.75, OEJN +0.4/x0.81, LTFM -0.0/x0.79, ZHHH +0.1/x1.18, RKPK +0.0/x1.29, WMKK +0.3/x0.87, ZSPD +0.4/x1.09, KATL +0.1/x0.91, LIMC +0.5/x0.82, ZBAA +0.5/x0.95, SBGR -0.1/x0.77, ZGGG +0.4/x1.04, RCSS +0.6/x0.95, RPLL +0.2/x1.02, WSSS +0.4/x0.96
+**Météo skill par horizon:** lead 0: -392.3% (n=500) | mise autorisée aux horizons [0]
 **Paris génériques:** autorisés
-**ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (5845 marchés, 10 dates) | crypto: ombre (1144 marchés, 18 dates) | equity: ombre (89 marchés, 3 dates)
+**ML familles (apprend puis agit si validé hors échantillon):** weather: ombre (5911 marchés, 10 dates) | crypto: ombre (1144 marchés, 18 dates) | equity: ombre (89 marchés, 3 dates)
 **Crypto:** poids 0% | 18 jours d'échéance résolus (preuve requise: 25)
 **Actions/indices:** poids 0% | 3 jours d'échéance résolus (preuve requise: 25)
 **Niche baserate:** COLLECTE 0/40 | skill LIVE n/a | t=n/a | 0 échéances résolues | poids 0%
@@ -55,40 +55,40 @@ Exploration ouverte: 15 paris, $165.05 exposés
 | ml | 0.25 | 1 | 0% | -100.0% | n/a |  |
 | stat | 0.02 | 40 | 88% | +6.9% | 1.0 |  |
 | stat | 0.03 | 12 | 75% | +0.3% | 0.0 |  |
-| weather_L0 | 0.02 | 69 | 30% | -37.1% | -2.3 |  |
-| weather_L0 | 0.03 | 65 | 31% | -34.9% | -2.0 |  |
-| weather_L0 | 0.05 | 60 | 28% | -35.7% | -1.9 |  |
-| weather_L0 | 0.08 | 55 | 27% | -35.4% | -1.8 |  |
-| weather_L0 | 0.12 | 49 | 24% | -36.1% | -1.6 |  |
-| weather_L0 | 0.25 | 24 | 17% | -45.9% | -1.6 |  |
+| weather_L0 | 0.02 | 79 | 29% | -41.7% | -2.9 |  |
+| weather_L0 | 0.03 | 74 | 28% | -40.8% | -2.7 |  |
+| weather_L0 | 0.05 | 67 | 27% | -40.2% | -2.4 |  |
+| weather_L0 | 0.08 | 61 | 25% | -41.8% | -2.3 |  |
+| weather_L0 | 0.12 | 55 | 22% | -43.1% | -2.2 |  |
+| weather_L0 | 0.25 | 28 | 14% | -53.6% | -2.1 |  |
 | weather_intraday | 0.02 | 20 | 35% | -28.1% | -0.9 |  |
 | weather_intraday | 0.03 | 20 | 35% | -28.1% | -0.9 |  |
 | weather_intraday | 0.05 | 20 | 35% | -28.1% | -0.9 |  |
 | weather_intraday | 0.08 | 16 | 31% | -29.1% | -0.7 |  |
 | weather_intraday | 0.12 | 13 | 23% | -32.8% | -0.7 |  |
 | weather_intraday | 0.25 | 6 | 17% | +4.2% | 0.0 |  |
-| weather | 0.02 | 69 | 30% | -37.1% | -2.3 |  |
-| weather | 0.03 | 65 | 31% | -34.9% | -2.0 |  |
-| weather | 0.05 | 60 | 28% | -35.7% | -1.9 |  |
-| weather | 0.08 | 55 | 27% | -35.4% | -1.8 |  |
-| weather | 0.12 | 49 | 24% | -36.1% | -1.6 |  |
-| weather | 0.25 | 24 | 17% | -45.9% | -1.6 |  |
+| weather | 0.02 | 79 | 29% | -41.7% | -2.9 |  |
+| weather | 0.03 | 74 | 28% | -40.8% | -2.7 |  |
+| weather | 0.05 | 67 | 27% | -40.2% | -2.4 |  |
+| weather | 0.08 | 61 | 25% | -41.8% | -2.3 |  |
+| weather | 0.12 | 55 | 22% | -43.1% | -2.2 |  |
+| weather | 0.25 | 28 | 14% | -53.6% | -2.1 |  |
 
-**Niches détectées** (labo contrefactuel, 32 cellules évaluées; ROI par $ au prix d'achat; confiance corrigée des tests multiples z=2.96; 2 moitiés chronologiques positives requises)
+**Niches détectées** (labo contrefactuel, 38 cellules évaluées; ROI par $ au prix d'achat; confiance corrigée des tests multiples z=3.01; 2 moitiés chronologiques positives requises)
 
 | Cellule | n | Réussite | ROI | Borne basse | 1re moitié | 2e moitié | Statut |
 |---|---|---|---|---|---|---|---|
-| ml|NO&px>.70 | 17 | 100% | +17.9% | +8.7% | +16.2% | +19.3% | CANDIDATE |
+| ml|NO&px>.70 | 17 | 100% | +17.9% | +8.6% | +16.2% | +19.3% | CANDIDATE |
 
 **Zones à éviter** (exploration bloquée):
 
 | Cellule | n | ROI | Statut |
 |---|---|---|---|
-| weather|dl<1j | 25 | -82.4% | À ÉVITER |
-| weather|L0 | 25 | -82.4% | À ÉVITER |
-| weather_L0|dl<1j | 25 | -82.4% | À ÉVITER |
-| weather_L0|L0 | 25 | -82.4% | À ÉVITER |
-| weather|liq<500 | 22 | -78.5% | À ÉVITER |
+| weather|dl<1j | 31 | -85.8% | À ÉVITER |
+| weather|L0 | 31 | -85.8% | À ÉVITER |
+| weather_L0|dl<1j | 31 | -85.8% | À ÉVITER |
+| weather_L0|L0 | 31 | -85.8% | À ÉVITER |
+| weather|liq<500 | 28 | -83.1% | À ÉVITER |
 
 **Edge prédit vs ROI réalisé** (paris réels; ratio < 0 = le modèle voit un avantage qui n'existe pas):
 
@@ -102,26 +102,26 @@ Exploration ouverte: 15 paris, $165.05 exposés
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $112.04 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
-| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $110.72 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $1.74 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
-| Will the price of Ethereum be between $1,200 and $1,300 on December 18? | YES | $15.00 | 0.30 | $0.25 | 12-18 | exploration crypto edge +0.182 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be between $40,000 and $42,000 on December 18? | YES | $15.00 | 0.21 | $1.06 | 12-18 | exploration crypto edge +0.148 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be between $46,000 and $48,000 on December 21? | NO | $15.00 | 0.84 | $12.07 | 12-21 | exploration crypto edge +0.064 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be above $46,000 on December 22? | NO | $11.25 | 0.80 | $6.79 | 12-22 | exploration crypto edge +0.143 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be above $40,000 on December 19? | NO | $11.25 | 0.17 | $1.07 | 12-19 | exploration crypto edge +0.099 (cellule SIM prouvée, mise x2) |
-| Will the price of Ethereum be above $1,300 on December 20? | NO | $9.77 | 0.11 | $2.04 | 12-20 | exploration crypto edge +0.198 |
-| Will the price of Bitcoin be above $42,000 on December 20? | NO | $9.77 | 0.15 | $4.04 | 12-20 | exploration crypto edge +0.234 |
-| US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $13.86 | 12-15 | exploration ml edge +0.160 |
-| Will the price of Ethereum be above $1,400 on December 19? | NO | $9.75 | 0.84 | $1.15 | 12-19 | exploration crypto edge +0.065 (cellule SIM prouvée, mise x2) |
-| Will the price of Ethereum be above $1,200 on December 22? | NO | $9.75 | 0.20 | $0.71 | 12-22 | exploration crypto edge +0.197 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be above $48,000 on December 21? | NO | $9.75 | 0.91 | $8.62 | 12-21 | exploration crypto edge +0.060 (cellule SIM prouvée, mise x2) |
-| Will the price of Ethereum be between $1,400 and $1,500 on December 22? | NO | $9.75 | 0.80 | $7.24 | 12-22 | exploration crypto edge +0.061 (cellule SIM prouvée, mise x2) |
+| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $111.95 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $2.32 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will the price of Ethereum be between $1,200 and $1,300 on December 18? | YES | $15.00 | 0.30 | $0.49 | 12-18 | exploration crypto edge +0.182 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be between $40,000 and $42,000 on December 18? | YES | $15.00 | 0.21 | $2.75 | 12-18 | exploration crypto edge +0.148 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be between $46,000 and $48,000 on December 21? | NO | $15.00 | 0.84 | $13.31 | 12-21 | exploration crypto edge +0.064 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be above $46,000 on December 22? | NO | $11.25 | 0.80 | $8.63 | 12-22 | exploration crypto edge +0.143 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be above $40,000 on December 19? | NO | $11.25 | 0.17 | $2.00 | 12-19 | exploration crypto edge +0.099 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be above $1,300 on December 20? | NO | $9.77 | 0.11 | $4.16 | 12-20 | exploration crypto edge +0.198 |
+| Will the price of Bitcoin be above $42,000 on December 20? | NO | $9.77 | 0.15 | $8.09 | 12-20 | exploration crypto edge +0.234 |
+| US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $13.90 | 12-15 | exploration ml edge +0.160 |
+| Will the price of Ethereum be above $1,400 on December 19? | NO | $9.75 | 0.84 | $2.77 | 12-19 | exploration crypto edge +0.065 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be above $1,200 on December 22? | NO | $9.75 | 0.20 | $1.33 | 12-22 | exploration crypto edge +0.197 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be above $48,000 on December 21? | NO | $9.75 | 0.91 | $9.27 | 12-21 | exploration crypto edge +0.060 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be between $1,400 and $1,500 on December 22? | NO | $9.75 | 0.80 | $6.87 | 12-22 | exploration crypto edge +0.061 (cellule SIM prouvée, mise x2) |
 
 ## Contexte d'analyse (à coller avec le rapport dans Claude)
 
 Consigne: Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: (1) échantillons petits: ne conclus rien sur n<30 grappes; (2) les paris d'une même grappe (même sous-jacent, même jour) comptent pour un seul résultat; (3) sépare ce que les changements listés ci-dessous ont pu modifier de ce qui est antérieur; (4) traite les « Alertes automatiques » en premier; (5) ne propose aucun réglage automatique de seuil: suggestions à valider par un humain. Termine par 3 actions priorisées et ce qu'il faudra regarder dans le prochain rapport.
 
-Généré: 2026-12-17 23:01 UTC
+Généré: 2026-12-18 00:02 UTC
 
 Bot: bot3_niches_intraday | version stratégie: 2026-12-08-learn1
 
@@ -140,7 +140,7 @@ Changements livrés (dates de livraison, pas forcément de déploiement):
 - 2026-12-12 — Skill gate: mise plafonnée à la probation si skill live de la source < -15 % (n>=30, fenêtre 100); ne bloque pas, se libère seul [SKILL_GATE=0]
 
 Réglages actifs: GEMINI_MODE=blend, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'equity'}, WEATHER_BLOCK_SKILL=-0.15, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
-Dernier cycle (2026-12-17 23:01 UTC): marchés scorés 286/493, génériques 22/22, nouveaux paris principal 0 + exploration 0
-Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui {'audit:REJECT': 1, 'audit:APPROVE': 3, 'postmortem:OK': 3}; hier {'audit:APPROVE': 5, 'audit:REJECT': 8, 'postmortem:OK': 2}
+Dernier cycle (2026-12-18 00:02 UTC): marchés scorés 374/523, génériques 23/23, nouveaux paris principal 0 + exploration 0
+Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui rien; hier {'audit:APPROVE': 5, 'audit:REJECT': 8, 'postmortem:OK': 2}
 Vetos d'exploration en attente de résolution: 6
 Familles d'exploration (grappes, 45 j): explore_crypto: keep (n=28 grappes=18 ROI/grappe +69% IC95 unilat [-11%, +149%]); explore_equity: keep (n=9, grappes=9<10); explore_gemini: keep (n=10 grappes=10 ROI/grappe -3% IC95 unilat [-40%, +34%]); explore_ml: keep (n=2, grappes=2<10)
