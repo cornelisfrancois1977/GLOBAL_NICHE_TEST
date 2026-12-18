@@ -1,6 +1,6 @@
-## Polymarket paper — 2026-12-18 13:04 UTC
+## Polymarket paper — 2026-12-18 13:47 UTC
 
-Equity $4,913.49 (départ $5,000, -1.7%) | cash $4,586.13 | 18 paris ouverts | exposition $396.26
+Equity $4,921.77 (départ $5,000, -1.6%) | cash $4,586.13 | 18 paris ouverts | exposition $396.26
 Paris clos: 63 | taux de réussite 52% | ROI sur mises -2.1%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
@@ -103,25 +103,25 @@ Exploration ouverte: 15 paris, $165.05 exposés
 |---|---|---|---|---|---|---|
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $111.93 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
 | Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $113.18 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $2.32 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $1.93 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
 | Will the price of Ethereum be between $1,200 and $1,300 on December 18? | YES | $15.00 | 0.30 | $0.10 | 12-18 | exploration crypto edge +0.182 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be between $40,000 and $42,000 on December 18? | YES | $15.00 | 0.21 | $1.48 | 12-18 | exploration crypto edge +0.148 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be between $46,000 and $48,000 on December 21? | NO | $15.00 | 0.84 | $14.02 | 12-21 | exploration crypto edge +0.064 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be above $46,000 on December 22? | NO | $11.25 | 0.80 | $10.05 | 12-22 | exploration crypto edge +0.143 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be above $40,000 on December 19? | NO | $11.25 | 0.17 | $1.46 | 12-19 | exploration crypto edge +0.099 (cellule SIM prouvée, mise x2) |
-| Will the price of Ethereum be above $1,300 on December 20? | NO | $9.77 | 0.11 | $3.31 | 12-20 | exploration crypto edge +0.198 |
-| Will the price of Bitcoin be above $42,000 on December 20? | NO | $9.77 | 0.15 | $7.41 | 12-20 | exploration crypto edge +0.234 |
+| Will the price of Bitcoin be between $40,000 and $42,000 on December 18? | YES | $15.00 | 0.21 | $2.54 | 12-18 | exploration crypto edge +0.148 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be between $46,000 and $48,000 on December 21? | NO | $15.00 | 0.84 | $14.56 | 12-21 | exploration crypto edge +0.064 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be above $46,000 on December 22? | NO | $11.25 | 0.80 | $10.47 | 12-22 | exploration crypto edge +0.143 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be above $40,000 on December 19? | NO | $11.25 | 0.17 | $2.13 | 12-19 | exploration crypto edge +0.099 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be above $1,300 on December 20? | NO | $9.77 | 0.11 | $4.16 | 12-20 | exploration crypto edge +0.198 |
+| Will the price of Bitcoin be above $42,000 on December 20? | NO | $9.77 | 0.15 | $10.78 | 12-20 | exploration crypto edge +0.234 |
 | US x Iran effective ceasefire continues through December 15, 2026? | YES | $9.76 | 0.69 | $13.90 | 12-15 | exploration ml edge +0.160 |
-| Will the price of Ethereum be above $1,400 on December 19? | NO | $9.75 | 0.84 | $2.65 | 12-19 | exploration crypto edge +0.065 (cellule SIM prouvée, mise x2) |
-| Will the price of Ethereum be above $1,200 on December 22? | NO | $9.75 | 0.20 | $1.52 | 12-22 | exploration crypto edge +0.197 (cellule SIM prouvée, mise x2) |
-| Will the price of Bitcoin be above $48,000 on December 21? | NO | $9.75 | 0.91 | $10.02 | 12-21 | exploration crypto edge +0.060 (cellule SIM prouvée, mise x2) |
-| Will the price of Ethereum be between $1,400 and $1,500 on December 22? | NO | $9.75 | 0.80 | $6.87 | 12-22 | exploration crypto edge +0.061 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be above $1,400 on December 19? | NO | $9.75 | 0.84 | $3.35 | 12-19 | exploration crypto edge +0.065 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be above $1,200 on December 22? | NO | $9.75 | 0.20 | $1.76 | 12-22 | exploration crypto edge +0.197 (cellule SIM prouvée, mise x2) |
+| Will the price of Bitcoin be above $48,000 on December 21? | NO | $9.75 | 0.91 | $10.13 | 12-21 | exploration crypto edge +0.060 (cellule SIM prouvée, mise x2) |
+| Will the price of Ethereum be between $1,400 and $1,500 on December 22? | NO | $9.75 | 0.80 | $6.99 | 12-22 | exploration crypto edge +0.061 (cellule SIM prouvée, mise x2) |
 
 ## Contexte d'analyse (à coller avec le rapport dans Claude)
 
 Consigne: Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: (1) échantillons petits: ne conclus rien sur n<30 grappes; (2) les paris d'une même grappe (même sous-jacent, même jour) comptent pour un seul résultat; (3) sépare ce que les changements listés ci-dessous ont pu modifier de ce qui est antérieur; (4) traite les « Alertes automatiques » en premier; (5) ne propose aucun réglage automatique de seuil: suggestions à valider par un humain. Termine par 3 actions priorisées et ce qu'il faudra regarder dans le prochain rapport.
 
-Généré: 2026-12-18 13:04 UTC
+Généré: 2026-12-18 13:47 UTC
 
 Bot: bot3_niches_intraday | version stratégie: 2026-12-08-learn1
 
@@ -140,7 +140,7 @@ Changements livrés (dates de livraison, pas forcément de déploiement):
 - 2026-12-12 — Skill gate: mise plafonnée à la probation si skill live de la source < -15 % (n>=30, fenêtre 100); ne bloque pas, se libère seul [SKILL_GATE=0]
 
 Réglages actifs: GEMINI_MODE=blend, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'equity'}, WEATHER_BLOCK_SKILL=-0.15, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
-Dernier cycle (2026-12-18 13:04 UTC): marchés scorés 598/660, génériques 23/23, nouveaux paris principal 0 + exploration 0
+Dernier cycle (2026-12-18 13:47 UTC): marchés scorés 491/662, génériques 21/21, nouveaux paris principal 0 + exploration 0
 Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui rien; hier {'audit:APPROVE': 5, 'audit:REJECT': 8, 'postmortem:OK': 2}
 Vetos d'exploration en attente de résolution: 6
 Familles d'exploration (grappes, 45 j): explore_crypto: keep (n=28 grappes=18 ROI/grappe +69% IC95 unilat [-11%, +149%]); explore_equity: keep (n=9, grappes=9<10); explore_gemini: keep (n=10 grappes=10 ROI/grappe -3% IC95 unilat [-40%, +34%]); explore_ml: keep (n=2, grappes=2<10)
