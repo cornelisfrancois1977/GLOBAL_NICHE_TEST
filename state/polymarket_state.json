@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.99,
+   "mark": 0.988,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -299,7 +299,7 @@
    "opened": "2026-12-17",
    "p_final": 0.05890127491181418,
    "edge": 0.05609872508818581,
-   "mark": 0.18999999999999995,
+   "mark": 0.20999999999999996,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -351,7 +351,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.646,
+   "mark": 0.655,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -22310,6 +22310,38 @@
    "spread": -0.009000000000000001,
    "dl": -0.042436433991900196,
    "ev": "1575451"
+  },
+  "7876108": {
+   "ts": 1797692453.905591,
+   "p_mkt": 0.875,
+   "weather": 0.34864482823744375,
+   "weather_raw": 0.34864482823744375,
+   "weather_ml": 0.8948917463627545,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.875,
+   "x": null,
+   "wspec": {
+    "city": "moscow",
+    "icao": "UUWW",
+    "unit": "C",
+    "date": "2026-12-19",
+    "lo": 0,
+    "hi": 0,
+    "mu_c": 0.39999999999999997,
+    "lead": 0,
+    "sigma_c": 0.9818624246213776,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.93,
+   "bid": 0.82,
+   "liq": 51.978348,
+   "spread": 0.1100000000000001,
+   "dl": -0.1257547423960986,
+   "ev": "1575451"
   }
  },
  "cooldown": {
@@ -25213,6 +25245,12 @@
   {
    "date": "2026-12-19",
    "equity": 4875.64,
+   "cash": 4600.17,
+   "open": 15
+  },
+  {
+   "date": "2026-12-19",
+   "equity": 4875.78,
    "cash": 4600.17,
    "open": 15
   }
@@ -42086,7 +42124,7 @@
    }
   },
   "2026-12-19": {
-   "equity": 4875.64,
+   "equity": 4875.78,
    "skill": {
     "stat": 0.0082,
     "ml": 0.0173,
@@ -49763,11 +49801,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 436,
-  "pool": 608,
-  "gen_items": 19,
-  "gen_scored": 19,
-  "ts": "2026-12-19 14:02 UTC",
+  "scored_total": 537,
+  "pool": 612,
+  "gen_items": 21,
+  "gen_scored": 21,
+  "ts": "2026-12-19 15:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
