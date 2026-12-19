@@ -97,7 +97,7 @@
    "opened": "2026-12-14",
    "p_final": 0.620701952407125,
    "edge": 0.23429804759287498,
-   "mark": 0.0030000000000000027,
+   "mark": 0.0020000000000000018,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-16",
    "p_final": 0.06226668183216416,
    "edge": 0.14273331816783574,
-   "mark": 0.29000000000000004,
+   "mark": 0.30000000000000004,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -144,7 +144,7 @@
    "opened": "2026-12-16",
    "p_final": 0.5979555782720027,
    "edge": 0.1970444217279973,
-   "mark": 0.009000000000000008,
+   "mark": 0.008000000000000007,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -170,7 +170,7 @@
    "opened": "2026-12-16",
    "p_final": 0.035281801761316206,
    "edge": 0.05971819823868374,
-   "mark": 0.65,
+   "mark": 0.6599999999999999,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -222,7 +222,7 @@
    "opened": "2026-12-16",
    "p_final": 0.09139461848709202,
    "edge": 0.06360538151290807,
-   "mark": 0.5900000000000001,
+   "mark": 0.6,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -247,7 +247,7 @@
    "opened": "2026-12-17",
    "p_final": 0.05890127491181418,
    "edge": 0.05609872508818581,
-   "mark": 0.19999999999999996,
+   "mark": 0.18999999999999995,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -273,7 +273,7 @@
    "opened": "2026-12-17",
    "p_final": 0.0647484406995953,
    "edge": 0.0502515593004047,
-   "mark": 0.61,
+   "mark": 0.6,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -299,7 +299,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.648,
+   "mark": 0.644,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -7431,28 +7431,6 @@
    "dl": 5.832545008391694,
    "ev": "1566735"
   },
-  "7751356": {
-   "ts": 1797454854.515257,
-   "p_mkt": 0.875,
-   "stat": 0.9244073716914355,
-   "ml": 0.9287361692383012,
-   "gemini": null,
-   "final": 0.8972731419034414,
-   "x": {
-    "logit_p": 1.9459101490553132,
-    "chg_1d": 0.0,
-    "chg_7d": 0.0,
-    "std_7d": 0.0,
-    "log_days": 1.3756312229319267
-   },
-   "wspec": null,
-   "ask": 0.88,
-   "bid": 0.87,
-   "liq": 102106.87592432,
-   "spread": 0.010000000000000009,
-   "dl": 2.9575740461465387,
-   "ev": "1546194"
-  },
   "7837745": {
    "ts": 1797457152.828668,
    "p_mkt": 0.025,
@@ -13670,262 +13648,6 @@
    "dl": 0.17682717825251598,
    "ev": "1575398"
   },
-  "7875919": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": null,
-    "hi": 11,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 7203.40831,
-   "spread": -0.009000000000000001,
-   "dl": 0.17682717796277117,
-   "ev": "1575399"
-  },
-  "7875920": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 12,
-    "hi": 12,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 8991.35454,
-   "spread": -0.009000000000000001,
-   "dl": 0.17682717578830542,
-   "ev": "1575399"
-  },
-  "7875921": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 13,
-    "hi": 13,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 6793.50069,
-   "spread": -0.009000000000000001,
-   "dl": 0.17682717537162482,
-   "ev": "1575399"
-  },
-  "7875922": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 14,
-    "hi": 14,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 1460.26385,
-   "spread": -0.009000000000000001,
-   "dl": 0.17682717506808263,
-   "ev": "1575399"
-  },
-  "7875923": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.0005,
-   "weather": 0.031370543623554015,
-   "weather_raw": 0.031370543623554015,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 15,
-    "hi": 15,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 914.56196,
-   "spread": -0.009000000000000001,
-   "dl": 0.17682717476729992,
-   "ev": "1575399"
-  },
-  "7875924": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.002,
-   "weather": 0.12911836691751688,
-   "weather_raw": 0.12911836691751688,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0019999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 16,
-    "hi": 16,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.004,
-   "bid": 0.01,
-   "liq": 948.54237,
-   "spread": -0.006,
-   "dl": 0.1768271744803146,
-   "ev": "1575399"
-  },
-  "7875925": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.005,
-   "weather": 0.277123050128579,
-   "weather_raw": 0.277123050128579,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.005000000000000001,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 17,
-    "hi": 17,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.008,
-   "bid": 0.002,
-   "liq": 1090.531202,
-   "spread": 0.006,
-   "dl": 0.17682717417953192,
-   "ev": "1575399"
-  },
-  "7875929": {
-   "ts": 1797666312.474842,
-   "p_mkt": 0.0045,
-   "weather": 0.009628006013209012,
-   "weather_raw": 0.009628006013209012,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.004500000000000001,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 21,
-    "hi": null,
-    "mu_c": 17.666666666666668,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.006,
-   "bid": 0.003,
-   "liq": 1193.880261,
-   "spread": 0.003,
-   "dl": 0.17682717297364164,
-   "ev": "1575399"
-  },
   "7875977": {
    "ts": 1797666312.474842,
    "p_mkt": 0.0005,
@@ -14277,38 +13999,6 @@
    "spread": -0.008,
    "dl": 0.17682715701284232,
    "ev": "1575407"
-  },
-  "7875928": {
-   "ts": 1797670852.46273,
-   "p_mkt": 0.1125,
-   "weather": 0.058545890671207634,
-   "weather_raw": 0.058545890671207634,
-   "weather_ml": 0.09209949184122906,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.11250000000000002,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 20,
-    "hi": 20,
-    "mu_c": 17.7,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.17,
-   "bid": 0.056,
-   "liq": 346.51217,
-   "spread": 0.11400000000000002,
-   "dl": 0.12418805853084282,
-   "ev": "1575399"
   },
   "7905870": {
    "ts": 1797670852.46273,
@@ -16161,38 +15851,6 @@
    "dl": 6.249306265543456,
    "ev": "1582802"
   },
-  "7875927": {
-   "ts": 1797681651.044472,
-   "p_mkt": 0.32,
-   "weather": 0.2134451631682902,
-   "weather_raw": 0.2134451631682902,
-   "weather_ml": 0.3120413384238592,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.32,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 19,
-    "hi": 19,
-    "mu_c": 17.866666666666667,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.38,
-   "bid": 0.26,
-   "liq": 89.3869,
-   "spread": 0.12,
-   "dl": -0.0007426188555028704,
-   "ev": "1575399"
-  },
   "7875999": {
    "ts": 1797681651.044472,
    "p_mkt": 0.15,
@@ -16256,38 +15914,6 @@
    "spread": 0.039999999999999994,
    "dl": -0.0007426384615677375,
    "ev": "1575412"
-  },
-  "7875926": {
-   "ts": 1797685249.512778,
-   "p_mkt": 0.97,
-   "weather": 0.3198856210252968,
-   "weather_raw": 0.3198856210252968,
-   "weather_ml": 0.9785386579047649,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.9699999999999999,
-   "x": null,
-   "wspec": {
-    "city": "tel aviv",
-    "icao": "LLBG",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 18,
-    "hi": 18,
-    "mu_c": 17.866666666666667,
-    "lead": 0,
-    "sigma_c": 1.2063510965071342,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.99,
-   "bid": 0.95,
-   "liq": 238.6052,
-   "spread": 0.040000000000000036,
-   "dl": -0.04243639457280989,
-   "ev": "1575399"
   },
   "7876000": {
    "ts": 1797685249.512778,
@@ -16673,710 +16299,6 @@
    "dl": -0.16746652409710266,
    "ev": "1575466"
   },
-  "7876161": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": null,
-    "hi": -4,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 8212.57354,
-   "spread": -0.009000000000000001,
-   "dl": -0.2091236648377445,
-   "ev": "1575471"
-  },
-  "7876162": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": -3,
-    "hi": -3,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 8158.28324,
-   "spread": -0.009000000000000001,
-   "dl": -0.2091236651054135,
-   "ev": "1575471"
-  },
-  "7876163": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": -2,
-    "hi": -2,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 8103.2667,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912366535928514,
-   "ev": "1575471"
-  },
-  "7876164": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": -1,
-    "hi": -1,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 7724.77931,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912366559108098,
-   "ev": "1575471"
-  },
-  "7876166": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.017457574205761106,
-   "weather_raw": 0.017457574205761106,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 0,
-    "hi": 0,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 18255.0794,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912366582287684,
-   "ev": "1575471"
-  },
-  "7876167": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.14110596837882655,
-   "weather_raw": 0.14110596837882655,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 1,
-    "hi": 1,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 18094.488680819,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912366606571056,
-   "ev": "1575471"
-  },
-  "7876168": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.3798332349734052,
-   "weather_raw": 0.3798332349734052,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 2,
-    "hi": 2,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 6679.71741,
-   "spread": -0.009000000000000001,
-   "dl": -0.2091236663085443,
-   "ev": "1575471"
-  },
-  "7876169": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.9965,
-   "weather": 0.34461432895268373,
-   "weather_raw": 0.34461432895268373,
-   "weather_ml": 0.995,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.9965,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 3,
-    "hi": 3,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.999,
-   "bid": 0.994,
-   "liq": 1035.47388,
-   "spread": 0.0050000000000000044,
-   "dl": -0.20912366652654277,
-   "ev": "1575471"
-  },
-  "7876170": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.1052474808997762,
-   "weather_raw": 0.1052474808997762,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 4,
-    "hi": 4,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 1017.236407,
-   "spread": -0.009000000000000001,
-   "dl": -0.2091236667583386,
-   "ev": "1575471"
-  },
-  "7876172": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.01067098370674835,
-   "weather_raw": 0.01067098370674835,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 5,
-    "hi": 5,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 1634.82942,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912366700117235,
-   "ev": "1575471"
-  },
-  "7876173": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "helsinki",
-    "icao": "EFHK",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 6,
-    "hi": null,
-    "mu_c": 2.3000000000000003,
-    "lead": 0,
-    "sigma_c": 0.9127216383227145,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 2595.14385,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912366723296819,
-   "ev": "1575471"
-  },
-  "7876220": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": null,
-    "hi": 22,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 7153.65331,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367018560568,
-   "ev": "1575489"
-  },
-  "7876222": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 23,
-    "hi": 23,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 16961.03533,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367043947733,
-   "ev": "1575489"
-  },
-  "7876224": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 24,
-    "hi": 24,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 16763.5545,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367068231105,
-   "ev": "1575489"
-  },
-  "7876226": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 25,
-    "hi": 25,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 16034.50054,
-   "spread": -0.009000000000000001,
-   "dl": -0.2091236709251448,
-   "ev": "1575489"
-  },
-  "7876228": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 26,
-    "hi": 26,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 16228.17991,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367116797853,
-   "ev": "1575489"
-  },
-  "7876231": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.00686668691374881,
-   "weather_raw": 0.00686668691374881,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 27,
-    "hi": 27,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 13564.22394,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367141081228,
-   "ev": "1575489"
-  },
-  "7876233": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.9975,
-   "weather": 0.0742848244860736,
-   "weather_raw": 0.0742848244860736,
-   "weather_ml": 0.995,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.9975,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 28,
-    "hi": 28,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.999,
-   "bid": 0.996,
-   "liq": 1123.46816,
-   "spread": 0.0030000000000000027,
-   "dl": -0.20912367164260812,
-   "ev": "1575489"
-  },
-  "7876235": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.002,
-   "weather": 0.2858743621649604,
-   "weather_raw": 0.2858743621649604,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0019999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 29,
-    "hi": 29,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.004,
-   "bid": 0.01,
-   "liq": 856.71005,
-   "spread": -0.006,
-   "dl": -0.20912367189923922,
-   "ev": "1575489"
-  },
-  "7876238": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.3962431833322315,
-   "weather_raw": 0.3962431833322315,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 30,
-    "hi": 30,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 577.90666,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367214207295,
-   "ev": "1575489"
-  },
-  "7876239": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.1985008941075428,
-   "weather_raw": 0.1985008941075428,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 31,
-    "hi": 31,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 475.09628,
-   "spread": -0.009000000000000001,
-   "dl": -0.2091236723738688,
-   "ev": "1575489"
-  },
-  "7876241": {
-   "ts": 1797699652.046613,
-   "p_mkt": 0.0005,
-   "weather": 0.038005434780800984,
-   "weather_raw": 0.038005434780800984,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "cape town",
-    "icao": "FACT",
-    "unit": "C",
-    "date": "2026-12-19",
-    "lo": 32,
-    "hi": null,
-    "mu_c": 29.7,
-    "lead": 0,
-    "sigma_c": 0.9463152852726331,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 1905.600430495,
-   "spread": -0.009000000000000001,
-   "dl": -0.20912367260290518,
-   "ev": "1575489"
-  },
   "2749439": {
    "ts": 1797710452.368312,
    "p_mkt": 0.0575,
@@ -17592,6 +16514,550 @@
    "spread": -0.009000000000000001,
    "dl": -0.41713155258033013,
    "ev": "1575817"
+  },
+  "7877447": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "miami",
+    "icao": "KMIA",
+    "unit": "F",
+    "date": "2026-12-19",
+    "lo": null,
+    "hi": 63,
+    "mu_c": 22.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.0412409855355231,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 3770.08281,
+   "spread": -0.009000000000000001,
+   "dl": -0.4590291378233168,
+   "ev": "1575818"
+  },
+  "7877457": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "miami",
+    "icao": "KMIA",
+    "unit": "F",
+    "date": "2026-12-19",
+    "lo": 82,
+    "hi": null,
+    "mu_c": 22.03333333333333,
+    "lead": 0,
+    "sigma_c": 1.0412409855355231,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2586.87378,
+   "spread": -0.009000000000000001,
+   "dl": -0.45902914004745304,
+   "ev": "1575818"
+  },
+  "7877469": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-19",
+    "lo": null,
+    "hi": 51,
+    "mu_c": 18.333333333333332,
+    "lead": 0,
+    "sigma_c": 1.0150620549122302,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2629.52714,
+   "spread": -0.009000000000000001,
+   "dl": -0.45902914280140844,
+   "ev": "1575820"
+  },
+  "7877479": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0035,
+   "weather": 0.019193425104760298,
+   "weather_raw": 0.019193425104760298,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0035000000000000005,
+   "x": null,
+   "wspec": {
+    "city": "austin",
+    "icao": "KAUS",
+    "unit": "F",
+    "date": "2026-12-19",
+    "lo": 70,
+    "hi": null,
+    "mu_c": 18.333333333333332,
+    "lead": 0,
+    "sigma_c": 1.0150620549122302,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.007,
+   "bid": 0.01,
+   "liq": 667.15888,
+   "spread": -0.003,
+   "dl": -0.45902914502278525,
+   "ev": "1575820"
+  },
+  "7877480": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-19",
+    "lo": null,
+    "hi": 51,
+    "mu_c": 17.133333333333336,
+    "lead": 0,
+    "sigma_c": 1.073444574300057,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 5723.10078,
+   "spread": -0.009000000000000001,
+   "dl": -0.45902914526561894,
+   "ev": "1575821"
+  },
+  "7877490": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0025,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.002499999999999999,
+   "x": null,
+   "wspec": {
+    "city": "houston",
+    "icao": "KHOU",
+    "unit": "F",
+    "date": "2026-12-19",
+    "lo": 70,
+    "hi": null,
+    "mu_c": 17.133333333333336,
+    "lead": 0,
+    "sigma_c": 1.073444574300057,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.005,
+   "bid": 0.01,
+   "liq": 1770.56939,
+   "spread": -0.005,
+   "dl": -0.45902914747595785,
+   "ev": "1575821"
+  },
+  "7895868": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": null,
+    "hi": 14,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2301.65758,
+   "spread": -0.009000000000000001,
+   "dl": 0.540970852267411,
+   "ev": "1580744"
+  },
+  "7895870": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.0059651396421347425,
+   "weather_raw": 0.0059651396421347425,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 15,
+    "hi": 15,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2510.47177,
+   "spread": -0.009000000000000001,
+   "dl": 0.5409708520494125,
+   "ev": "1580744"
+  },
+  "7895871": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.001,
+   "weather": 0.0524653687084638,
+   "weather_raw": 0.0524653687084638,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.002,
+   "bid": 0.01,
+   "liq": 2487.04289,
+   "spread": -0.008,
+   "dl": 0.5409708518286546,
+   "ev": "1580744"
+  },
+  "7895872": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.993,
+   "weather": 0.2041868725107669,
+   "weather_raw": 0.2041868725107669,
+   "weather_ml": 0.995,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.993,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 17,
+    "hi": 17,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.996,
+   "bid": 0.99,
+   "liq": 2008.31099,
+   "spread": 0.006000000000000005,
+   "dl": 0.540970851621694,
+   "ev": "1580744"
+  },
+  "7895873": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.007,
+   "weather": 0.35375168188517675,
+   "weather_raw": 0.35375168188517675,
+   "weather_ml": 0.005033769233380199,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.006999999999999998,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 18,
+    "hi": 18,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.01,
+   "bid": 0.004,
+   "liq": 3435.63207,
+   "spread": 0.006,
+   "dl": 0.540970851400936,
+   "ev": "1580744"
+  },
+  "7895874": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0035,
+   "weather": 0.2735796049197432,
+   "weather_raw": 0.2735796049197432,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0035000000000000005,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 19,
+    "hi": 19,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.006,
+   "bid": 0.001,
+   "liq": 3383.14793,
+   "spread": 0.005,
+   "dl": 0.540970851191216,
+   "ev": "1580744"
+  },
+  "7895875": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.09432168144644582,
+   "weather_raw": 0.09432168144644582,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 20,
+    "hi": 20,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2105.16164,
+   "spread": -0.009000000000000001,
+   "dl": 0.5409708509732176,
+   "ev": "1580744"
+  },
+  "7895877": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.014424915327627574,
+   "weather_raw": 0.014424915327627574,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 21,
+    "hi": 21,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2025.06212,
+   "spread": -0.009000000000000001,
+   "dl": 0.5409708507524597,
+   "ev": "1580744"
+  },
+  "7895878": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 22,
+    "hi": 22,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2341.84982,
+   "spread": -0.009000000000000001,
+   "dl": 0.5409708505427396,
+   "ev": "1580744"
+  },
+  "7895879": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 23,
+    "hi": 23,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 2875.66874,
+   "spread": -0.009000000000000001,
+   "dl": 0.540970850335779,
+   "ev": "1580744"
+  },
+  "7895880": {
+   "ts": 1797721248.402105,
+   "p_mkt": 0.0005,
+   "weather": 0.005,
+   "weather_raw": 0.005,
+   "weather_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0009999999999999996,
+   "x": null,
+   "wspec": {
+    "city": "taipei",
+    "icao": "RCSS",
+    "unit": "C",
+    "date": "2026-12-20",
+    "lo": 24,
+    "hi": null,
+    "mu_c": 17.466666666666665,
+    "lead": 0,
+    "sigma_c": 1.0739762749067132,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.001,
+   "bid": 0.01,
+   "liq": 3021.53372,
+   "spread": -0.009000000000000001,
+   "dl": 0.5409708501260589,
+   "ev": "1580744"
   }
  },
  "cooldown": {
@@ -20551,6 +20017,12 @@
    "equity": 4875.18,
    "cash": 4600.17,
    "open": 13
+  },
+  {
+   "date": "2026-12-19",
+   "equity": 4875.23,
+   "cash": 4600.17,
+   "open": 13
   }
  ],
  "eval": {
@@ -21054,6 +20526,10 @@
    [
     0.024682,
     0.046225
+   ],
+   [
+    0.005714,
+    0.015625
    ]
   ],
   "ml": [
@@ -21556,6 +21032,10 @@
    [
     0.020996,
     0.046225
+   ],
+   [
+    0.005079,
+    0.015625
    ]
   ],
   "gemini": [
@@ -21917,142 +21397,6 @@
    ]
   ],
   "final": [
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    0.1225,
-    0.1225
-   ],
-   [
-    9e-06,
-    9e-06
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    0.1024,
-    0.1024
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    0.099225,
-    0.099225
-   ],
-   [
-    0.00042,
-    0.00042
-   ],
-   [
-    8.1e-05,
-    8.1e-05
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1.2e-05,
-    1.2e-05
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    4.9e-05,
-    4.9e-05
-   ],
-   [
-    3.6e-05,
-    3.6e-05
-   ],
-   [
-    0.429025,
-    0.429025
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    0.906304,
-    0.906304
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    2e-06,
-    2e-06
-   ],
-   [
-    0.0484,
-    0.0484
-   ],
-   [
-    0.0784,
-    0.0784
-   ],
-   [
-    6e-06,
-    6e-06
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    0.0169,
-    0.0169
-   ],
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    0.002025,
-    0.002025
-   ],
-   [
-    0.017556,
-    0.017556
-   ],
-   [
-    2e-06,
-    2e-06
-   ],
-   [
-    0.275625,
-    0.275625
-   ],
    [
     0.0484,
     0.0484
@@ -23916,174 +23260,145 @@
    [
     4e-06,
     4e-06
+   ],
+   [
+    1.2e-05,
+    1.2e-05
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    4e-06,
+    4e-06
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    6e-06,
+    6e-06
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    0.012656,
+    0.012656
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    0.0009,
+    0.0009
+   ],
+   [
+    0.1024,
+    0.1024
+   ],
+   [
+    0.010553,
+    0.015625
+   ],
+   [
+    4e-06,
+    4e-06
+   ],
+   [
+    2e-05,
+    2e-05
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
    ]
   ],
   "weather": [
-   [
-    2.5e-05,
-    1e-06,
-    0
-   ],
-   [
-    0.006656,
-    0.011025,
-    0
-   ],
-   [
-    0.000303,
-    0.000156,
-    0
-   ],
-   [
-    3.8e-05,
-    0.0,
-    0
-   ],
-   [
-    2.5e-05,
-    6e-06,
-    0
-   ],
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    2.5e-05,
-    6e-06,
-    0
-   ],
-   [
-    0.106079,
-    0.156025,
-    0
-   ],
-   [
-    2.5e-05,
-    2e-05,
-    0
-   ],
-   [
-    0.008135,
-    0.000289,
-    0
-   ],
-   [
-    2.5e-05,
-    0.000156,
-    0
-   ],
-   [
-    0.497728,
-    0.0009,
-    0
-   ],
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    0.003638,
-    9e-06,
-    0
-   ],
-   [
-    0.073685,
-    0.001681,
-    0
-   ],
-   [
-    0.005246,
-    0.0,
-    0
-   ],
-   [
-    5.2e-05,
-    0.0,
-    0
-   ],
-   [
-    0.004168,
-    0.0,
-    0
-   ],
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    0.056354,
-    0.0049,
-    0
-   ],
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    2.5e-05,
-    2e-06,
-    0
-   ],
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    0.596597,
-    0.403225,
-    0
-   ],
-   [
-    0.001637,
-    0.003025,
-    0
-   ],
-   [
-    0.057265,
-    0.0225,
-    0
-   ],
-   [
-    0.060305,
-    0.0,
-    0
-   ],
-   [
-    0.001255,
-    0.0,
-    0
-   ],
-   [
-    0.038592,
-    0.000324,
-    0
-   ],
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    0.037469,
-    0.0,
-    0
-   ],
-   [
-    2.5e-05,
-    1e-06,
-    0
-   ],
-   [
-    0.503283,
-    9e-06,
-    0
-   ],
    [
     0.00642,
     1.2e-05,
@@ -26417,6 +25732,171 @@
    [
     2.5e-05,
     4e-06,
+    0
+   ],
+   [
+    0.42953,
+    1.2e-05,
+    0
+   ],
+   [
+    0.000984,
+    0.0,
+    0
+   ],
+   [
+    0.076797,
+    2.5e-05,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.081724,
+    4e-06,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.144273,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.000305,
+    0.0,
+    0
+   ],
+   [
+    0.157009,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.856949,
+    6e-06,
+    0
+   ],
+   [
+    0.019911,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.000114,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.003428,
+    0.012656,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.039403,
+    0.0,
+    0
+   ],
+   [
+    0.001444,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    0.462556,
+    0.0009,
+    0
+   ],
+   [
+    0.045559,
+    0.1024,
+    0
+   ],
+   [
+    0.016672,
+    4e-06,
+    0
+   ],
+   [
+    9.3e-05,
+    2e-05,
+    0
+   ],
+   [
+    0.011077,
+    0.0,
+    0
+   ],
+   [
+    4.7e-05,
+    0.0,
     0
    ]
   ],
@@ -30882,138 +30362,6 @@
   ],
   "weather_raw": [
    [
-    2.5e-05,
-    1e-06
-   ],
-   [
-    0.006656,
-    0.011025
-   ],
-   [
-    0.000303,
-    0.000156
-   ],
-   [
-    3.8e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    6e-06
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    6e-06
-   ],
-   [
-    0.106079,
-    0.156025
-   ],
-   [
-    2.5e-05,
-    2e-05
-   ],
-   [
-    0.008135,
-    0.000289
-   ],
-   [
-    2.5e-05,
-    0.000156
-   ],
-   [
-    0.497728,
-    0.0009
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.003638,
-    9e-06
-   ],
-   [
-    0.073685,
-    0.001681
-   ],
-   [
-    0.005246,
-    0.0
-   ],
-   [
-    5.2e-05,
-    0.0
-   ],
-   [
-    0.004168,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.056354,
-    0.0049
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2e-06
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.596597,
-    0.403225
-   ],
-   [
-    0.001637,
-    0.003025
-   ],
-   [
-    0.057265,
-    0.0225
-   ],
-   [
-    0.060305,
-    0.0
-   ],
-   [
-    0.001255,
-    0.0
-   ],
-   [
-    0.038592,
-    0.000324
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.037469,
-    0.0
-   ],
-   [
-    2.5e-05,
-    1e-06
-   ],
-   [
-    0.503283,
-    9e-06
-   ],
-   [
     0.00642,
     1.2e-05
    ],
@@ -32880,20 +32228,34 @@
    [
     2.5e-05,
     4e-06
-   ]
-  ],
-  "weather_ml": [
+   ],
+   [
+    0.42953,
+    1.2e-05
+   ],
+   [
+    0.000984,
+    0.0
+   ],
+   [
+    0.076797,
+    2.5e-05
+   ],
    [
     2.5e-05,
-    1e-06
+    0.0
    ],
    [
-    0.007533,
-    0.011025
+    0.081724,
+    4e-06
    ],
    [
-    6.5e-05,
-    0.000156
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.144273,
+    0.0
    ],
    [
     2.5e-05,
@@ -32901,7 +32263,19 @@
    ],
    [
     2.5e-05,
-    6e-06
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.000305,
+    0.0
+   ],
+   [
+    0.157009,
+    0.0
    ],
    [
     2.5e-05,
@@ -32909,112 +32283,86 @@
    ],
    [
     2.5e-05,
+    0.0
+   ],
+   [
+    0.856949,
     6e-06
    ],
    [
-    0.157143,
-    0.156025
+    0.019911,
+    0.0
    ],
    [
     2.5e-05,
-    2e-05
+    0.0
    ],
    [
-    0.000152,
-    0.000289
+    2.5e-05,
+    0.0
    ],
    [
-    5.4e-05,
-    0.000156
+    2.5e-05,
+    0.0
    ],
    [
-    0.00052,
+    0.000114,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.003428,
+    0.012656
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.039403,
+    0.0
+   ],
+   [
+    0.001444,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.462556,
     0.0009
    ],
    [
-    2.5e-05,
+    0.045559,
+    0.1024
+   ],
+   [
+    0.016672,
+    4e-06
+   ],
+   [
+    9.3e-05,
+    2e-05
+   ],
+   [
+    0.011077,
     0.0
    ],
    [
-    2.5e-05,
-    9e-06
-   ],
-   [
-    0.001155,
-    0.001681
-   ],
-   [
-    2.5e-05,
+    4.7e-05,
     0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.00357,
-    0.0049
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2e-06
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.410838,
-    0.403225
-   ],
-   [
-    0.001625,
-    0.003025
-   ],
-   [
-    0.018794,
-    0.0225
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.000202,
-    0.000324
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    1e-06
-   ],
-   [
-    2.5e-05,
-    9e-06
-   ],
+   ]
+  ],
+  "weather_ml": [
    [
     2.5e-05,
     1.2e-05
@@ -34882,6 +34230,138 @@
    [
     2.5e-05,
     4e-06
+   ],
+   [
+    2.5e-05,
+    1.2e-05
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    4e-06
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    6e-06
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.008482,
+    0.012656
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.000461,
+    0.0009
+   ],
+   [
+    0.09737,
+    0.1024
+   ],
+   [
+    2.5e-05,
+    4e-06
+   ],
+   [
+    2.5e-05,
+    2e-05
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
    ]
   ]
  },
@@ -35603,13 +35083,13 @@
  },
  "model_info": {
   "skill": {
-   "platt": -0.0044,
-   "logit": 0.0031,
-   "hgb": -0.0927
+   "platt": -0.0026,
+   "logit": 0.0086,
+   "hgb": -0.0765
   },
   "ml": "logit",
-  "n_rows": 768,
-  "n_markets": 375,
+  "n_rows": 769,
+  "n_markets": 376,
   "date": "2026-12-19"
  },
  "journal": [
@@ -37782,23 +37262,23 @@
    }
   },
   "2026-12-19": {
-   "equity": 4875.18,
+   "equity": 4875.23,
    "skill": {
-    "stat": 0.0097,
-    "ml": 0.019,
-    "weather": -3.6198,
+    "stat": 0.0104,
+    "ml": 0.0197,
+    "weather": -4.0116,
     "crypto": -0.0116,
     "equity": -0.5717,
     "gemini": -0.6552,
     "groq": null,
     "openrouter": null,
-    "final": 0.0003,
+    "final": 0.0011,
     "niche_baserate": null,
     "niche_econ": null
    },
    "n": {
-    "stat": 125,
-    "ml": 125,
+    "stat": 126,
+    "ml": 126,
     "weather": 500,
     "crypto": 500,
     "equity": 85,
@@ -37811,7 +37291,7 @@
    },
    "w": {
     "stat": 0.0,
-    "ml": 0.033,
+    "ml": 0.094,
     "gemini": 0.0,
     "weather": 0.0,
     "crypto": 0.0,
@@ -37823,13 +37303,13 @@
  },
  "fam_ml": {
   "weather": {
-   "n": 6791,
+   "n": 6824,
    "n_dates": 12,
    "active": false,
    "reason": "ML pas meilleur que brut + prix hors \u00e9chantillon",
-   "b_raw": 0.0463,
-   "b_ml": 0.0155,
-   "b_mkt": 0.0136
+   "b_raw": 0.0464,
+   "b_ml": 0.0154,
+   "b_mkt": 0.0135
   },
   "crypto": {
    "n": 1232,
@@ -37852,7 +37332,7 @@
  },
  "last_email_ts": 1797710569.827157,
  "last_email_date": "2026-12-19",
- "weather_events": 420,
+ "weather_events": 423,
  "weather_cal": {
   "RJTT": [
    [
@@ -38326,6 +37806,11 @@
     0.033,
     1.2,
     0
+   ],
+   [
+    0.7,
+    1.2,
+    0
    ]
   ],
   "KMIA": [
@@ -38623,6 +38108,11 @@
     0.733,
     1.2,
     0
+   ],
+   [
+    0.133,
+    1.2,
+    0
    ]
   ],
   "KORD": [
@@ -38757,6 +38247,11 @@
    ],
    [
     0.867,
+    1.2,
+    0
+   ],
+   [
+    -1.7,
     1.2,
     0
    ]
@@ -39856,28 +39351,28 @@
  ],
  "sim": {
   "weather|0.02": {
-   "n": 114,
-   "w": 37,
-   "pnl": -34.03561073664524,
-   "sq": 277.4096498640083
+   "n": 115,
+   "w": 38,
+   "pnl": -33.69332885745061,
+   "sq": 277.52680674883334
   },
   "weather_L0|0.02": {
-   "n": 114,
-   "w": 37,
-   "pnl": -34.03561073664524,
-   "sq": 277.4096498640083
+   "n": 115,
+   "w": 38,
+   "pnl": -33.69332885745061,
+   "sq": 277.52680674883334
   },
   "weather|0.03": {
-   "n": 106,
-   "w": 33,
-   "pnl": -30.490401290335527,
-   "sq": 273.3410884151547
+   "n": 107,
+   "w": 34,
+   "pnl": -30.148119411140897,
+   "sq": 273.4582452999797
   },
   "weather_L0|0.03": {
-   "n": 106,
-   "w": 33,
-   "pnl": -30.490401290335527,
-   "sq": 273.3410884151547
+   "n": 107,
+   "w": 34,
+   "pnl": -30.148119411140897,
+   "sq": 273.4582452999797
   },
   "weather_intraday|0.02": {
    "n": 20,
@@ -39994,10 +39489,10 @@
    "sq": 2.111111111111111
   },
   "ml|0.02": {
-   "n": 59,
-   "w": 42,
-   "pnl": 1.5618971507223414,
-   "sq": 41.57174776884663
+   "n": 60,
+   "w": 43,
+   "pnl": 1.6918406535472001,
+   "sq": 41.58863308277302
   },
   "gemini|0.02": {
    "n": 55,
@@ -40012,10 +39507,10 @@
    "sq": 107.76303719908064
   },
   "ml|0.03": {
-   "n": 45,
-   "w": 30,
-   "pnl": 1.1513171054902245,
-   "sq": 37.59979784890317
+   "n": 46,
+   "w": 31,
+   "pnl": 1.2812606083150833,
+   "sq": 37.61668316282957
   },
   "gemini|0.05": {
    "n": 47,
@@ -40036,10 +39531,10 @@
    "sq": 96.78761156687446
   },
   "stat|0.02": {
-   "n": 48,
-   "w": 42,
-   "pnl": 3.3356265139769112,
-   "sq": 9.652580787752155
+   "n": 49,
+   "w": 43,
+   "pnl": 3.4655700168017702,
+   "sq": 9.66946610167855
   },
   "crypto|0.02": {
    "n": 114,
@@ -40114,10 +39609,10 @@
    "sq": 13.2515639163215
   },
   "stat|0.03": {
-   "n": 15,
-   "w": 12,
-   "pnl": 0.9049575107763781,
-   "sq": 4.700796140433868
+   "n": 16,
+   "w": 13,
+   "pnl": 1.0349010136012369,
+   "sq": 4.717681454360262
   },
   "ml|0.25": {
    "n": 1,
@@ -40228,7 +39723,8 @@
     6,
     -100,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -40258,7 +39754,8 @@
     0,
     0,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "ml|e<.05": {
@@ -40288,7 +39785,8 @@
     15,
     12,
     6,
-    -100
+    -100,
+    13
    ],
    "e": [
     0,
@@ -40316,7 +39814,8 @@
     0,
     245443,
     0,
-    0
+    0,
+    100672
    ]
   },
   "ml|NO&px>.70": {
@@ -40582,7 +40081,8 @@
     -100,
     44,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -40610,7 +40110,8 @@
     0,
     316107,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "ml|px.15-.30": {
@@ -40696,7 +40197,8 @@
     -100,
     18,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -40720,7 +40222,8 @@
     0,
     21625,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "stat|e<.05": {
@@ -40751,7 +40254,8 @@
     18,
     44,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -40780,7 +40284,8 @@
     21625,
     316107,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "stat|NO&px>.70": {
@@ -41393,7 +40898,8 @@
     12,
     -100,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -41406,7 +40912,8 @@
     245443,
     0,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "gemini|px<.15": {
@@ -41494,7 +41001,8 @@
     -100,
     44,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -41514,7 +41022,8 @@
     0,
     316107,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "stat|YES&px>.70": {
@@ -41530,7 +41039,8 @@
     -100,
     -100,
     17,
-    26
+    26,
+    13
    ],
    "e": [
     0,
@@ -41544,7 +41054,8 @@
     508423,
     0,
     0,
-    830364
+    830364,
+    100672
    ]
   },
   "crypto|NO": {
@@ -41820,7 +41331,8 @@
     87,
     12,
     44,
-    26
+    26,
+    13
    ],
    "e": [
     942920,
@@ -41842,7 +41354,8 @@
     698753,
     245443,
     316107,
-    830364
+    830364,
+    100672
    ]
   },
   "ml|spr<.03": {
@@ -41863,7 +41376,8 @@
     77,
     87,
     44,
-    26
+    26,
+    13
    ],
    "e": [
     942920,
@@ -41882,7 +41396,8 @@
     490325,
     698753,
     316107,
-    830364
+    830364,
+    100672
    ]
   },
   "ml|dl<30j": {
@@ -42051,7 +41566,8 @@
     -100,
     18,
     44,
-    26
+    26,
+    13
    ],
    "e": [
     942920,
@@ -42072,7 +41588,8 @@
     508423,
     21625,
     316107,
-    830364
+    830364,
+    100672
    ]
   },
   "stat|spr<.03": {
@@ -42092,7 +41609,8 @@
     -100,
     18,
     44,
-    26
+    26,
+    13
    ],
    "e": [
     942920,
@@ -42110,7 +41628,8 @@
     508423,
     21625,
     316107,
-    830364
+    830364,
+    100672
    ]
   },
   "stat|dl<30j": {
@@ -42151,7 +41670,8 @@
     63,
     13,
     12,
-    26
+    26,
+    13
    ],
    "e": [
     853364,
@@ -42162,7 +41682,8 @@
     714955,
     564356,
     245443,
-    830364
+    830364,
+    100672
    ]
   },
   "ml|YES&px.30-.50": {
@@ -42391,7 +41912,8 @@
     13,
     18,
     12,
-    26
+    26,
+    13
    ],
    "e": [
     802918,
@@ -42400,7 +41922,8 @@
     564356,
     200367,
     245443,
-    830364
+    830364,
+    100672
    ]
   },
   "ml|dl<7j": {
@@ -43301,7 +42824,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -43352,7 +42876,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather|px<.15": {
@@ -43508,7 +43033,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -43554,7 +43080,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather|spr>=.06": {
@@ -43592,7 +43119,8 @@
     120,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -43628,7 +43156,8 @@
     673011,
     327432,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather|dl<1j": {
@@ -43682,7 +43211,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -43734,7 +43264,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather|L0": {
@@ -43788,7 +43319,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -43840,7 +43372,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather|NO&px<.15": {
@@ -43919,7 +43452,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -43970,7 +43504,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather_L0|px<.15": {
@@ -44126,7 +43661,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -44172,7 +43708,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather_L0|spr>=.06": {
@@ -44210,7 +43747,8 @@
     120,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -44246,7 +43784,8 @@
     673011,
     327432,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather_L0|dl<1j": {
@@ -44300,7 +43839,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -44352,7 +43892,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather_L0|L0": {
@@ -44406,7 +43947,8 @@
     -100,
     -100,
     17,
-    -100
+    -100,
+    34
    ],
    "e": [
     901409,
@@ -44458,7 +44000,8 @@
     776329,
     952631,
     913121,
-    475914
+    475914,
+    667251
    ]
   },
   "weather_L0|NO&px<.15": {
@@ -45161,7 +44704,8 @@
     24,
     18,
     -100,
-    17
+    17,
+    34
    ],
    "e": [
     707070,
@@ -45176,7 +44720,8 @@
     544941,
     327432,
     776329,
-    913121
+    913121,
+    667251
    ]
   },
   "weather|e<.05": {
@@ -45194,7 +44739,8 @@
     -100,
     18,
     -100,
-    6
+    6,
+    34
    ],
    "e": [
     707070,
@@ -45210,7 +44756,8 @@
     156882,
     327432,
     776329,
-    913121
+    913121,
+    667251
    ]
   },
   "weather|NO&px>.70": {
@@ -45227,7 +44774,8 @@
     24,
     18,
     -100,
-    17
+    17,
+    34
    ],
    "e": [
     707070,
@@ -45242,7 +44790,8 @@
     544941,
     327432,
     776329,
-    913121
+    913121,
+    667251
    ]
   },
   "weather_L0|px>.70": {
@@ -45259,7 +44808,8 @@
     24,
     18,
     -100,
-    17
+    17,
+    34
    ],
    "e": [
     707070,
@@ -45274,7 +44824,8 @@
     544941,
     327432,
     776329,
-    913121
+    913121,
+    667251
    ]
   },
   "weather_L0|e<.05": {
@@ -45292,7 +44843,8 @@
     -100,
     18,
     -100,
-    6
+    6,
+    34
    ],
    "e": [
     707070,
@@ -45308,7 +44860,8 @@
     156882,
     327432,
     776329,
-    913121
+    913121,
+    667251
    ]
   },
   "weather_L0|NO&px>.70": {
@@ -45325,7 +44878,8 @@
     24,
     18,
     -100,
-    17
+    17,
+    34
    ],
    "e": [
     707070,
@@ -45340,7 +44894,8 @@
     544941,
     327432,
     776329,
-    913121
+    913121,
+    667251
    ]
   },
   "weather|e.05-.08": {
@@ -45853,11 +45408,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 367,
-  "pool": 465,
+  "scored_total": 318,
+  "pool": 451,
   "gen_items": 18,
   "gen_scored": 18,
-  "ts": "2026-12-19 22:00 UTC",
+  "ts": "2026-12-19 23:02 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -46889,171 +46444,6 @@
   ],
   "weather": [
    [
-    0.165537,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.000952,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.007584,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.00016,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.067376,
-    2.5e-05,
-    4.2e-05
-   ],
-   [
-    0.000282,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.059435,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.946328,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.000309,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.092149,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.011914,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.04444,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.006657,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.002943,
-    2.5e-05,
-    2e-05
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.375251,
-    4.7e-05,
-    0.00011
-   ],
-   [
-    3.7e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.098786,
-    2.5e-05,
-    1.6e-05
-   ],
-   [
-    2.5e-05,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.003984,
-    2.5e-05,
-    0.0
-   ],
-   [
     0.000253,
     2.5e-05,
     0.0
@@ -47887,6 +47277,171 @@
     2.5e-05,
     2.5e-05,
     4e-06
+   ],
+   [
+    0.42953,
+    2.5e-05,
+    1.2e-05
+   ],
+   [
+    0.000984,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.076797,
+    2.5e-05,
+    2.5e-05
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.081724,
+    2.5e-05,
+    4e-06
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.144273,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.000305,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.157009,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.856949,
+    2.5e-05,
+    6e-06
+   ],
+   [
+    0.019911,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.000114,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.003428,
+    0.008482,
+    0.012656
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.039403,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.001444,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    0.462556,
+    0.000461,
+    0.0009
+   ],
+   [
+    0.045559,
+    0.09737,
+    0.1024
+   ],
+   [
+    0.016672,
+    2.5e-05,
+    4e-06
+   ],
+   [
+    9.3e-05,
+    2.5e-05,
+    2e-05
+   ],
+   [
+    0.011077,
+    2.5e-05,
+    0.0
+   ],
+   [
+    4.7e-05,
+    2.5e-05,
+    0.0
    ]
   ]
  },
