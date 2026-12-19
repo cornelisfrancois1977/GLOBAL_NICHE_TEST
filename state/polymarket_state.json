@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.92,
+   "mark": 0.93,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -144,7 +144,7 @@
    "opened": "2026-12-16",
    "p_final": 0.06226668183216416,
    "edge": 0.14273331816783574,
-   "mark": 0.33999999999999997,
+   "mark": 0.35,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -170,7 +170,7 @@
    "opened": "2026-12-16",
    "p_final": 0.7315961307434865,
    "edge": 0.09940386925651346,
-   "mark": 0.0010000000000000009,
+   "mark": 0.0020000000000000018,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -248,7 +248,7 @@
    "opened": "2026-12-16",
    "p_final": 0.1437049094310618,
    "edge": 0.061295090568938115,
-   "mark": 0.78,
+   "mark": 0.76,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -351,7 +351,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.64,
+   "mark": 0.652,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -21524,6 +21524,12 @@
    "equity": 4876.91,
    "cash": 4600.17,
    "open": 15
+  },
+  {
+   "date": "2026-12-19",
+   "equity": 4878.24,
+   "cash": 4600.17,
+   "open": 15
   }
  ],
  "eval": {
@@ -38383,7 +38389,7 @@
    }
   },
   "2026-12-19": {
-   "equity": 4876.91,
+   "equity": 4878.24,
    "skill": {
     "stat": 0.0073,
     "ml": 0.0161,
@@ -45969,11 +45975,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 436,
-  "pool": 511,
-  "gen_items": 23,
-  "gen_scored": 23,
-  "ts": "2026-12-19 04:02 UTC",
+  "scored_total": 367,
+  "pool": 508,
+  "gen_items": 22,
+  "gen_scored": 22,
+  "ts": "2026-12-19 05:02 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
