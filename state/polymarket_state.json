@@ -118,7 +118,7 @@
    "opened": "2026-12-16",
    "p_final": 0.06226668183216416,
    "edge": 0.14273331816783574,
-   "mark": 0.32999999999999996,
+   "mark": 0.31999999999999995,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -144,7 +144,7 @@
    "opened": "2026-12-16",
    "p_final": 0.5979555782720027,
    "edge": 0.1970444217279973,
-   "mark": 0.008000000000000007,
+   "mark": 0.009000000000000008,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -170,7 +170,7 @@
    "opened": "2026-12-16",
    "p_final": 0.035281801761316206,
    "edge": 0.05971819823868374,
-   "mark": 0.71,
+   "mark": 0.69,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -196,7 +196,7 @@
    "opened": "2026-12-16",
    "p_final": 0.1437049094310618,
    "edge": 0.061295090568938115,
-   "mark": 0.8,
+   "mark": 0.81,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -247,7 +247,7 @@
    "opened": "2026-12-17",
    "p_final": 0.05890127491181418,
    "edge": 0.05609872508818581,
-   "mark": 0.18000000000000005,
+   "mark": 0.18999999999999995,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -299,7 +299,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.647,
+   "mark": 0.649,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -18937,6 +18937,12 @@
    "equity": 4875.56,
    "cash": 4600.17,
    "open": 13
+  },
+  {
+   "date": "2026-12-20",
+   "equity": 4875.5,
+   "cash": 4600.17,
+   "open": 13
   }
  ],
  "eval": {
@@ -36215,7 +36221,7 @@
    }
   },
   "2026-12-20": {
-   "equity": 4875.56,
+   "equity": 4875.5,
    "skill": {
     "stat": 0.0104,
     "ml": 0.0197,
@@ -44700,11 +44706,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 345,
-  "pool": 410,
+  "scored_total": 329,
+  "pool": 411,
   "gen_items": 19,
   "gen_scored": 19,
-  "ts": "2026-12-20 01:01 UTC",
+  "ts": "2026-12-20 02:02 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
