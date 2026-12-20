@@ -164,3 +164,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-18T23:01:13+00:00,settle,7488574,"US x Iran effective ceasefire continues through December 15, 2026?",YES,14.0432,1.0,4.2832,,
 2026-12-19T18:01:18+00:00,settle,7775519,"Will the price of Bitcoin be above $40,000 on December 19?",NO,66.568,0.0,-11.25,,
 2026-12-19T18:01:18+00:00,settle,7775464,"Will the price of Ethereum be above $1,400 on December 19?",NO,11.5385,0.0,-9.75,,
+2026-12-20T18:01:10+00:00,settle,7799389,"Will the price of Ethereum be above $1,300 on December 20?",NO,84.9565,0.0,-9.77,,
+2026-12-20T18:01:10+00:00,settle,7799419,"Will the price of Bitcoin be above $42,000 on December 20?",NO,67.3793,0.0,-9.77,,
