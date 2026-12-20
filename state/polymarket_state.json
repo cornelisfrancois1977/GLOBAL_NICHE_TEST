@@ -97,7 +97,7 @@
    "opened": "2026-12-14",
    "p_final": 0.620701952407125,
    "edge": 0.23429804759287498,
-   "mark": 0.0040000000000000036,
+   "mark": 0.0030000000000000027,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -118,7 +118,7 @@
    "opened": "2026-12-16",
    "p_final": 0.06226668183216416,
    "edge": 0.14273331816783574,
-   "mark": 0.42000000000000004,
+   "mark": 0.43000000000000005,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -144,7 +144,7 @@
    "opened": "2026-12-16",
    "p_final": 0.5979555782720027,
    "edge": 0.1970444217279973,
-   "mark": 0.008000000000000007,
+   "mark": 0.009000000000000008,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -170,7 +170,7 @@
    "opened": "2026-12-16",
    "p_final": 0.035281801761316206,
    "edge": 0.05971819823868374,
-   "mark": 0.78,
+   "mark": 0.79,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -196,7 +196,7 @@
    "opened": "2026-12-16",
    "p_final": 0.1437049094310618,
    "edge": 0.061295090568938115,
-   "mark": 0.77,
+   "mark": 0.75,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -247,7 +247,7 @@
    "opened": "2026-12-17",
    "p_final": 0.05890127491181418,
    "edge": 0.05609872508818581,
-   "mark": 0.24,
+   "mark": 0.25,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -299,7 +299,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.698,
+   "mark": 0.708,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -18315,6 +18315,12 @@
    "equity": 4879.01,
    "cash": 4600.17,
    "open": 13
+  },
+  {
+   "date": "2026-12-20",
+   "equity": 4879.22,
+   "cash": 4600.17,
+   "open": 13
   }
  ],
  "eval": {
@@ -35593,7 +35599,7 @@
    }
   },
   "2026-12-20": {
-   "equity": 4879.01,
+   "equity": 4879.22,
    "skill": {
     "stat": 0.0104,
     "ml": 0.0197,
@@ -44088,11 +44094,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 312,
+  "scored_total": 293,
   "pool": 412,
-  "gen_items": 21,
-  "gen_scored": 21,
-  "ts": "2026-12-20 04:02 UTC",
+  "gen_items": 19,
+  "gen_scored": 19,
+  "ts": "2026-12-20 05:02 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
