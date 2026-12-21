@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.006,
+   "mark": 0.004,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-16",
    "p_final": 0.06226668183216416,
    "edge": 0.14273331816783574,
-   "mark": 0.78,
+   "mark": 0.79,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -128,7 +128,7 @@
    "opened": "2026-12-16",
    "p_final": 0.1437049094310618,
    "edge": 0.061295090568938115,
-   "mark": 0.41000000000000003,
+   "mark": 0.4,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -154,7 +154,7 @@
    "opened": "2026-12-17",
    "p_final": 0.0647484406995953,
    "edge": 0.0502515593004047,
-   "mark": 0.6699999999999999,
+   "mark": 0.6799999999999999,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -180,7 +180,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.92,
+   "mark": 0.925,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -248,7 +248,7 @@
    "opened": "2026-12-21",
    "p_final": 0.3468350555122066,
    "edge": 0.21816494448779333,
-   "mark": 0.08999999999999997,
+   "mark": 0.07999999999999996,
    "ver": "2026-12-08-learn1",
    "family": "explore_equity",
    "explore": true,
@@ -23296,6 +23296,12 @@
    "equity": 4889.95,
    "cash": 4627.71,
    "open": 14
+  },
+  {
+   "date": "2026-12-21",
+   "equity": 4889.71,
+   "cash": 4627.71,
+   "open": 14
   }
  ],
  "eval": {
@@ -41553,7 +41559,7 @@
    }
   },
   "2026-12-21": {
-   "equity": 4889.95,
+   "equity": 4889.71,
    "skill": {
     "stat": 0.0009,
     "ml": 0.0009,
@@ -50919,10 +50925,10 @@
  },
  "diag": {
   "scored_total": 437,
-  "pool": 534,
+  "pool": 532,
   "gen_items": 16,
   "gen_scored": 16,
-  "ts": "2026-12-21 18:03 UTC",
+  "ts": "2026-12-21 18:53 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
