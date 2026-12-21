@@ -168,3 +168,5 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-20T18:01:10+00:00,settle,7799419,"Will the price of Bitcoin be above $42,000 on December 20?",NO,67.3793,0.0,-9.77,,
 2026-12-21T00:02:47+00:00,open,7899712,Will Google (GOOGL) close above $285 on December 21?,NO,4.3011,0.465,,0.3645,0.1705
 2026-12-21T01:02:48+00:00,open,7899697,Will Microsoft (MSFT) close above $450 on December 21?,NO,7.2727,0.275,,0.5783,0.1467
+2026-12-21T02:02:55+00:00,open,7899718,Will Meta (META) close above $720 on December 21?,NO,4.5977,0.435,,0.3468,0.2182
+2026-12-21T02:02:56+00:00,open,7899728,Will Tesla (TSLA) close above $390 on December 21?,NO,7.2727,0.275,,0.5804,0.1446
