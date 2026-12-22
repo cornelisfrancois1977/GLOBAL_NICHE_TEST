@@ -182,3 +182,7 @@ ts,kind,market_id,question,side,shares,price,pnl,p_final,edge
 2026-12-21T22:01:01+00:00,settle,7899728,Will Tesla (TSLA) close above $390 on December 21?,NO,7.2727,0.0,-2.0,,
 2026-12-21T22:01:01+00:00,settle,7899704,Will Amazon (AMZN) close above $265 on December 21?,NO,6.5574,0.0,-2.0,,
 2026-12-22T13:02:53+00:00,open,7837731,"Will the price of Bitcoin be between $44,000 and $46,000 on December 22?",YES,2.8777,0.695,,0.8942,0.1992
+2026-12-22T18:01:07+00:00,settle,7837779,"Will the price of Bitcoin be above $46,000 on December 22?",NO,14.1509,1.0,2.9009,,
+2026-12-22T18:01:07+00:00,settle,7837731,"Will the price of Bitcoin be between $44,000 and $46,000 on December 22?",YES,2.8777,1.0,0.8777,,
+2026-12-22T18:01:07+00:00,settle,7837774,"Will the price of Ethereum be between $1,400 and $1,500 on December 22?",NO,12.2642,0.0,-9.75,,
+2026-12-22T18:01:07+00:00,settle,7837726,"Will the price of Ethereum be above $1,200 on December 22?",NO,47.561,0.0,-9.75,,
