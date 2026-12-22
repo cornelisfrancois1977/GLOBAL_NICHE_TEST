@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.006,
+   "mark": 0.007,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-16",
    "p_final": 0.06226668183216416,
    "edge": 0.14273331816783574,
-   "mark": 0.85,
+   "mark": 0.6599999999999999,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -128,7 +128,7 @@
    "opened": "2026-12-16",
    "p_final": 0.1437049094310618,
    "edge": 0.061295090568938115,
-   "mark": 0.17000000000000004,
+   "mark": 0.21999999999999997,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -154,7 +154,7 @@
    "opened": "2026-12-17",
    "p_final": 0.0647484406995953,
    "edge": 0.0502515593004047,
-   "mark": 0.79,
+   "mark": 0.74,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -180,7 +180,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.979,
+   "mark": 0.965,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -12979,70 +12979,6 @@
    "dl": -0.5009662431699259,
    "ev": "1586229"
   },
-  "7920058": {
-   "ts": 1797897673.094464,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "denver",
-    "icao": "KDEN",
-    "unit": "F",
-    "date": "2026-12-21",
-    "lo": null,
-    "hi": 51,
-    "mu_c": 17.3,
-    "lead": 0,
-    "sigma_c": 1.14982158449056,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 5615.31312,
-   "spread": -0.009000000000000001,
-   "dl": -0.5009662434596707,
-   "ev": "1586230"
-  },
-  "7920068": {
-   "ts": 1797897673.094464,
-   "p_mkt": 0.0005,
-   "weather": 0.005,
-   "weather_raw": 0.005,
-   "weather_ml": 0.005,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.0009999999999999996,
-   "x": null,
-   "wspec": {
-    "city": "denver",
-    "icao": "KDEN",
-    "unit": "F",
-    "date": "2026-12-21",
-    "lo": 70,
-    "hi": null,
-    "mu_c": 17.3,
-    "lead": 0,
-    "sigma_c": 1.14982158449056,
-    "intraday": false,
-    "obs_max_c": null,
-    "ml_active": false
-   },
-   "ask": 0.001,
-   "bid": 0.01,
-   "liq": 2233.819197,
-   "spread": -0.009000000000000001,
-   "dl": -0.5009662459487164,
-   "ev": "1586230"
-  },
   "7920069": {
    "ts": 1797897673.094464,
    "p_mkt": 0.0005,
@@ -16770,6 +16706,415 @@
    "spread": 0.009999999999999995,
    "dl": 3.374282955579736,
    "ev": "1563997"
+  },
+  "7966332": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.9885,
+   "crypto": 0.995,
+   "crypto_raw": 0.995,
+   "crypto_ml": 0.9813006469779725,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9884999999999999,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.997,
+   "bid": 0.98,
+   "liq": 20650.85874,
+   "spread": 0.017000000000000015,
+   "dl": 6.343806866528811,
+   "ev": "1597566"
+  },
+  "7966335": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.982,
+   "crypto": 0.994332480977511,
+   "crypto_raw": 0.994332480977511,
+   "crypto_ml": 0.9665538635099673,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9820000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1100.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.993,
+   "bid": 0.971,
+   "liq": 20116.52612,
+   "spread": 0.02200000000000002,
+   "dl": 6.343806865938284,
+   "ev": "1597566"
+  },
+  "7966336": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.964,
+   "crypto": 0.9767105040208546,
+   "crypto_raw": 0.9767105040208546,
+   "crypto_ml": 0.9010095327883318,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.964,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1200.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.977,
+   "bid": 0.951,
+   "liq": 25121.24563,
+   "spread": 0.026000000000000023,
+   "dl": 6.343806865496768,
+   "ev": "1597566"
+  },
+  "7966338": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.91,
+   "crypto": 0.9058847733981243,
+   "crypto_raw": 0.9058847733981243,
+   "crypto_ml": 0.715294713929845,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9100000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1300.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.93,
+   "bid": 0.89,
+   "liq": 19844.2146,
+   "spread": 0.040000000000000036,
+   "dl": 6.343806865093884,
+   "ev": "1597566"
+  },
+  "7966341": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.73,
+   "crypto": 0.6972652883275561,
+   "crypto_raw": 0.6972652883275561,
+   "crypto_ml": 0.37345299054289727,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.7299999999999999,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1400.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.75,
+   "bid": 0.71,
+   "liq": 17609.4706,
+   "spread": 0.040000000000000036,
+   "dl": 6.343806864688242,
+   "ev": "1597566"
+  },
+  "7966343": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.395,
+   "crypto": 0.3763869204130066,
+   "crypto_raw": 0.3763869204130066,
+   "crypto_ml": 0.12314604782229897,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.39499999999999996,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1500.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.41,
+   "bid": 0.38,
+   "liq": 18667.4601,
+   "spread": 0.02999999999999997,
+   "dl": 6.343806864293637,
+   "ev": "1597566"
+  },
+  "7966345": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.135,
+   "crypto": 0.14733739119266787,
+   "crypto_raw": 0.14733739119266787,
+   "crypto_ml": 0.03327493588601033,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.135,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1600.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.15,
+   "bid": 0.12,
+   "liq": 17485.2666,
+   "spread": 0.03,
+   "dl": 6.343806863901792,
+   "ev": "1597566"
+  },
+  "7966346": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.0395,
+   "crypto": 0.051878537387354595,
+   "crypto_raw": 0.051878537387354595,
+   "crypto_ml": 0.009232762297067446,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.03950000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1700.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.05,
+   "bid": 0.029,
+   "liq": 20655.3019,
+   "spread": 0.021,
+   "dl": 6.343806863507187,
+   "ev": "1597566"
+  },
+  "7966348": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.0145,
+   "crypto": 0.019238700592304148,
+   "crypto_raw": 0.019238700592304148,
+   "crypto_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.014499999999999996,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1800.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.024,
+   "bid": 0.005,
+   "liq": 20897.47796,
+   "spread": 0.019,
+   "dl": 6.343806863126379,
+   "ev": "1597566"
+  },
+  "7966350": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.0155,
+   "crypto": 0.007936021551631867,
+   "crypto_raw": 0.007936021551631867,
+   "crypto_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0155,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1900.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.02,
+   "bid": 0.011,
+   "liq": 21724.72212,
+   "spread": 0.009000000000000001,
+   "dl": 6.3438068627207365,
+   "ev": "1597566"
+  },
+  "7966352": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.0075,
+   "crypto": 0.005,
+   "crypto_raw": 0.005,
+   "crypto_ml": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0075,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 2000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1798477200.0,
+    "date": "2026-12-28",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1468.32,
+    "tau_h": 152.22,
+    "vol_ann": 0.733,
+    "iv_ann": 0.723,
+    "ml_active": false
+   },
+   "ask": 0.013,
+   "bid": 0.002,
+   "liq": 21130.65743,
+   "spread": 0.011,
+   "dl": 6.3438068623371695,
+   "ev": "1597566"
+  },
+  "7957363": {
+   "ts": 1797929082.107725,
+   "p_mkt": 0.068,
+   "stat": 0.04626886684258075,
+   "ml": 0.05513167375348418,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.068,
+   "x": {
+    "logit_p": -2.6178251095094844,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 1.9233473257751081
+   },
+   "wspec": null,
+   "ask": 0.07,
+   "bid": 0.066,
+   "liq": 43840.48901614,
+   "spread": 0.0040000000000000036,
+   "dl": 5.843828695079795,
+   "ev": "1595169"
   }
  },
  "cooldown": {
@@ -20119,6 +20464,12 @@
    "equity": 4889.44,
    "cash": 4627.71,
    "open": 8
+  },
+  {
+   "date": "2026-12-22",
+   "equity": 4886.85,
+   "cash": 4627.71,
+   "open": 8
   }
  ],
  "eval": {
@@ -21701,14 +22052,6 @@
    ]
   ],
   "final": [
-   [
-    1e-06,
-    0.0
-   ],
-   [
-    1e-06,
-    0.0
-   ],
    [
     1e-06,
     0.0
@@ -23700,19 +24043,17 @@
    [
     1e-06,
     0.0
+   ],
+   [
+    1e-06,
+    0.0
+   ],
+   [
+    1e-06,
+    0.0
    ]
   ],
   "weather": [
-   [
-    2.5e-05,
-    0.0,
-    0
-   ],
-   [
-    0.086909,
-    0.0,
-    0
-   ],
    [
     2.5e-05,
     0.0,
@@ -26180,6 +26521,16 @@
    ],
    [
     6.1e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
+    0.0,
+    0
+   ],
+   [
+    2.5e-05,
     0.0,
     0
    ],
@@ -31514,14 +31865,6 @@
     0.0
    ],
    [
-    0.086909,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
     2.5e-05,
     0.0
    ],
@@ -33508,17 +33851,17 @@
    [
     2.5e-05,
     0.0
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
    ]
   ],
   "weather_ml": [
-   [
-    2.5e-05,
-    0.0
-   ],
-   [
-    2.5e-05,
-    0.0
-   ],
    [
     2.5e-05,
     0.0
@@ -35470,6 +35813,14 @@
    [
     2.5e-05,
     6e-06
+   ],
+   [
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    0.0
    ],
    [
     2.5e-05,
@@ -38611,11 +38962,11 @@
    }
   },
   "2026-12-22": {
-   "equity": 4889.44,
+   "equity": 4886.85,
    "skill": {
     "stat": -0.0047,
     "ml": -0.0086,
-    "weather": -5.4236,
+    "weather": -5.4052,
     "crypto": -0.0927,
     "equity": -0.5421,
     "gemini": -0.5251,
@@ -38652,7 +39003,7 @@
  },
  "fam_ml": {
   "weather": {
-   "n": 7694,
+   "n": 7696,
    "n_dates": 14,
    "active": false,
    "reason": "ML pas meilleur que brut + prix hors \u00e9chantillon",
@@ -48610,11 +48961,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 379,
-  "pool": 527,
+  "scored_total": 374,
+  "pool": 542,
   "gen_items": 17,
   "gen_scored": 17,
-  "ts": "2026-12-22 08:02 UTC",
+  "ts": "2026-12-22 08:46 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -49646,16 +49997,6 @@
   ],
   "weather": [
    [
-    0.001271,
-    2.5e-05,
-    0.0
-   ],
-   [
-    0.028845,
-    0.003402,
-    0.005184
-   ],
-   [
     2.5e-05,
     2.5e-05,
     0.0
@@ -50622,6 +50963,16 @@
    ],
    [
     6.1e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
+    2.5e-05,
+    0.0
+   ],
+   [
+    2.5e-05,
     2.5e-05,
     0.0
    ],
