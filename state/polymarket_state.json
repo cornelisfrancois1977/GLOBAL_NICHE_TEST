@@ -76,7 +76,7 @@
    "opened": "2026-12-17",
    "p_final": 0.0647484406995953,
    "edge": 0.0502515593004047,
-   "mark": 0.26,
+   "mark": 0.21999999999999997,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -102,7 +102,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.972,
+   "mark": 0.978,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -22806,6 +22806,102 @@
    "spread": -0.009000000000000001,
    "dl": -0.0008673990628233662,
    "ev": "1595290"
+  },
+  "7957919": {
+   "ts": 1798030849.094602,
+   "p_mkt": 0.452,
+   "weather": 0.04145193106503564,
+   "weather_raw": 0.04145193106503564,
+   "weather_ml": 0.4186228193354425,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.45199999999999996,
+   "x": null,
+   "wspec": {
+    "city": "milan",
+    "icao": "LIMC",
+    "unit": "C",
+    "date": "2026-12-23",
+    "lo": 5,
+    "hi": 5,
+    "mu_c": 6.733333333333333,
+    "lead": 0,
+    "sigma_c": 0.9709743323075024,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.499,
+   "bid": 0.405,
+   "liq": 361.20073,
+   "spread": 0.09399999999999997,
+   "dl": -0.04241998376117812,
+   "ev": "1595270"
+  },
+  "7957937": {
+   "ts": 1798030849.094602,
+   "p_mkt": 0.028,
+   "weather": 0.2068038586305334,
+   "weather_raw": 0.2068038586305334,
+   "weather_ml": 0.0213174295320384,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.028,
+   "x": null,
+   "wspec": {
+    "city": "madrid",
+    "icao": "LEMD",
+    "unit": "C",
+    "date": "2026-12-23",
+    "lo": 11,
+    "hi": 11,
+    "mu_c": 12.200000000000001,
+    "lead": 0,
+    "sigma_c": 1.4432911241248012,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.046,
+   "bid": 0.01,
+   "liq": 518.77254,
+   "spread": 0.036,
+   "dl": -0.04241998891311663,
+   "ev": "1595275"
+  },
+  "7958033": {
+   "ts": 1798030849.094602,
+   "p_mkt": 0.945,
+   "weather": 0.417156774583718,
+   "weather_raw": 0.417156774583718,
+   "weather_ml": 0.9580276770697487,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9450000000000001,
+   "x": null,
+   "wspec": {
+    "city": "istanbul",
+    "icao": "LTFM",
+    "unit": "C",
+    "date": "2026-12-23",
+    "lo": 16,
+    "hi": 16,
+    "mu_c": 15.800000000000002,
+    "lead": 0,
+    "sigma_c": 0.9103204868808012,
+    "intraday": false,
+    "obs_max_c": null,
+    "ml_active": false
+   },
+   "ask": 0.99,
+   "bid": 0.9,
+   "liq": 177.9388,
+   "spread": 0.08999999999999997,
+   "dl": -0.042420009385656425,
+   "ev": "1595289"
   }
  },
  "cooldown": {
@@ -26351,6 +26447,12 @@
   {
    "date": "2026-12-23",
    "equity": 4884.44,
+   "cash": 4642.74,
+   "open": 5
+  },
+  {
+   "date": "2026-12-23",
+   "equity": 4884.06,
    "cash": 4642.74,
    "open": 5
   }
@@ -45321,7 +45423,7 @@
    }
   },
   "2026-12-23": {
-   "equity": 4884.44,
+   "equity": 4884.06,
    "skill": {
     "stat": -0.0041,
     "ml": -0.0085,
@@ -55877,11 +55979,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 563,
-  "pool": 603,
-  "gen_items": 17,
-  "gen_scored": 17,
-  "ts": "2026-12-23 12:01 UTC",
+  "scored_total": 572,
+  "pool": 612,
+  "gen_items": 16,
+  "gen_scored": 16,
+  "ts": "2026-12-23 13:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
