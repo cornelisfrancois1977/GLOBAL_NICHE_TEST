@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.008,
+   "mark": 0.006,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-17",
    "p_final": 0.0647484406995953,
    "edge": 0.0502515593004047,
-   "mark": 0.39,
+   "mark": 0.31000000000000005,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -102,7 +102,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.955,
+   "mark": 0.942,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -15370,6 +15370,30 @@
    "spread": 0.010000000000000009,
    "dl": 3.4576160036110215,
    "ev": "1582600"
+  },
+  "6976744": {
+   "ts": 1798002055.410999,
+   "p_mkt": 0.95,
+   "stat": 0.9715858494188396,
+   "ml": 0.9708031090135036,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9499999999999998,
+   "x": {
+    "logit_p": 2.9444389791664394,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.3024395321343936
+   },
+   "wspec": null,
+   "ask": 0.958,
+   "bid": 0.942,
+   "liq": 59835.5223,
+   "spread": 0.016000000000000014,
+   "dl": 8.998544497338159,
+   "ev": "1367610"
   }
  },
  "cooldown": {
@@ -18861,6 +18885,12 @@
   {
    "date": "2026-12-23",
    "equity": 4886.07,
+   "cash": 4642.74,
+   "open": 5
+  },
+  {
+   "date": "2026-12-23",
+   "equity": 4884.65,
    "cash": 4642.74,
    "open": 5
   }
@@ -37831,7 +37861,7 @@
    }
   },
   "2026-12-23": {
-   "equity": 4886.07,
+   "equity": 4884.65,
    "skill": {
     "stat": -0.0041,
     "ml": -0.0085,
@@ -48355,11 +48385,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 305,
-  "pool": 417,
-  "gen_items": 16,
-  "gen_scored": 16,
-  "ts": "2026-12-23 04:02 UTC",
+  "scored_total": 289,
+  "pool": 418,
+  "gen_items": 18,
+  "gen_scored": 18,
+  "ts": "2026-12-23 05:03 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
