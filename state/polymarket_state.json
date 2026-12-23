@@ -13,7 +13,7 @@
    "opened": "2026-12-05",
    "p_final": 0.26068387509927027,
    "edge": 0.06368387509927026,
-   "mark": 0.007,
+   "mark": 0.006,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et les sources de r\u00e9solution sont claires.",
    "family": "generic",
    "audit": "APPROVE",
@@ -76,7 +76,7 @@
    "opened": "2026-12-17",
    "p_final": 0.0647484406995953,
    "edge": 0.0502515593004047,
-   "mark": 0.39,
+   "mark": 0.41000000000000003,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -102,7 +102,7 @@
    "opened": "2026-12-17",
    "p_final": 0.04614644659575402,
    "edge": 0.07385355340424593,
-   "mark": 0.891,
+   "mark": 0.92,
    "ver": "2026-12-08-learn1",
    "family": "explore_crypto",
    "explore": true,
@@ -19717,6 +19717,12 @@
    "equity": 4885.16,
    "cash": 4642.74,
    "open": 5
+  },
+  {
+   "date": "2026-12-23",
+   "equity": 4885.51,
+   "cash": 4642.74,
+   "open": 5
   }
  ],
  "eval": {
@@ -38613,7 +38619,7 @@
    }
   },
   "2026-12-23": {
-   "equity": 4885.16,
+   "equity": 4885.51,
    "skill": {
     "stat": -0.0047,
     "ml": -0.0086,
@@ -49070,11 +49076,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 292,
-  "pool": 405,
-  "gen_items": 15,
-  "gen_scored": 15,
-  "ts": "2026-12-23 01:03 UTC",
+  "scored_total": 327,
+  "pool": 407,
+  "gen_items": 16,
+  "gen_scored": 16,
+  "ts": "2026-12-23 02:02 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
