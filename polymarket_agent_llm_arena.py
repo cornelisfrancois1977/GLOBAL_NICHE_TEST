@@ -614,18 +614,31 @@ def _call_openai_compat(provider: str, prompt: str, json_mode: bool = False,
             payload_m = {**payload, "model": m, "reasoning_effort": "none", "max_tokens": 512}
         else:
             payload_m = {**payload, "model": m}
+        headers = {
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (compatible; bot-llm/1.0)",
+        }
+        if provider == "openrouter":
+            headers["HTTP-Referer"] = "https://github.com/cornelisfrancois1977"
+            headers["X-Title"] = "Trading-Bot-LLM"
         try:
-            r = requests.post(
-                url,
-                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                json=payload_m,
-                timeout=timeout,
-            )
+            r = requests.post(url, headers=headers, json=payload_m, timeout=timeout)
+            if r.status_code == 400 and "response_format" in payload_m:
+                payload_no_rf = {k: v for k, v in payload_m.items() if k != "response_format"}
+                r = requests.post(url, headers=headers, json=payload_no_rf, timeout=timeout)
             if r.status_code in (429, 500, 502, 503):
                 time.sleep(1.5)
                 continue
-            r.raise_for_status()
-            return (r.json()["choices"][0]["message"]["content"] or "").strip()
+            if not r.ok:
+                print(f"[{provider.upper()}] {m} HTTP {r.status_code}: {(r.text or '').replace(chr(10), ' ')[:200]}")
+                continue
+            msg = ((r.json().get("choices") or [{}])[0].get("message") or {})
+            txt = (msg.get("content") or "").strip()
+            if txt:
+                return txt
+            print(f"[{provider.upper()}] {m} empty content")
+            continue
         except Exception as e:
             print(f"[{provider.upper()}] {m} erreur ({e})")
             continue
