@@ -92,6 +92,16 @@ def _bot_lines(state, flags):
     today = time.strftime("%Y-%m-%d", time.gmtime())
     gi, gs = diag.get("gen_items"), diag.get("gen_scored")
     fam = fg.summary(state.get("closed", []))
+    q_map = state.get("quarantine") or {}
+    if q_map and fam:
+        annotated = []
+        for entry in fam:
+            fam_name = entry.split(":", 1)[0].strip()
+            q_info = q_map.get(fam_name)
+            if isinstance(q_info, dict) and q_info.get("status"):
+                entry = f"{entry} [{q_info['status']}]"
+            annotated.append(entry)
+        fam = annotated
     n_open_exv = sum(1 for v in (state.get("vetoes_open") or {}).values() if v.get("explore"))
     L = ["Réglages actifs: " + (", ".join(f"{k}={flags[k]}" for k in FLAG_NAMES if flags.get(k) is not None) or "inconnus (état sans diagnostic)"),
          f"Dernier cycle ({diag.get('ts', 'n/a')}): marchés scorés {diag.get('scored_total', 'n/a')}/{diag.get('pool', 'n/a')}, "
