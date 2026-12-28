@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 import numpy as np
 import weather_markets as wm
 
-METAR_URL = "https://aviationweather.gov"
+METAR_URL = "https://aviationweather.gov/api/data/metar"
 MAX_OBS_AGE_S = 3 * 3600            # dernière observation trop ancienne -> on n'utilise pas l'intraday
 MIN_OBS = 3                         # nombre minimal d'observations du jour local
 PEAK_HOUR = 15.0                    # heure locale typique du maximum (repli si courbe horaire absente)
