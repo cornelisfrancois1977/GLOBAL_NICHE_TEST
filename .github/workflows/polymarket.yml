@@ -76,13 +76,17 @@ jobs:
       EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
       EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
       # --- Gemini + ML (tout actif par défaut) ---
-      GEMINI_MODE: ${{ vars.GEMINI_MODE || 'blend' }}
+      GEMINI_MODE: ${{ vars.GEMINI_MODE || 'shadow' }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'auto' }}
       GEMINI_AUDIT: ${{ vars.GEMINI_AUDIT || '1' }}
       GEMINI_PROBS: ${{ vars.GEMINI_PROBS || '0' }}
-      AUDIT_FAIL_CLOSED: ${{ vars.AUDIT_FAIL_CLOSED || '0' }}
+      AUDIT_FAIL_CLOSED: ${{ vars.AUDIT_FAIL_CLOSED || '1' }}
       AUDIT_MAX_PER_CYCLE: ${{ vars.AUDIT_MAX_PER_CYCLE || '8' }}
       GEMINI_MIN_INTERVAL_S: ${{ vars.GEMINI_MIN_INTERVAL_S || '13.0' }}
+      VETO_COMMITTEE_PROVIDERS: ${{ vars.VETO_COMMITTEE_PROVIDERS || 'gemini,groq,openrouter' }}
+      VETO_COMMITTEE_MIN_REJECT: ${{ vars.VETO_COMMITTEE_MIN_REJECT || '2' }}
+      EXPLORE_AUDIT_SRCS: ${{ vars.EXPLORE_AUDIT_SRCS || 'weather,equity,crypto,gemini,ml' }}
+      ENABLE_HGB: ${{ vars.ENABLE_HGB || '0' }}
       FAM_ML: ${{ vars.FAM_ML || '1' }}
       # --- Capital et limites ---
       PAPER_BANKROLL: ${{ vars.PAPER_BANKROLL || '1000' }}
@@ -90,7 +94,7 @@ jobs:
       MAX_NEW_BETS_PER_CYCLE: ${{ vars.MAX_NEW_BETS_PER_CYCLE || '6' }}
       # --- Familles de marchés ---
       GENERIC: ${{ vars.GENERIC || '1' }}
-      WEATHER: ${{ vars.WEATHER || '1' }}
+      WEATHER: ${{ vars.WEATHER || '0' }}
       METAR: ${{ vars.METAR || '1' }}
       CRYPTO: ${{ vars.CRYPTO || '1' }}
       EQUITY: ${{ vars.EQUITY || '1' }}
@@ -165,10 +169,10 @@ jobs:
       - name: Vérifier la configuration (sans afficher les secrets)
         if: steps.schedule_gate.outputs.should_run == 'true'
         run: |
-          for s in GEMINI_API_KEY FRED_API_KEY EMAIL_SENDER EMAIL_PASSWORD EMAIL_RECIPIENT; do
+          for s in GEMINI_API_KEY GROQ_API_KEY OPENROUTER_API_KEY FRED_API_KEY EMAIL_SENDER EMAIL_PASSWORD EMAIL_RECIPIENT; do
             if [ -n "${!s}" ]; then echo "✔ $s défini"; else echo "✘ $s absent"; fi
           done
-          [ -z "$GEMINI_API_KEY" ] && [ "$GEMINI_MODE" != "off" ] && echo "::warning::GEMINI_API_KEY absent: Gemini (veto/audit) sera indisponible"
+          [ -z "$GEMINI_API_KEY" ] && [ -z "$GROQ_API_KEY" ] && [ -z "$OPENROUTER_API_KEY" ] && echo "::warning::Aucun LLM configuré: le comité de veto sera indisponible"
           { [ -z "$FRED_API_KEY" ] && echo "$NICHE_LIST" | grep -q econ; } && echo "::warning::FRED_API_KEY absent: la niche econ ne produira aucune probabilité"
           echo "MODE=$MODE DRY_RUN=$DRY_RUN GEMINI_MODE=$GEMINI_MODE FAM_ML=$FAM_ML NICHE_LIST=$NICHE_LIST"
           echo "SCHEDULE: START_DAY=$START_DAY START_HOUR=$START_HOUR RUN_FREQUENCY_HOURS=$RUN_FREQUENCY_HOURS"

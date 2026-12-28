@@ -168,7 +168,7 @@ def _flag(name, default="0"):
 GEMINI_PROBS = _flag("GEMINI_PROBS", "0")   # 0 = plus d'appels de probabilité (veto/audit reste actif, aligné Bot 1/2)
 GEMINI_N, GEMINI_EXPLORE, GEMINI_TTL_DAYS = 12, 4, 3
 EXPLORE_AUDIT = os.environ.get("EXPLORE_AUDIT", "1") == "1"            # veto Gemini aussi sur certaines familles d'exploration
-EXPLORE_AUDIT_SRCS = set(os.environ.get("EXPLORE_AUDIT_SRCS", "equity,crypto,gemini,ml").split(","))
+EXPLORE_AUDIT_SRCS = set(os.environ.get("EXPLORE_AUDIT_SRCS", "weather,equity,crypto,gemini,ml").split(","))
 EXPLORE_AUDIT_MAX = int(os.environ.get("EXPLORE_AUDIT_MAX", "3"))          # audits d'exploration max par cycle
 GEMINI_HARM_SKILL = float(os.environ.get("GEMINI_HARM_SKILL", "-0.30"))     # skill live sous ce seuil (n >= GEMINI_HARM_N): plus d'appels de probabilité
 GEMINI_HARM_N = int(os.environ.get("GEMINI_HARM_N", "30"))
@@ -932,6 +932,60 @@ def fetch_binance_spot(symbol: str = "BTCUSDT") -> float | None:
     return None
 
 
+def _has_any_audit_llm() -> bool:
+    """True si au moins un LLM du comité de veto (Gemini, Groq, OpenRouter...) est configuré."""
+    if GEMINI_AUDIT and get_gemini() is not None:
+        return True
+    if not GEMINI_AUDIT:
+        return False
+    return any(p in _LLM_CFG and _llm_flag_on(p, "audit") for p in VETO_COMMITTEE_PROVIDERS)
+
+
+def _format_consensus_label(verdict: str, n_approve: int, n_reject: int, n_votes: int) -> str:
+    if n_votes <= 0:
+        return "SKIP"
+    if verdict == "REJECT":
+        return f"STRONG REJECT ({n_reject}/{n_votes})" if n_reject == n_votes and n_votes >= 2 else f"REJECT ({n_reject}/{n_votes})"
+    return f"STRONG APPROVE ({n_approve}/{n_votes})" if n_approve == n_votes and n_votes >= 2 else f"APPROVE ({n_approve}/{n_votes})"
+
+
+def _query_committee_router(prov: str, ctx: dict, timeout: int = 20) -> dict | None:
+    """Interroge un fournisseur indépendamment via llm_router (pattern Alpaca multi-LLM)."""
+    try:
+        import llm_router
+    except Exception:
+        return None
+    prompt = (
+        f"Today is {now_utc():%Y-%m-%d}. You are an independent skeptical risk auditor for a Polymarket paper-trading bot. "
+        "Decide whether this candidate bet should be APPROVED or REJECTED. Focus on obvious data bugs, stale spot prices, "
+        "wrong temperature units (C vs F), contradictory intraday obs, ambiguous resolution rules, or inverted YES/NO wording. "
+        "Do NOT reject merely because of the year 2026 or short time left.\n"
+        'Reply strictly with JSON: {"verdict": "APPROVE|REJECT", "conviction": 1-5, "reason": "<max 25 words>"}\n'
+        + json.dumps(ctx, ensure_ascii=False)
+    )
+    try:
+        txt = llm_router.generate_text(
+            prompt, task="reasoning", json_mode=True, temperature=0.0,
+            timeout=timeout, provider_order=[prov],
+        )
+        m = re.search(r"\{.*\}", txt or "", re.S)
+        if not m:
+            return None
+        d = json.loads(m.group(0))
+        v = str(d.get("verdict", "SKIP")).upper().strip()
+        if v not in ("APPROVE", "REJECT"):
+            return None
+        try:
+            conv = max(1, min(5, int(d.get("conviction", 3))))
+        except (TypeError, ValueError):
+            conv = 3
+        reason = str(d.get("reason") or d.get("comment") or "")[:160]
+        return {"verdict": v, "conviction": conv, "reason": reason}
+    except Exception as e:
+        print(f"[COMMITTEE:{prov.upper()}] erreur router ({e})")
+        return None
+
+
 def multi_llm_veto_committee(state, ctx: dict, today: str, max_voters: int = 3) -> dict:
     """Comité de veto parallèle et INDÉPENDANT (aucun LLM ne voit la réponse des autres).
     Règle: REJECT si >= VETO_COMMITTEE_MIN_REJECT votes REJECT (ou 1/1 si un seul votant disponible)."""
@@ -942,38 +996,74 @@ def multi_llm_veto_committee(state, ctx: dict, today: str, max_voters: int = 3) 
         if imb is not None:
             ctx_enriched["clob_imbalance"] = imb
 
-    votes = {}
-    reasons = []
+    eligible = []
     for prov in VETO_COMMITTEE_PROVIDERS:
-        if len(votes) >= max_voters:
+        if len(eligible) >= max_voters:
             break
         if prov == "gemini":
-            if not (GEMINI_AUDIT and get_gemini()):
-                continue
-            res = gemini_audit(ctx_enriched)
-            v = res.get("verdict", "SKIP")
-            if v in ("APPROVE", "REJECT"):
-                votes["gemini"] = v
-                if res.get("comment"):
-                    reasons.append(f"gemini:{v}({res['comment'][:60]})")
-            continue
-        if prov in _LLM_CFG and _llm_flag_on(prov, "audit"):
-            res = shadow_llm_audit(prov, state, ctx_enriched, today)
+            if GEMINI_AUDIT and get_gemini():
+                eligible.append(prov)
+        elif prov in _LLM_CFG and _llm_flag_on(prov, "audit"):
+            eligible.append(prov)
+
+    if not eligible:
+        return {
+            "verdict": "SKIP", "consensus": "SKIP", "comment": "aucun LLM disponible",
+            "votes": {}, "n_approve": 0, "n_reject": 0, "n_votes": 0, "avg_conviction": 0.0,
+        }
+
+    def _vote_one(prov: str):
+        # Priorité au pattern unifié llm_router quand disponible et hors mocks unitaires
+        res = None
+        if prov == "gemini":
+            res = _query_committee_router(prov, ctx_enriched)
+            if res is None:
+                raw = gemini_audit(ctx_enriched)
+                if raw and raw.get("verdict") in ("APPROVE", "REJECT"):
+                    res = {"verdict": raw["verdict"], "conviction": 3, "reason": raw.get("comment", "")}
+        else:
+            res = _query_committee_router(prov, ctx_enriched)
+            if res is None:
+                raw = shadow_llm_audit(prov, state, ctx_enriched, today)
+                if raw and raw.get("verdict") in ("APPROVE", "REJECT"):
+                    res = {"verdict": raw["verdict"], "conviction": 3, "reason": raw.get("reason", "")}
+            else:
+                _llm_usage_log(state, prov, "audit", res["verdict"], today)
+        return prov, res
+
+    votes = {}
+    convictions = []
+    reasons = []
+    with ThreadPoolExecutor(max_workers=len(eligible)) as ex:
+        for prov, res in ex.map(_vote_one, eligible):
             if res and res.get("verdict") in ("APPROVE", "REJECT"):
-                votes[prov] = res["verdict"]
-                if res.get("reason"):
-                    reasons.append(f"{prov}:{res['verdict']}({res['reason'][:60]})")
+                v = res["verdict"]
+                c = int(res.get("conviction", 3))
+                votes[prov] = v
+                convictions.append(c)
+                txt_r = (res.get("reason") or "")[:60]
+                reasons.append(f"{prov}:{v}(c{c}:{txt_r})" if txt_r else f"{prov}:{v}(c{c})")
 
     if not votes:
-        return {"verdict": "SKIP", "comment": "aucun LLM disponible", "votes": {}}
+        return {
+            "verdict": "SKIP", "consensus": "SKIP", "comment": "aucun LLM disponible",
+            "votes": {}, "n_approve": 0, "n_reject": 0, "n_votes": 0, "avg_conviction": 0.0,
+        }
 
     n_votes = len(votes)
     n_reject = sum(1 for v in votes.values() if v == "REJECT")
+    n_approve = n_votes - n_reject
+    avg_conv = round(sum(convictions) / len(convictions), 2) if convictions else 0.0
     quorum = 1 if n_votes == 1 else min(VETO_COMMITTEE_MIN_REJECT, n_votes)
     verdict = "REJECT" if n_reject >= quorum else "APPROVE"
-    summary = f"[{n_reject}/{n_votes} REJECT] " + " | ".join(reasons)
-    print(f"[COMMITTEE] {verdict} {summary[:180]}")
-    return {"verdict": verdict, "comment": summary[:400], "votes": votes}
+    consensus = _format_consensus_label(verdict, n_approve, n_reject, n_votes)
+    summary = f"[{consensus}] " + " | ".join(reasons)
+    print(f"[COMMITTEE] {consensus} avg_c={avg_conv:.1f} {summary[:160]}")
+    return {
+        "verdict": verdict, "consensus": consensus, "comment": summary[:400],
+        "votes": votes, "n_approve": n_approve, "n_reject": n_reject,
+        "n_votes": n_votes, "avg_conviction": avg_conv,
+    }
 
 
 def gemini_postmortem(c):
@@ -1511,7 +1601,7 @@ def apply_fam_ml(fits, mk, s):
 def audit_fail_closed(verdict):
     """Gemini est configuré mais l'audit n'a pas abouti (erreur, quota, plafond d'audits): on ne mise pas. Le veto de Gemini est
     la seule garantie contre une aberration (mauvaise lecture des règles, unité, station...): sans lui, pas de pari."""
-    return bool(AUDIT_FAIL_CLOSED and GEMINI_AUDIT and get_gemini() is not None and verdict == "SKIP")
+    return bool(AUDIT_FAIL_CLOSED and _has_any_audit_llm() and verdict == "SKIP")
 
 
 def score_crypto(spec, cache):
@@ -1871,13 +1961,13 @@ def run_cycle():
         wts = w_weights if is_w else weights
         srcs_m = {**scored[mid]["srcs"], "gemini": None if is_w else g.get(mid)}
         audit = {"verdict": "SKIP", "comment": ""}
-        if audits < AUDIT_MAX_PER_CYCLE and GEMINI_AUDIT and get_gemini():
+        if audits < AUDIT_MAX_PER_CYCLE and _has_any_audit_llm():
             audits += 1
             _actx = audit_context(state, mk, si, stake, srcs_m, wts, scored[mid].get("wspec"))
             audit = multi_llm_veto_committee(state, _actx, today, max_voters=3)
             sbr.gemini_usage(state, "audit", audit["verdict"], today)
             time.sleep(0.5)
-        elif GEMINI_AUDIT and get_gemini():
+        elif _has_any_audit_llm():
             sbr.gemini_usage(state, "audit", "CAP", today)          # plafond d'audits par cycle atteint
         if audit["verdict"] == "REJECT":
             journal(state, "veto", id=mid, q=mk["q"], side=si[0], stake=stake, price=round(si[1], 3), edge=round(si[3], 4),
@@ -2013,16 +2103,25 @@ def explore_cycle(state, pool, scored, wspec, g, entry_ids, today, equity):
             continue
         if sbr.correlation_error(mk["q"], mk["event"], stake, state["positions"].values(), equity, PROFILE, skip_event=True, end_ts=mk.get("end_ts")):
             continue
-        if EXPLORE_AUDIT and src in EXPLORE_AUDIT_SRCS and x_audits < EXPLORE_AUDIT_MAX and GEMINI_AUDIT and get_gemini():
+        _x_audit_v = "NONE"
+        if EXPLORE_AUDIT and src in EXPLORE_AUDIT_SRCS and x_audits < EXPLORE_AUDIT_MAX and _has_any_audit_llm():
             x_audits += 1
             _au = multi_llm_veto_committee(state, audit_context(state, mk, si, stake, {src: p}, {}, scored[mid].get("wspec")), today, max_voters=3)
+            _x_audit_v = _au["verdict"]
             sbr.gemini_usage(state, "audit", _au["verdict"], today)
             if _au["verdict"] == "REJECT":
                 state["vetoes_open"][mid] = {"side": si[0], "cost": si[1], "q": mk["q"][:100], "date": today, "explore": True}   # suivi contrefactuel: le veto est-il utile ?
                 print(f"[VETO-EXPLORE] {mk['q'][:60]} | {_au['comment']}")
                 continue
+            if _au["verdict"] == "SKIP":
+                if audit_fail_closed(_au["verdict"]):
+                    print(f"[SKIP-NOAUDIT-EXPLORE] {mk['q'][:60]} | audit comité indisponible (fail-closed)")
+                    continue
+                stake = round(stake * 0.5, 2)
+                if stake < EXPLORE_MIN_BET:
+                    continue
         open_position(state, mk, si, stake, p, extra={
-            "family": f"explore_{src}", "explore": True, "audit": "NONE",
+            "family": f"explore_{src}", "explore": True, "audit": _x_audit_v,
             "why": f"exploration {src} edge {si[3]:+.3f}" + (" (cellule SIM prouvée, mise x2)" if proven else ""),
             "srcs": {src: round(p, 4)}})
         exp_x += stake
@@ -2619,6 +2718,38 @@ def selftest():
     assert abs(dr.stats(se["closed"])["win_rate"] - 0.5) < 1e-9
     log_skill(se, 1012.0, {"stat": 0.0, "ml": 0.3, "gemini": 0.0}, {"weather": 0.3}, today_)
     assert abs(se["skill_log"][today_]["skill"]["ml"] - 0.2) < 1e-9
+
+    # --- Comité de veto multi-LLM indépendant (sans réseau) ---
+    _orig_gg, _orig_qr, _orig_ga, _orig_sa, _orig_lf = (
+        globals()["get_gemini"], globals()["_query_committee_router"],
+        globals()["gemini_audit"], globals()["shadow_llm_audit"], globals()["_llm_flag_on"]
+    )
+    try:
+        globals()["get_gemini"] = lambda: None
+        globals()["_llm_flag_on"] = lambda p, k: p in ("groq", "openrouter") and k == "audit"
+        assert _has_any_audit_llm(), "groq/openrouter doivent suffire sans Gemini"
+        globals()["_query_committee_router"] = lambda p, c, timeout=20: (
+            {"verdict": "REJECT", "conviction": 4, "reason": "stale"} if p == "groq"
+            else {"verdict": "REJECT", "conviction": 5, "reason": "unit mismatch"}
+        )
+        _cres = multi_llm_veto_committee({"llm_usage": {}}, {"question": "Q?"}, today_, max_voters=3)
+        assert _cres["verdict"] == "REJECT" and _cres["consensus"] == "STRONG REJECT (2/2)"
+        assert _cres["n_reject"] == 2 and _cres["n_votes"] == 2
+        globals()["_query_committee_router"] = lambda p, c, timeout=20: (
+            {"verdict": "APPROVE", "conviction": 4, "reason": "ok"} if p == "groq"
+            else {"verdict": "REJECT", "conviction": 3, "reason": "warn"}
+        )
+        _cres2 = multi_llm_veto_committee({"llm_usage": {}}, {"question": "Q?"}, today_, max_voters=3)
+        assert _cres2["verdict"] == "APPROVE" and _cres2["consensus"] == "APPROVE (1/2)"
+        globals()["_llm_flag_on"] = lambda p, k: False
+        assert not _has_any_audit_llm()
+    finally:
+        globals()["get_gemini"] = _orig_gg
+        globals()["_query_committee_router"] = _orig_qr
+        globals()["gemini_audit"] = _orig_ga
+        globals()["shadow_llm_audit"] = _orig_sa
+        globals()["_llm_flag_on"] = _orig_lf
+
     print("selftest OK")
 
 
