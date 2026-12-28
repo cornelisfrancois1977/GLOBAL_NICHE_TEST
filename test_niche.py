@@ -39,7 +39,7 @@ assert len(st["niche_units"]["econ"]) == 45 and len(st["eval"]["niche_econ"]) ==
 assert "weather_events" not in st and "weather_cal" not in st
 v = a.niche_verdict(st, "econ"); print("verdict", v)
 assert v[0] == "CANDIDATE", v
-w = a.niche_weights(st); assert 0 < w["niche_econ"] <= a.W_NICHE_MAX and w["niche_baserate"] == a.NICHE_EXPLORE_W, w
+w = a.niche_weights(st); assert 0 < w["niche_econ"] <= a.W_NICHE_MAX and w["niche_baserate"] == 0.0, w
 # niche perdante -> éliminée, poids 0
 st2 = {"eval": {}, "pending_eval": {f"m{i}": snap(0.5, 0.2, f"d{i}") for i in range(45)}, "niche_units": {}}
 for i in range(45): a.evaluate_snapshot(st2, f"m{i}", "YES" if i % 5 else "NO")

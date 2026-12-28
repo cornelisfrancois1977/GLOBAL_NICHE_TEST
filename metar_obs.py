@@ -225,6 +225,25 @@ def weather_prob_intraday(spec, fc, obs, cal=(0.0, 1.0), now_ts=None):
 
 
 # ---------- tests internes (sans réseau): python metar_obs.py ----------
+def selftest():
+    off = -5 * 3600                                # New York en hiver
+    now = datetime(2026, 11, 29, 20, 55, tzinfo=timezone.utc).timestamp()      # 15h55 locale
+    day = "2026-11-29"
+
+    def row(h_utc, t, raw=None):
+        d = {"obsTime": int(datetime(2026, 11, 29, h_utc, 51, tzinfo=timezone.utc).timestamp()), "temp": t}
+        if raw is not None:
+            d["rawOb"] = raw
+        return d
+
+    rows = [row(h, t) for h, t in [(5, 3), (9, 4), (13, 8), (15, 12), (17, 14), (19, 15), (20, 14)]]
+    rows.append({"obsTime": int(datetime(2026, 11, 28, 22, 51, tzinfo=timezone.utc).timestamp()), "temp": 30})  # hier: exclu
+    rows.append({"obsTime": int(now) + 7200, "temp": 40})                                                       # futur: exclu
+    rows.append({"obsTime": "n/a", "temp": 40})                                                                 # illisible
+    rows.append({"reportTime": "2026-11-29T20:00:00Z", "temp": None})                                           # sans temp
+    ob = parse_metar_rows(rows, off, day, now)
+    assert ob and ob["max_c"] == 15 and ob["last_c"] == 14 and ob["n"] == 7, ob
+
     # Test précision RMK (T0156 = 15.6°C, 10162 = max 6h 16.2°C)
     rmk_rows = rows[:6] + [row(20, 15, "KLGA 292051Z 18010KT 10SM CLR 15/05 A3012 RMK AO2 T01560050 10162")]
     ob_rmk = parse_metar_rows(rmk_rows, off, day, now)
