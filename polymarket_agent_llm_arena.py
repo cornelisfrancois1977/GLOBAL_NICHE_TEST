@@ -862,7 +862,7 @@ def gemini_audit(ctx):
 # ==========================================
 VETO_COMMITTEE_MIN_REJECT = int(os.environ.get("VETO_COMMITTEE_MIN_REJECT", "2"))
 VETO_COMMITTEE_PROVIDERS = [
-    p.strip() for p in os.environ.get("VETO_COMMITTEE_PROVIDERS", "gemini,groq,mistral,openrouter,deepseek").split(",")
+    p.strip() for p in os.environ.get("VETO_COMMITTEE_PROVIDERS", "gemini,groq,openrouter").split(",")
     if p.strip()
 ]
 ENABLE_HGB = os.environ.get("ENABLE_HGB", "0") == "1"
