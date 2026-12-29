@@ -543,24 +543,17 @@ def get_gemini():
 
 
 # ==========================================
-# MULTI-LLM PARALLEL BENCHMARK (Gemini vs Mistral 5 vs DeepSeek)
+# MULTI-LLM PARALLEL BENCHMARK (Gemini vs Groq vs OpenRouter Free)
 # Env:
-#   MISTRAL_API_KEY, MISTRAL_MODEL (default: mistral-5-nano), MISTRAL_FALLBACK_MODEL (default: mistral-5-flash)
-#   MISTRAL_PROBS (default: 1 if key present), MISTRAL_AUDIT (default: 1 if key present)
-#   DEEPSEEK_API_KEY, DEEPSEEK_MODEL (default: deepseek-flash), DEEPSEEK_FALLBACK_MODEL (default: deepseek-v4-pro)
-#   DEEPSEEK_PROBS (default: 1 if key present), DEEPSEEK_AUDIT (default: 1 if key present)
+#   GROQ_API_KEY, GROQ_MODEL (default: openai/gpt-oss-120b), GROQ_FALLBACK_MODEL (default: openai/gpt-oss-20b)
+#   GROQ_PROBS (default: 1 if key present), GROQ_AUDIT (default: 1 if key present)
+#   OPENROUTER_API_KEY, OPENROUTER_MODEL (default: openrouter/free)
+#   OPENROUTER_PROBS (default: 1 if key present), OPENROUTER_AUDIT (default: 1 if key present)
 #   LLM_SHADOW_TTL_DAYS (default: uses GEMINI_TTL_DAYS)
-# Note: Mistral & DeepSeek run in SHADOW mode alongside Gemini: their probabilities and audits
+# Note: Groq & OpenRouter run in SHADOW mode alongside Gemini: their probabilities and audits
 # are logged in state["eval"], state["pending_eval"], state["skill_log"], and state["llm_usage"]
-# so compare_bots.py can compare Brier skill, calls/day, and audit verdicts side by side.
+# so compare_bots_llm_arena.py can compare Brier skill, calls/day, and audit verdicts side by side.
 # ==========================================
-MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions"
-MISTRAL_MODEL = os.environ.get("MISTRAL_MODEL", "mistral-5-nano")
-MISTRAL_FALLBACK_MODEL = os.environ.get("MISTRAL_FALLBACK_MODEL", "mistral-5-flash")
-DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
-DEEPSEEK_MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
-DEEPSEEK_FALLBACK_MODEL = os.environ.get("DEEPSEEK_FALLBACK_MODEL", "deepseek-v4-pro")
-
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_FALLBACK_MODEL = os.environ.get("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")
@@ -569,9 +562,7 @@ OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
 OPENROUTER_FALLBACK_MODEL = os.environ.get("OPENROUTER_FALLBACK_MODEL", "openrouter/free")
 _LLM_CFG = {
     "groq": (GROQ_URL, "GROQ_API_KEY", GROQ_MODEL, GROQ_FALLBACK_MODEL),
-    "mistral": (MISTRAL_URL, "MISTRAL_API_KEY", MISTRAL_MODEL, MISTRAL_FALLBACK_MODEL),
     "openrouter": (OPENROUTER_URL, "OPENROUTER_API_KEY", OPENROUTER_MODEL, OPENROUTER_FALLBACK_MODEL),
-    "deepseek": (DEEPSEEK_URL, "DEEPSEEK_API_KEY", DEEPSEEK_MODEL, DEEPSEEK_FALLBACK_MODEL),
 }
 
 
@@ -610,10 +601,10 @@ def _call_openai_compat(provider: str, prompt: str, json_mode: bool = False,
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
     for m in dict.fromkeys([primary, fallback]):
-        if provider == "deepseek" and m == "deepseek-flash":
-            payload_m = {**payload, "model": m, "reasoning_effort": "none", "max_tokens": 512}
-        else:
-            payload_m = {**payload, "model": m}
+        if provider == "openrouter" and m != "openrouter/free" and not m.endswith(":free"):
+            print(f"[OPENROUTER] Refusing non-free model {m!r}; forcing openrouter/free")
+            m = "openrouter/free"
+        payload_m = {**payload, "model": m}
         headers = {
             "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
@@ -623,12 +614,17 @@ def _call_openai_compat(provider: str, prompt: str, json_mode: bool = False,
             headers["HTTP-Referer"] = "https://github.com/cornelisfrancois1977"
             headers["X-Title"] = "Trading-Bot-LLM"
         try:
-            r = requests.post(url, headers=headers, json=payload_m, timeout=timeout)
+            r = requests.post(url, headers=headers, json=payload_m, timeout=max(1, int(timeout)))
             if r.status_code == 400 and "response_format" in payload_m:
                 payload_no_rf = {k: v for k, v in payload_m.items() if k != "response_format"}
-                r = requests.post(url, headers=headers, json=payload_no_rf, timeout=timeout)
-            if r.status_code in (429, 500, 502, 503):
-                time.sleep(1.5)
+                r = requests.post(url, headers=headers, json=payload_no_rf, timeout=max(1, int(timeout)))
+            if r.status_code in (429, 500, 502, 503, 504):
+                ra = r.headers.get("Retry-After")
+                try:
+                    delay = min(10.0, max(0.0, float(ra))) if ra is not None else 1.5
+                except (TypeError, ValueError):
+                    delay = 1.5
+                time.sleep(delay)
                 continue
             if not r.ok:
                 print(f"[{provider.upper()}] {m} HTTP {r.status_code}: {(r.text or '').replace(chr(10), ' ')[:200]}")
