@@ -1,13 +1,13 @@
-## Polymarket paper — 2026-12-31 21:01 UTC
+## Polymarket paper — 2026-12-31 22:01 UTC
 
-Equity $4,891.89 (départ $5,000, -2.2%) | cash $4,654.47 | 3 paris ouverts | exposition $231.21
+Equity $4,890.03 (départ $5,000, -2.2%) | cash $4,654.47 | 3 paris ouverts | exposition $231.21
 Paris clos: 86 | taux de réussite 48% | ROI sur mises -11.4%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
 **Skill backtest vs prix (Brier):** {'platt': -0.0135, 'logit': 0.012, 'hgb': -0.0293} sur 443 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: -0.5% (n=193) | ml: -0.4% (n=193) | gemini: -51.0% (n=94) | groq: n=0, trop tôt | openrouter: n=0, trop tôt | weather: -229.4% (n=500) | crypto: -20.1% (n=500) | equity: -54.2% (n=120) | final: +0.0% (n=500) | weather_raw: -187.2% (n=500) | weather_ml: -0.9% (n=500) | crypto_raw: -4.6% (n=500) | crypto_ml: -95.7% (n=500) | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
-**Météo:** poids 0% | 561 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.0/x0.83, ZGSZ -0.4/x0.85, VILK -0.4/x0.92, LFPB +0.3/x0.86, KLGA +0.2/x0.89, KHOU +0.4/x0.89, KSEA +0.1/x0.69, MPMG +0.2/x0.77, ZUCK -0.1/x0.80, MMMX -0.1/x0.83, EFHK +0.1/x0.70, KMIA +0.4/x0.87, CYYZ +0.3/x0.70, EPWA +0.7/x0.79, VHHH +0.3/x0.94, ZUUU +0.1/x1.08, LTAC +0.3/x1.02, LLBG +0.2/x0.96, KORD +0.3/x0.82, ZSQD +0.0/x0.92, LEMD -0.1/x1.18, FACT +0.1/x0.81, KAUS +0.4/x0.85, OPKC +0.5/x0.84, KLAX +0.2/x0.77, SAEZ +0.3/x0.98, RKSI +0.2/x0.80, EGLC +0.3/x0.68, EDDM -0.5/x1.18, UUWW +0.1/x0.77, KDAL +0.3/x0.86, NZWN +1.2/x1.16, KDEN -0.1/x0.96, KSFO +0.0/x0.92, EHAM +0.0/x0.67, OEJN +0.6/x0.76, LTFM +0.2/x0.74, ZHHH -0.0/x1.09, RKPK +0.1/x1.17, WMKK +0.4/x0.87, ZSPD +0.4/x1.01, KATL +0.2/x0.87, LIMC +0.3/x0.89, ZBAA +1.0/x0.95, SBGR +0.1/x0.82, ZGGG +0.1/x1.19, RCSS +0.8/x0.86, RPLL +0.2/x1.02, WSSS +0.5/x0.96
-**Météo skill par horizon:** lead 0: -229.4% (n=500) | mise autorisée aux horizons [0]
+**Skill LIVE vs prix (résolutions réelles):** stat: -0.5% (n=193) | ml: -0.4% (n=193) | gemini: -51.0% (n=94) | groq: n=0, trop tôt | openrouter: n=0, trop tôt | weather: -257.0% (n=500) | crypto: -20.1% (n=500) | equity: -54.2% (n=120) | final: +0.0% (n=500) | weather_raw: -187.2% (n=500) | weather_ml: -0.9% (n=500) | crypto_raw: -4.6% (n=500) | crypto_ml: -95.7% (n=500) | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Météo:** poids 0% | 564 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.0/x0.83, ZGSZ -0.4/x0.85, VILK -0.4/x0.92, LFPB +0.3/x0.86, KLGA +0.2/x0.89, KHOU +0.4/x0.89, KSEA +0.1/x0.69, MPMG +0.2/x0.77, ZUCK -0.1/x0.80, MMMX -0.1/x0.83, EFHK +0.1/x0.70, KMIA +0.4/x0.87, CYYZ +0.3/x0.70, EPWA +0.7/x0.79, VHHH +0.3/x0.94, ZUUU +0.1/x1.08, LTAC +0.4/x1.01, LLBG +0.2/x0.96, KORD +0.3/x0.82, ZSQD +0.0/x0.92, LEMD -0.1/x1.18, FACT +0.1/x0.81, KAUS +0.4/x0.85, OPKC +0.5/x0.84, KLAX +0.2/x0.77, SAEZ +0.3/x0.98, RKSI +0.2/x0.80, EGLC +0.3/x0.68, EDDM -0.5/x1.18, UUWW +0.1/x0.75, KDAL +0.3/x0.86, NZWN +1.2/x1.16, KDEN -0.1/x0.96, KSFO +0.0/x0.92, EHAM +0.0/x0.67, OEJN +0.6/x0.76, LTFM +0.2/x0.72, ZHHH -0.0/x1.09, RKPK +0.1/x1.17, WMKK +0.4/x0.87, ZSPD +0.4/x1.01, KATL +0.2/x0.87, LIMC +0.3/x0.89, ZBAA +1.0/x0.95, SBGR +0.1/x0.82, ZGGG +0.1/x1.19, RCSS +0.8/x0.86, RPLL +0.2/x1.02, WSSS +0.5/x0.96
+**Météo skill par horizon:** lead 0: -257.0% (n=500) | mise autorisée aux horizons [0]
 **Paris génériques:** bloqués (ml/gemini sans skill LIVE prouvé)
 **Crypto:** poids 0% | 31 jours d'échéance résolus (preuve requise: 25)
 **Actions/indices:** poids 0% | 4 jours d'échéance résolus (preuve requise: 25)
@@ -55,24 +55,24 @@ Exploration ouverte: 0 paris, $0.00 exposés
 | stat | 0.02 | 76 | 84% | +2.4% | 0.4 |  |
 | stat | 0.03 | 24 | 71% | -5.9% | -0.5 |  |
 | stat | 0.05 | 1 | 100% | +39.9% | n/a |  |
-| weather_L0 | 0.02 | 214 | 32% | -30.9% | -3.1 |  |
-| weather_L0 | 0.03 | 201 | 30% | -31.0% | -2.9 |  |
-| weather_L0 | 0.05 | 179 | 28% | -31.5% | -2.7 |  |
-| weather_L0 | 0.08 | 158 | 26% | -31.7% | -2.5 |  |
-| weather_L0 | 0.12 | 136 | 23% | -32.9% | -2.3 |  |
-| weather_L0 | 0.25 | 70 | 19% | -22.3% | -0.9 |  |
-| weather_intraday | 0.02 | 20 | 35% | -28.1% | -0.9 |  |
-| weather_intraday | 0.03 | 20 | 35% | -28.1% | -0.9 |  |
-| weather_intraday | 0.05 | 20 | 35% | -28.1% | -0.9 |  |
-| weather_intraday | 0.08 | 16 | 31% | -29.1% | -0.7 |  |
-| weather_intraday | 0.12 | 13 | 23% | -32.8% | -0.7 |  |
-| weather_intraday | 0.25 | 6 | 17% | +4.2% | 0.0 |  |
-| weather | 0.02 | 214 | 32% | -30.9% | -3.1 |  |
-| weather | 0.03 | 201 | 30% | -31.0% | -2.9 |  |
-| weather | 0.05 | 179 | 28% | -31.5% | -2.7 |  |
-| weather | 0.08 | 158 | 26% | -31.7% | -2.5 |  |
-| weather | 0.12 | 136 | 23% | -32.9% | -2.3 |  |
-| weather | 0.25 | 70 | 19% | -22.3% | -0.9 |  |
+| weather_L0 | 0.02 | 217 | 32% | -31.4% | -3.2 |  |
+| weather_L0 | 0.03 | 204 | 30% | -31.4% | -3.0 |  |
+| weather_L0 | 0.05 | 182 | 28% | -32.1% | -2.8 |  |
+| weather_L0 | 0.08 | 161 | 26% | -32.2% | -2.6 |  |
+| weather_L0 | 0.12 | 138 | 22% | -33.9% | -2.4 |  |
+| weather_L0 | 0.25 | 72 | 18% | -24.5% | -1.0 |  |
+| weather_intraday | 0.02 | 23 | 35% | -32.6% | -1.1 |  |
+| weather_intraday | 0.03 | 23 | 35% | -32.6% | -1.1 |  |
+| weather_intraday | 0.05 | 23 | 35% | -32.6% | -1.1 |  |
+| weather_intraday | 0.08 | 19 | 32% | -34.5% | -1.0 |  |
+| weather_intraday | 0.12 | 15 | 20% | -41.7% | -1.0 |  |
+| weather_intraday | 0.25 | 8 | 12% | -21.9% | -0.3 |  |
+| weather | 0.02 | 217 | 32% | -31.4% | -3.2 |  |
+| weather | 0.03 | 204 | 30% | -31.4% | -3.0 |  |
+| weather | 0.05 | 182 | 28% | -32.1% | -2.8 |  |
+| weather | 0.08 | 161 | 26% | -32.2% | -2.6 |  |
+| weather | 0.12 | 138 | 22% | -33.9% | -2.4 |  |
+| weather | 0.25 | 72 | 18% | -24.5% | -1.0 |  |
 
 **Niches détectées** (labo contrefactuel, 92 cellules évaluées; ROI par $ au prix d'achat; confiance corrigée des tests multiples z=3.27; 2 moitiés chronologiques positives requises)
 
@@ -82,8 +82,8 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 
 | Cellule | n | ROI | Statut |
 |---|---|---|---|
-| weather|spr<.06 | 53 | -60.1% | À ÉVITER |
-| weather_L0|spr<.06 | 53 | -60.1% | À ÉVITER |
+| weather|spr<.06 | 54 | -58.8% | À ÉVITER |
+| weather_L0|spr<.06 | 54 | -58.8% | À ÉVITER |
 | weather|e.12-.25 | 46 | -58.6% | À ÉVITER |
 | weather_L0|e.12-.25 | 46 | -58.6% | À ÉVITER |
 
@@ -99,14 +99,14 @@ Aucune niche ne passe encore les seuils (normal tant que n est faible: il faut �
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $112.72 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
-| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $122.77 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $1.93 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Israel x Iran ceasefire continues through December 31? | YES | $96.57 | 0.79 | $122.65 | 12-31 | Pas d'anomalie de données détectée. Le marché géopolitique est valide et cohérent. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $0.19 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
 
 ## Contexte d'analyse (à coller avec le rapport dans Claude)
 
 Consigne: Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: (1) échantillons petits: ne conclus rien sur n<30 grappes; (2) les paris d'une même grappe (même sous-jacent, même jour) comptent pour un seul résultat; (3) sépare ce que les changements listés ci-dessous ont pu modifier de ce qui est antérieur; (4) traite les « Alertes automatiques » en premier; (5) ne propose aucun réglage automatique de seuil: suggestions à valider par un humain. Termine par 3 actions priorisées et ce qu'il faudra regarder dans le prochain rapport.
 
-Généré: 2026-12-31 21:01 UTC
+Généré: 2026-12-31 22:01 UTC
 
 Bot: bot3_niches_intraday | version stratégie: 2026-12-08-learn1
 
@@ -125,8 +125,8 @@ Changements livrés (dates de livraison, pas forcément de déploiement):
 - 2026-12-12 — Vetos d'exploration suivis en contrefactuel (veto_results[].explore=True) [-]
 - 2026-12-12 — Skill gate: mise plafonnée à la probation si skill live de la source < -15 % (n>=30, fenêtre 100); ne bloque pas, se libère seul [SKILL_GATE=0]
 
-Réglages actifs: GEMINI_MODE=shadow, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'crypto', 'equity', 'gemini', 'ml', 'weather'}, WEATHER_BLOCK_SKILL=-0.15, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
-Dernier cycle (2026-12-31 21:01 UTC): marchés scorés 330/330, génériques 28/28, nouveaux paris principal 0 + exploration 0
+Réglages actifs: GEMINI_MODE=shadow, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'ml', 'crypto', 'gemini', 'equity', 'weather'}, WEATHER_BLOCK_SKILL=-0.15, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
+Dernier cycle (2026-12-31 22:01 UTC): marchés scorés 335/335, génériques 28/28, nouveaux paris principal 0 + exploration 0
 Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui {'audit:REJECT': 1}; hier {'postmortem:OK': 3}
 Vetos d'exploration en attente de résolution: 1
 Familles d'exploration (grappes, 45 j): explore_crypto: keep (n=44 grappes=30 ROI/grappe +20% IC95 unilat [-32%, +72%]); explore_equity: keep (n=15 grappes=15 ROI/grappe -49% IC95 unilat [-110%, +13%]); explore_gemini: keep (n=10 grappes=10 ROI/grappe -3% IC95 unilat [-40%, +34%]); explore_ml: keep (n=3, grappes=3<10)
