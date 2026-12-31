@@ -559,7 +559,7 @@ GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_FALLBACK_MODEL = os.environ.get("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "openrouter/free")
-OPENROUTER_FALLBACK_MODEL = os.environ.get("OPENROUTER_FALLBACK_MODEL", "openrouter/free")
+OPENROUTER_FALLBACK_MODEL = os.environ.get("OPENROUTER_FALLBACK_MODEL", "google/gemma-4-31b-it:free")
 _LLM_CFG = {
     "groq": (GROQ_URL, "GROQ_API_KEY", GROQ_MODEL, GROQ_FALLBACK_MODEL),
     "openrouter": (OPENROUTER_URL, "OPENROUTER_API_KEY", OPENROUTER_MODEL, OPENROUTER_FALLBACK_MODEL),
@@ -597,6 +597,7 @@ def _call_openai_compat(provider: str, prompt: str, json_mode: bool = False,
             {"role": "user", "content": prompt},
         ],
         "temperature": temperature,
+        "max_tokens": int(os.environ.get("LLM_MAX_TOKENS", "2048")),
     }
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
@@ -631,6 +632,10 @@ def _call_openai_compat(provider: str, prompt: str, json_mode: bool = False,
                 continue
             msg = ((r.json().get("choices") or [{}])[0].get("message") or {})
             txt = (msg.get("content") or "").strip()
+            if not txt:
+                alt = (msg.get("reasoning") or msg.get("reasoning_content") or "").strip()
+                if alt and (not json_mode or ("{" in alt and "}" in alt)):
+                    txt = alt
             if txt:
                 return txt
             print(f"[{provider.upper()}] {m} empty content")
@@ -945,7 +950,7 @@ def _format_consensus_label(verdict: str, n_approve: int, n_reject: int, n_votes
     return f"STRONG APPROVE ({n_approve}/{n_votes})" if n_approve == n_votes and n_votes >= 2 else f"APPROVE ({n_approve}/{n_votes})"
 
 
-def _query_committee_router(prov: str, ctx: dict, timeout: int = 20) -> dict | None:
+def _query_committee_router(prov: str, ctx: dict, timeout: int = 35) -> dict | None:
     """Interroge un fournisseur indépendamment via llm_router (pattern Alpaca multi-LLM)."""
     try:
         import llm_router
