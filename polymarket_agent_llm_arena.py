@@ -126,7 +126,7 @@ EXPLORE_EDGE_MAX = 0.25        # au-delà: probable erreur de données, pas un e
 EXPLORE_MAX_OPEN = int(os.environ.get("EXPLORE_MAX_OPEN", "30"))
 EXPLORE_MAX_NEW = int(os.environ.get("EXPLORE_MAX_NEW", "8"))            # par cycle
 EXPLORE_MAX_FRAC = float(os.environ.get("EXPLORE_MAX_FRAC", "0.08"))        # exposition totale du livre d'exploration, en part de l'equity
-EXPLORE_MIN_Q, EXPLORE_MIN_COST = 0.15, 0.10
+EXPLORE_MIN_Q, EXPLORE_MIN_COST = 0.25, 0.25
 WEATHER_REQUIRE_INTRADAY = os.environ.get("WEATHER_REQUIRE_INTRADAY", "1") == "1"   # lead 0 sans METAR = simple prévision, déjà dans le prix
 MAIN_BOOK_ENABLED = os.environ.get("MAIN_BOOK", "0") == "1"  # V2: désactivé par défaut sur Bot 3 (ROI main -52.1%)
 GENERIC_BET = os.environ.get("GENERIC_BET", "0") == "1"   # force les paris génériques même sans skill LIVE prouvé (ml/gemini)
