@@ -11,6 +11,7 @@ permissions:
 jobs:
   check-and-commit:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       PYTHONDONTWRITEBYTECODE: "1"
 
@@ -37,5 +38,6 @@ jobs:
           git reset -- "**/__pycache__/**" "*.pyc" "*.pyo" || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: automated cloud update"
+            git pull --rebase --autostash origin main
             git push
           fi

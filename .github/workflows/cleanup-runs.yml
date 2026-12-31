@@ -12,6 +12,7 @@ permissions:
 jobs:
   delete-old-runs:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Delete workflow runs older than 7 days
         env:

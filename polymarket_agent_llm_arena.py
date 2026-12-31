@@ -2176,6 +2176,7 @@ def maybe_send_daily_email(state, equity, weights, w_weights, today, now_ts):
             f.write(png)
     if dr.send_email_html(subject, plain, html_body, png) is not False:
         state["last_email_ts"], state["last_email_date"] = now_utc().timestamp(), today   # après la création des journaux du cycle
+        save_state(state)
     return subject, html_body
 
 
