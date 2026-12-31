@@ -1351,6 +1351,19 @@ def log_snapshots(rows):
             f.write(json.dumps(r) + "\n")
 
 
+    try:
+        _snap_max = int(os.environ.get("SNAP_MAX_BYTES", str(40 * 1024 * 1024)))
+        if os.path.exists(SNAP_FILE) and os.path.getsize(SNAP_FILE) > _snap_max:
+            from collections import deque as _deque
+            with open(SNAP_FILE, "rb") as _sf:
+                _tail = _deque(_sf, maxlen=40000)
+            _tmp = SNAP_FILE + ".tmp"
+            with open(_tmp, "wb") as _tf:
+                _tf.writelines(_tail)
+            os.replace(_tmp, SNAP_FILE)
+            print(f"[SNAP] Trimmed {SNAP_FILE} to {len(_tail)} recent lines (cap {_snap_max // (1024*1024)} MB)")
+    except Exception as _e:
+        print(f"[SNAP] trim skipped: {_e}")
 def append_train_rows(rows):
     if DRY_RUN or not rows:
         return
