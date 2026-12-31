@@ -55,7 +55,7 @@
    "opened": "2026-12-05",
    "p_final": 0.8100987363922465,
    "edge": 0.025098736392246468,
-   "mark": 0.97,
+   "mark": 0.969,
    "why": "Pas d'anomalie de donn\u00e9es d\u00e9tect\u00e9e. Le march\u00e9 g\u00e9opolitique est valide et coh\u00e9rent.",
    "family": "generic",
    "audit": "APPROVE",
@@ -23200,6 +23200,12 @@
    "equity": 4888.34,
    "cash": 4654.47,
    "open": 3
+  },
+  {
+   "date": "2026-12-31",
+   "equity": 4888.21,
+   "cash": 4654.47,
+   "open": 3
   }
  ],
  "eval": {
@@ -43249,7 +43255,7 @@
    }
   },
   "2026-12-31": {
-   "equity": 4888.34,
+   "equity": 4888.21,
    "skill": {
     "stat": -0.0085,
     "ml": -0.0065,
@@ -54456,11 +54462,11 @@
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 483,
-  "pool": 505,
+  "scored_total": 457,
+  "pool": 501,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2026-12-31 13:02 UTC",
+  "ts": "2026-12-31 14:03 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -54488,7 +54494,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 150,
+  "raw": 147,
   "cands": 25
  },
  "fam_live": {
