@@ -76,15 +76,16 @@ jobs:
       EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
       EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
       # --- Gemini + ML (tout actif par défaut) ---
-      GEMINI_MODE: ${{ vars.GEMINI_MODE || 'shadow' }}
+      GEMINI_MODE: "shadow"
       GEMINI_MODEL: "gemini-3.8-flash"
       GEMINI_AUDIT: ${{ vars.GEMINI_AUDIT || '1' }}
-      GEMINI_PROBS: ${{ vars.GEMINI_PROBS || '0' }}
+      GEMINI_PROBS: "0"
       AUDIT_FAIL_CLOSED: ${{ vars.AUDIT_FAIL_CLOSED || '1' }}
       AUDIT_MAX_PER_CYCLE: ${{ vars.AUDIT_MAX_PER_CYCLE || '8' }}
       GEMINI_MIN_INTERVAL_S: ${{ vars.GEMINI_MIN_INTERVAL_S || '13.0' }}
       VETO_COMMITTEE_PROVIDERS: ${{ vars.VETO_COMMITTEE_PROVIDERS || 'gemini,groq,openrouter' }}
       VETO_COMMITTEE_MIN_REJECT: ${{ vars.VETO_COMMITTEE_MIN_REJECT || '2' }}
+      EXPLORE_AUDIT: "1"
       EXPLORE_AUDIT_SRCS: ${{ vars.EXPLORE_AUDIT_SRCS || 'weather,equity,crypto,gemini,ml' }}
       ENABLE_HGB: ${{ vars.ENABLE_HGB || '0' }}
       FAM_ML: "0"
