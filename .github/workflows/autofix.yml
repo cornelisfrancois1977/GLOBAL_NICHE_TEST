@@ -95,6 +95,8 @@ jobs:
           ]
 
           for provider, model in ladder:
+              if any(x in model.lower() for x in ('toolcall', 'tool-call', 'tool_call')):
+                  continue
               try:
                   if provider == "gemini" and gemini_key:
                       from google import genai
@@ -122,7 +124,7 @@ jobs:
                               "response_format": {"type": "json_object"},
                               "messages": [{"role": "user", "content": prompt}],
                           },
-                          timeout=60,
+                          timeout=45,
                       )
                       r.raise_for_status()
                       raw = extract_json(r.json()["choices"][0]["message"]["content"])
@@ -137,7 +139,7 @@ jobs:
                               "temperature": 0.0,
                               "messages": [{"role": "user", "content": prompt}],
                           },
-                          timeout=60,
+                          timeout=45,
                       )
                       r.raise_for_status()
                       raw = extract_json(r.json()["choices"][0]["message"]["content"])

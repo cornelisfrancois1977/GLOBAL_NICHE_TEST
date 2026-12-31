@@ -1547,7 +1547,7 @@ def settle_all(state):
             state["veto_results"] = state["veto_results"][-300:]
         evaluate_snapshot(state, mid, out)
         n += 1
-    cutoff = now_utc().timestamp() - 120 * 86400
+    cutoff = now_utc().timestamp() - 45 * 86400
     state["pending_eval"] = {k: v for k, v in state["pending_eval"].items() if v["ts"] > cutoff}
     old = (now_utc() - timedelta(days=60)).strftime("%Y-%m-%d")
     state["vetoes_open"] = {k: v for k, v in state["vetoes_open"].items() if v["date"] > old}

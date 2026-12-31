@@ -106,8 +106,7 @@ _BASIC_HINTS = (
 )
 _SKIP_MODEL_SUBSTRINGS = (
     "whisper", "tts", "audio", "transcribe", "embed", "rerank", "guard", "safety",
-    "image", "nano-banana", "veo", "lyria", "omni", "live", "moderation", "robotics",
-    "toolcall", "tool-call", "tool_call",
+    "image", "nano-banana", "veo", "lyria", "omni", "live", "moderation", "robotics", "toolcall", "tool-call", "tool_call",
 )
 
 LLM_DEFAULT_TASK = os.environ.get("LLM_DEFAULT_TASK", "reasoning").strip().lower()
