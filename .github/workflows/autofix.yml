@@ -153,6 +153,9 @@ jobs:
 
           patch = Patch.model_validate_json(raw)
           target = pathlib.Path(patch.file)
+          if not target.is_file():
+              print(f"Skipping autofix: target file {patch.file!r} does not exist (non-patchable error).")
+              raise SystemExit(0)
           text = target.read_text()
           if patch.search not in text:
               raise RuntimeError(f"Search block not found in {patch.file}")
