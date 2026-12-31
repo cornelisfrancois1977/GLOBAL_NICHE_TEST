@@ -78,9 +78,9 @@ jobs:
       # --- Gemini + ML (tout actif par défaut) ---
       GEMINI_MODE: "shadow"
       GEMINI_MODEL: "gemini-3.8-flash"
-      GEMINI_AUDIT: ${{ vars.GEMINI_AUDIT || '1' }}
+      GEMINI_AUDIT: "1"
       GEMINI_PROBS: "0"
-      AUDIT_FAIL_CLOSED: ${{ vars.AUDIT_FAIL_CLOSED || '1' }}
+      AUDIT_FAIL_CLOSED: "1"
       AUDIT_MAX_PER_CYCLE: ${{ vars.AUDIT_MAX_PER_CYCLE || '8' }}
       GEMINI_MIN_INTERVAL_S: ${{ vars.GEMINI_MIN_INTERVAL_S || '13.0' }}
       VETO_COMMITTEE_PROVIDERS: ${{ vars.VETO_COMMITTEE_PROVIDERS || 'gemini,groq,openrouter' }}
@@ -95,17 +95,17 @@ jobs:
       MAX_NEW_BETS_PER_CYCLE: ${{ vars.MAX_NEW_BETS_PER_CYCLE || '6' }}
       # --- Familles de marchés ---
       GENERIC: ${{ vars.GENERIC || '1' }}
-      WEATHER: ${{ vars.WEATHER || '0' }}
+      WEATHER: "0"
       METAR: ${{ vars.METAR || '1' }}
       CRYPTO: ${{ vars.CRYPTO || '1' }}
       EQUITY: "0"
       NICHE: ${{ vars.NICHE || '1' }}
       NICHE_LIST: ${{ vars.NICHE_LIST || 'econ,baserate' }}
       NICHE_MAX_POS_FRAC: ${{ vars.NICHE_MAX_POS_FRAC || '0.01' }}
-      WEATHER_EXPLORE_W: ${{ vars.WEATHER_EXPLORE_W || '0.35' }}
-      CRYPTO_EXPLORE_W: ${{ vars.CRYPTO_EXPLORE_W || '0.30' }}
+      WEATHER_EXPLORE_W: "0"
+      CRYPTO_EXPLORE_W: "0.50"
       EQUITY_EXPLORE_W: "0"
-      NICHE_EXPLORE_W: ${{ vars.NICHE_EXPLORE_W || '0.30' }}
+      NICHE_EXPLORE_W: "0.50"
       # --- Email ---
       EMAIL_HOUR_UTC: ${{ vars.EMAIL_HOUR_UTC || '23' }}
       FORCE_EMAIL: ${{ (inputs.force_email && '1') || (vars.FORCE_EMAIL || '0') }}
