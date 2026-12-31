@@ -87,7 +87,7 @@ jobs:
       VETO_COMMITTEE_MIN_REJECT: ${{ vars.VETO_COMMITTEE_MIN_REJECT || '2' }}
       EXPLORE_AUDIT_SRCS: ${{ vars.EXPLORE_AUDIT_SRCS || 'weather,equity,crypto,gemini,ml' }}
       ENABLE_HGB: ${{ vars.ENABLE_HGB || '0' }}
-      FAM_ML: ${{ vars.FAM_ML || '1' }}
+      FAM_ML: ${{ vars.FAM_ML || '0' }}
       # --- Capital et limites ---
       PAPER_BANKROLL: ${{ vars.PAPER_BANKROLL || '1000' }}
       MAX_OPEN_BETS: ${{ vars.MAX_OPEN_BETS || '30' }}
