@@ -34,7 +34,7 @@
    "opened": "2026-12-05",
    "p_final": 0.08613394642236429,
    "edge": 0.058866053577635746,
-   "mark": 0.998,
+   "mark": 0.999,
    "why": "Aucun bogue de donn\u00e9es d\u00e9tect\u00e9. Les r\u00e8gles et la source de r\u00e9solution sont claires pour le pari sur l'indice Ornn H100 en d\u00e9cembre 2026.",
    "family": "generic",
    "audit": "APPROVE",
@@ -12985,6 +12985,30 @@
    "spread": 0.020000000000000004,
    "dl": 3.9577060204275227,
    "ev": "1619157"
+  },
+  "8046488": {
+   "ts": 1798833656.313553,
+   "p_mkt": 0.0505,
+   "stat": 0.033445176729015244,
+   "ml": 0.04087658831897001,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.05049999999999999,
+   "x": {
+    "logit_p": -2.9339621939710265,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 1.5839752393346775
+   },
+   "wspec": null,
+   "ask": 0.051,
+   "bid": 0.05,
+   "liq": 32702.30538,
+   "spread": 0.000999999999999994,
+   "dl": 3.8742938337143924,
+   "ev": "1619157"
   }
  },
  "cooldown": {
@@ -16818,6 +16842,12 @@
   {
    "date": "2027-01-01",
    "equity": 4892.14,
+   "cash": 4777.49,
+   "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
   }
@@ -37411,7 +37441,7 @@
    }
   },
   "2027-01-01": {
-   "equity": 4892.14,
+   "equity": 4892.25,
    "skill": {
     "stat": -0.0032,
     "ml": -0.0154,
@@ -37451,8 +37481,8 @@
   }
  },
  "fam_ml": {},
- "last_email_ts": 1798747434.398343,
- "last_email_date": "2026-12-31",
+ "last_email_ts": 1798833684.169906,
+ "last_email_date": "2027-01-01",
  "weather_events": 572,
  "weather_cal": {
   "RJTT": [
@@ -49630,18 +49660,18 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 23
+   "postmortem:EMPTY": 24
   }
  },
  "versions": {
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 283,
-  "pool": 283,
+  "scored_total": 284,
+  "pool": 284,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2027-01-01 19:00 UTC",
+  "ts": "2027-01-01 20:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -49669,7 +49699,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 115,
+  "raw": 116,
   "cands": 25
  },
  "fam_live": {
