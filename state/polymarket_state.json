@@ -14472,6 +14472,30 @@
    "spread": 0.010000000000000009,
    "dl": 1.082750822349831,
    "ev": "1616615"
+  },
+  "8161768": {
+   "ts": 1798812047.075572,
+   "p_mkt": 0.785,
+   "stat": 0.8296737691798824,
+   "ml": 0.8485693075726511,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.785,
+   "x": {
+    "logit_p": 1.2950456896547458,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 1.2876642622480192
+   },
+   "wspec": null,
+   "ask": 0.8,
+   "bid": 0.77,
+   "liq": 28040.8517,
+   "spread": 0.030000000000000027,
+   "dl": 2.6243112209825603,
+   "ev": "1629305"
   }
  },
  "cooldown": {
@@ -18185,6 +18209,12 @@
   {
    "date": "2027-01-01",
    "equity": 4890.4,
+   "cash": 4777.49,
+   "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.14,
    "cash": 4777.49,
    "open": 2
   },
@@ -50894,18 +50924,18 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 16
+   "postmortem:EMPTY": 17
   }
  },
  "versions": {
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 321,
-  "pool": 321,
-  "gen_items": 25,
-  "gen_scored": 25,
-  "ts": "2027-01-01 13:00 UTC",
+  "scored_total": 319,
+  "pool": 319,
+  "gen_items": 26,
+  "gen_scored": 26,
+  "ts": "2027-01-01 14:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -50933,7 +50963,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 137,
+  "raw": 138,
   "cands": 25
  },
  "fam_live": {
