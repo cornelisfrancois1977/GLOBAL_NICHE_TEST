@@ -2182,22 +2182,6 @@
     "last_obs": "2026-10-01"
    }
   },
-  "1144471": {
-   "ts": 1796481967.592078,
-   "p_mkt": 0.2215,
-   "stat": 0.19344422923243984,
-   "ml": 0.2413933052845107,
-   "gemini": null,
-   "final": 0.23083229262086058,
-   "x": {
-    "logit_p": -1.2569464017888625,
-    "chg_1d": 0.1725,
-    "chg_7d": 0.199,
-    "std_7d": 0.03549796734810775,
-    "log_days": 3.3174912138192383
-   },
-   "wspec": null
-  },
   "678416": {
    "ts": 1796481967.592078,
    "p_mkt": 0.189,
@@ -2444,30 +2428,6 @@
    "dl": 13.998470682661843,
    "ev": "1045598"
   },
-  "6993355": {
-   "ts": 1797570058.757311,
-   "p_mkt": 0.065,
-   "stat": 0.04217098612918338,
-   "ml": 0.052479026208753006,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.06499999999999999,
-   "x": {
-    "logit_p": -2.66615925939305,
-    "chg_1d": 0.0,
-    "chg_7d": 0.0,
-    "std_7d": 0.0,
-    "log_days": 2.707948242061254
-   },
-   "wspec": null,
-   "ask": 0.07,
-   "bid": 0.06,
-   "liq": 81301.72621216,
-   "spread": 0.010000000000000009,
-   "dl": 13.998470692350356,
-   "ev": "1373408"
-  },
   "7277636": {
    "ts": 1797570058.757311,
    "p_mkt": 0.075,
@@ -2707,30 +2667,6 @@
    "spread": 0.010000000000000009,
    "dl": 10.915270192476886,
    "ev": "1445704"
-  },
-  "678778": {
-   "ts": 1797897673.094464,
-   "p_mkt": 0.0725,
-   "stat": 0.05000115636885017,
-   "ml": 0.05873882309383159,
-   "gemini": null,
-   "groq": null,
-   "openrouter": null,
-   "final": 0.07249999999999998,
-   "x": {
-    "logit_p": -2.5489062326209613,
-    "chg_1d": 0.0,
-    "chg_7d": 0.0,
-    "std_7d": 0.0,
-    "log_days": 2.416510246138725
-   },
-   "wspec": null,
-   "ask": 0.087,
-   "bid": 0.058,
-   "liq": 49636.460056042,
-   "spread": 0.02899999999999999,
-   "dl": 10.20668243251189,
-   "ev": "79932"
   },
   "5426105": {
    "ts": 1797901255.165747,
@@ -13192,6 +13128,606 @@
    "spread": 0.009999999999999995,
    "dl": 4.374197565416495,
    "ev": "1619157"
+  },
+  "8161048": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.9855,
+   "crypto": 0.995,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9855,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1100.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.998,
+   "bid": 0.973,
+   "liq": 16855.59746,
+   "spread": 0.025000000000000022,
+   "dl": 6.332651513356853,
+   "ev": "1647088"
+  },
+  "8161051": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.9845,
+   "crypto": 0.995,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9845,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1200.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.997,
+   "bid": 0.972,
+   "liq": 16552.15761,
+   "spread": 0.025000000000000022,
+   "dl": 6.332651512987084,
+   "ev": "1647088"
+  },
+  "8161053": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.976,
+   "crypto": 0.9921631555798728,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.9760000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1300.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.993,
+   "bid": 0.959,
+   "liq": 17407.65699,
+   "spread": 0.03400000000000003,
+   "dl": 6.332651512614555,
+   "ev": "1647088"
+  },
+  "8161055": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.96,
+   "crypto": 0.9616333679361604,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.96,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1400.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.98,
+   "bid": 0.94,
+   "liq": 17048.1286,
+   "spread": 0.040000000000000036,
+   "dl": 6.3326515122447855,
+   "ev": "1647088"
+  },
+  "8161057": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.83,
+   "crypto": 0.8253933542442451,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.83,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1500.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.85,
+   "bid": 0.81,
+   "liq": 17482.6941,
+   "spread": 0.039999999999999925,
+   "dl": 6.332651511886054,
+   "ev": "1647088"
+  },
+  "8161059": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.51,
+   "crypto": 0.4877792164422097,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.51,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1600.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.52,
+   "bid": 0.5,
+   "liq": 20091.6042,
+   "spread": 0.020000000000000018,
+   "dl": 6.332651511516284,
+   "ev": "1647088"
+  },
+  "8161061": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.19,
+   "crypto": 0.17452442816534908,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.18999999999999997,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1700.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.2,
+   "bid": 0.18,
+   "liq": 18384.1151,
+   "spread": 0.020000000000000018,
+   "dl": 6.3326515111216795,
+   "ev": "1647088"
+  },
+  "8161063": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.05,
+   "crypto": 0.050022897467672855,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.05000000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1800.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.07,
+   "bid": 0.03,
+   "liq": 21130.6139,
+   "spread": 0.04000000000000001,
+   "dl": 6.332651510729834,
+   "ev": "1647088"
+  },
+  "8161065": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.0225,
+   "crypto": 0.015176332418666227,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.022499999999999992,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 1900.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.039,
+   "bid": 0.006,
+   "liq": 16162.79345,
+   "spread": 0.033,
+   "dl": 6.332651510335229,
+   "ev": "1647088"
+  },
+  "8161067": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.0175,
+   "crypto": 0.005339005027431565,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.017500000000000005,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 2000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.033,
+   "bid": 0.002,
+   "liq": 17255.17942,
+   "spread": 0.031,
+   "dl": 6.332651509976498,
+   "ev": "1647088"
+  },
+  "8161069": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.014,
+   "crypto": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.014000000000000005,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 2100.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.025,
+   "bid": 0.003,
+   "liq": 17745.25336,
+   "spread": 0.022000000000000002,
+   "dl": 6.332651509606728,
+   "ev": "1647088"
+  },
+  "8161070": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.022,
+   "crypto": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.022,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "below",
+    "lo": null,
+    "hi": 1100.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.034,
+   "bid": 0.01,
+   "liq": 12255.28008,
+   "spread": 0.024,
+   "dl": 6.332651509247996,
+   "ev": "1647090"
+  },
+  "8161071": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.022,
+   "crypto": 0.005,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.022,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1100.0,
+    "hi": 1200.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.034,
+   "bid": 0.01,
+   "liq": 11383.813,
+   "spread": 0.024,
+   "dl": 6.332651508853392,
+   "ev": "1647090"
+  },
+  "8161073": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.0245,
+   "crypto": 0.006058109759655619,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.024500000000000004,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1200.0,
+    "hi": 1300.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.039,
+   "bid": 0.01,
+   "liq": 11842.56251,
+   "spread": 0.028999999999999998,
+   "dl": 6.332651508505697,
+   "ev": "1647090"
+  },
+  "8161075": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.0385,
+   "crypto": 0.03052978746470504,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.038500000000000006,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1300.0,
+    "hi": 1400.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.061,
+   "bid": 0.016,
+   "liq": 11041.58064,
+   "spread": 0.045,
+   "dl": 6.332651508171801,
+   "ev": "1647090"
+  },
+  "8161085": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.039,
+   "crypto": 0.034846564912968114,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.03900000000000001,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1800.0,
+    "hi": 1900.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.068,
+   "bid": 0.01,
+   "liq": 11653.74673,
+   "spread": 0.058,
+   "dl": 6.332651506309156,
+   "ev": "1647090"
+  },
+  "8161087": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.025,
+   "crypto": 0.009837327331287726,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.025000000000000005,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1900.0,
+    "hi": 2000.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.04,
+   "bid": 0.01,
+   "liq": 10274.82073,
+   "spread": 0.03,
+   "dl": 6.332651505972501,
+   "ev": "1647090"
+  },
+  "8161089": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.0225,
+   "crypto": 0.005339004986280371,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.022499999999999992,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "above",
+    "lo": 2000.0,
+    "hi": null,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1601.41,
+    "tau_h": 151.98,
+    "vol_ann": 0.573,
+    "iv_ann": 0.629
+   },
+   "ask": 0.035,
+   "bid": 0.01,
+   "liq": 9892.00361,
+   "spread": 0.025,
+   "dl": 6.332651505635845,
+   "ev": "1647090"
+  },
+  "8094169": {
+   "ts": 1798794047.749912,
+   "p_mkt": 0.2775,
+   "stat": 0.26020938497837126,
+   "ml": 0.30160207334403555,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.2775,
+   "x": {
+    "logit_p": -0.9568964868000979,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 0.8470135821365287
+   },
+   "wspec": null,
+   "ask": 0.284,
+   "bid": 0.271,
+   "liq": 18918.04092522,
+   "spread": 0.012999999999999956,
+   "dl": 1.3326701116893027,
+   "ev": "1631849"
   }
  },
  "cooldown": {
@@ -16955,6 +17491,12 @@
    "equity": 4892.14,
    "cash": 4777.49,
    "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.14,
+   "cash": 4777.49,
+   "open": 2
   }
  ],
  "eval": {
@@ -17886,6 +18428,18 @@
    [
     0.017648,
     0.02706
+   ],
+   [
+    0.001778,
+    0.004225
+   ],
+   [
+    0.037421,
+    0.049062
+   ],
+   [
+    0.902498,
+    0.860256
    ]
   ],
   "ml": [
@@ -18816,6 +19370,18 @@
    [
     0.02438,
     0.02706
+   ],
+   [
+    0.002754,
+    0.004225
+   ],
+   [
+    0.058271,
+    0.049062
+   ],
+   [
+    0.885973,
+    0.860256
    ]
   ],
   "gemini": [
@@ -19233,18 +19799,6 @@
    ]
   ],
   "final": [
-   [
-    0.001122,
-    0.001122
-   ],
-   [
-    0.0289,
-    0.0289
-   ],
-   [
-    3.6e-05,
-    3.6e-05
-   ],
    [
     0.001521,
     0.001521
@@ -21232,6 +21786,18 @@
    [
     0.025751,
     0.02706
+   ],
+   [
+    0.004225,
+    0.004225
+   ],
+   [
+    0.053284,
+    0.049062
+   ],
+   [
+    0.860256,
+    0.860256
    ]
   ],
   "weather": [
@@ -34947,13 +35513,13 @@
  },
  "model_info": {
   "skill": {
-   "platt": -0.0207,
-   "logit": 0.0074,
-   "hgb": -0.0252
+   "platt": -0.0208,
+   "logit": 0.0073,
+   "hgb": -0.029
   },
   "ml": "logit",
-  "n_rows": 875,
-  "n_markets": 482,
+  "n_rows": 878,
+  "n_markets": 485,
   "date": "2027-01-01"
  },
  "journal": [
@@ -37480,21 +38046,21 @@
   "2027-01-01": {
    "equity": 4892.14,
    "skill": {
-    "stat": -0.003,
-    "ml": -0.0149,
+    "stat": -0.0039,
+    "ml": -0.0156,
     "weather": -3.8029,
     "crypto": -0.5326,
     "equity": -0.5421,
     "gemini": -0.4101,
     "groq": null,
     "openrouter": null,
-    "final": 0.0029,
+    "final": 0.0025,
     "niche_baserate": null,
     "niche_econ": null
    },
    "n": {
-    "stat": 232,
-    "ml": 232,
+    "stat": 235,
+    "ml": 235,
     "weather": 500,
     "crypto": 500,
     "equity": 120,
@@ -49524,18 +50090,18 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 11
+   "postmortem:EMPTY": 12
   }
  },
  "versions": {
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 224,
-  "pool": 224,
+  "scored_total": 302,
+  "pool": 302,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2027-01-01 08:03 UTC",
+  "ts": "2027-01-01 09:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -49563,7 +50129,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 127,
+  "raw": 131,
   "cands": 25
  },
  "fam_live": {
