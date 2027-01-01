@@ -18829,6 +18829,12 @@
    "equity": 4892.14,
    "cash": 4777.49,
    "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.14,
+   "cash": 4777.49,
+   "open": 2
   }
  ],
  "eval": {
@@ -50996,18 +51002,18 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 6
+   "postmortem:EMPTY": 7
   }
  },
  "versions": {
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 323,
-  "pool": 323,
+  "scored_total": 276,
+  "pool": 318,
   "gen_items": 26,
   "gen_scored": 26,
-  "ts": "2027-01-01 04:01 UTC",
+  "ts": "2027-01-01 05:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -51035,7 +51041,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 126,
+  "raw": 119,
   "cands": 25
  },
  "fam_live": {
