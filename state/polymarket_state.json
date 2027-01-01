@@ -14496,6 +14496,62 @@
    "spread": 0.030000000000000027,
    "dl": 2.6243112209825603,
    "ev": "1629305"
+  },
+  "8161062": {
+   "ts": 1798815646.217191,
+   "p_mkt": 0.1,
+   "crypto": 0.09569743250564122,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.10000000000000002,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 52000.0,
+    "hi": 54000.0,
+    "strike": null,
+    "end_ts": 1799341200.0,
+    "date": "2027-01-07",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 49048.32,
+    "tau_h": 145.98,
+    "vol_ann": 0.536,
+    "iv_ann": 0.581
+   },
+   "ask": 0.13,
+   "bid": 0.07,
+   "liq": 17483.2859,
+   "spread": 0.06,
+   "dl": 6.082588172025151,
+   "ev": "1647089"
+  },
+  "8139996": {
+   "ts": 1798815646.217191,
+   "p_mkt": 0.6,
+   "stat": 0.6325319596133181,
+   "ml": 0.6557626808578633,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.6,
+   "x": {
+    "logit_p": 0.4054651081081642,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 2.5322611130878365
+   },
+   "wspec": null,
+   "ask": 0.61,
+   "bid": 0.59,
+   "liq": 24358.56156946,
+   "spread": 0.020000000000000018,
+   "dl": 11.58192314862377,
+   "ev": "1525658"
   }
  },
  "cooldown": {
@@ -18209,6 +18265,12 @@
   {
    "date": "2027-01-01",
    "equity": 4890.4,
+   "cash": 4777.49,
+   "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.14,
    "cash": 4777.49,
    "open": 2
   },
@@ -50924,18 +50986,18 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 17
+   "postmortem:EMPTY": 18
   }
  },
  "versions": {
   "2026-12-08-learn1": "2026-12-08"
  },
  "diag": {
-  "scored_total": 319,
-  "pool": 319,
-  "gen_items": 26,
-  "gen_scored": 26,
-  "ts": "2027-01-01 14:01 UTC",
+  "scored_total": 318,
+  "pool": 318,
+  "gen_items": 24,
+  "gen_scored": 24,
+  "ts": "2027-01-01 15:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -50963,7 +51025,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2026-12-08-learn1"
   },
-  "raw": 138,
+  "raw": 133,
   "cands": 25
  },
  "fam_live": {
