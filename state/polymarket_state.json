@@ -16850,6 +16850,12 @@
    "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.25,
+   "cash": 4777.49,
+   "open": 2
   }
  ],
  "eval": {
@@ -49660,18 +49666,19 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 24
+   "postmortem:EMPTY": 25
   }
  },
  "versions": {
-  "2026-12-08-learn1": "2026-12-08"
+  "2026-12-08-learn1": "2026-12-08",
+  "2027-01-01-opt1": "2027-01-01"
  },
  "diag": {
-  "scored_total": 284,
-  "pool": 284,
+  "scored_total": 283,
+  "pool": 303,
   "gen_items": 27,
   "gen_scored": 27,
-  "ts": "2027-01-01 20:01 UTC",
+  "ts": "2027-01-01 21:00 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -49697,9 +49704,9 @@
    "SKILL_GATE": null,
    "GENERIC_ENABLED": true,
    "GENERIC_BET": false,
-   "STRATEGY_VERSION": "2026-12-08-learn1"
+   "STRATEGY_VERSION": "2027-01-01-opt1"
   },
-  "raw": 116,
+  "raw": 114,
   "cands": 25
  },
  "fam_live": {
