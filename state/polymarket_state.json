@@ -2157,7 +2157,7 @@
    "ver": null,
    "tier": null,
    "outcome": "YES",
-   "comment": null
+   "comment": "Succ\u00e8s du mod\u00e8le : bonne lecture g\u00e9opolitique et calibration coh\u00e9rente. Le\u00e7on : un edge aussi faible (~2,5 %) reste tr\u00e8s risqu\u00e9 sur des march\u00e9s binaires volatils ; exiger une marge de s\u00e9curit\u00e9 sup\u00e9rieure pour mieux r\u00e9mun\u00e9rer le risque de queue."
   }
  ],
  "pending_eval": {
@@ -16818,6 +16818,12 @@
   {
    "date": "2027-01-01",
    "equity": 4892.14,
+   "cash": 4777.49,
+   "open": 2
+  },
+  {
+   "date": "2027-01-01",
+   "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
   },
@@ -49656,7 +49662,8 @@
    "postmortem:EMPTY": 1
   },
   "2027-01-01": {
-   "postmortem:EMPTY": 26
+   "postmortem:EMPTY": 26,
+   "postmortem:OK": 1
   }
  },
  "versions": {
@@ -49664,11 +49671,11 @@
   "2027-01-01-opt1": "2027-01-01"
  },
  "diag": {
-  "scored_total": 283,
-  "pool": 321,
+  "scored_total": 284,
+  "pool": 322,
   "gen_items": 26,
   "gen_scored": 26,
-  "ts": "2027-01-01 22:01 UTC",
+  "ts": "2027-01-01 22:39 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -49696,7 +49703,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2027-01-01-opt1"
   },
-  "raw": 113,
+  "raw": 118,
   "cands": 25
  },
  "fam_live": {
