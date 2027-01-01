@@ -1,11 +1,11 @@
-## Polymarket paper — 2027-01-01 17:01 UTC
+## Polymarket paper — 2027-01-01 18:01 UTC
 
-Equity $4,890.40 (départ $5,000, -2.2%) | cash $4,777.49 | 2 paris ouverts | exposition $134.64
+Equity $4,892.14 (départ $5,000, -2.2%) | cash $4,777.49 | 2 paris ouverts | exposition $134.64
 Paris clos: 87 | taux de réussite 48% | ROI sur mises -8.0%
 
 **Poids appris:** stat 0%, ml 0%, gemini 0% (le prix garde 100%)
-**Skill backtest vs prix (Brier):** {'platt': -0.0134, 'logit': 0.0113, 'hgb': -0.0071} sur 489 marchés
-**Skill LIVE vs prix (résolutions réelles):** stat: -0.3% (n=239) | ml: -1.5% (n=239) | gemini: -41.0% (n=104) | groq: n=0, trop tôt | openrouter: n=0, trop tôt | weather: -303.9% (n=500) | crypto: -53.3% (n=500) | equity: -54.2% (n=120) | final: +0.2% (n=500) | weather_raw: -187.2% (n=500) | weather_ml: -0.9% (n=500) | crypto_raw: -4.6% (n=500) | crypto_ml: -95.7% (n=500) | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
+**Skill backtest vs prix (Brier):** {'platt': -0.022, 'logit': 0.0062, 'hgb': -0.0159} sur 490 marchés
+**Skill LIVE vs prix (résolutions réelles):** stat: -0.3% (n=240) | ml: -1.5% (n=240) | gemini: -41.0% (n=104) | groq: n=0, trop tôt | openrouter: n=0, trop tôt | weather: -303.9% (n=500) | crypto: -52.3% (n=500) | equity: -54.2% (n=120) | final: +0.2% (n=500) | weather_raw: -187.2% (n=500) | weather_ml: -0.9% (n=500) | crypto_raw: -4.6% (n=500) | crypto_ml: -95.7% (n=500) | equity_raw: n=0, trop tôt | equity_ml: n=0, trop tôt
 **Météo:** poids 0% | 572 événements résolus (preuve requise: 25) | biais °C / échelle sigma: RJTT +0.2/x0.95, ZGSZ -0.4/x0.85, VILK -0.4/x0.92, LFPB +0.3/x0.84, KLGA +0.2/x0.89, KHOU +0.4/x0.89, KSEA +0.1/x0.69, MPMG +0.2/x0.77, ZUCK -0.1/x0.80, MMMX -0.1/x0.83, EFHK +0.1/x0.70, KMIA +0.4/x0.87, CYYZ +0.3/x0.70, EPWA +0.7/x0.78, VHHH +0.3/x0.94, ZUUU +0.1/x1.08, LTAC +0.4/x1.01, LLBG +0.2/x0.94, KORD +0.3/x0.82, ZSQD +0.0/x0.92, LEMD -0.1/x1.16, FACT +0.1/x0.81, KAUS +0.4/x0.85, OPKC +0.5/x0.84, KLAX +0.2/x0.77, SAEZ +0.3/x0.98, RKSI +0.2/x0.80, EGLC +0.3/x0.67, EDDM -0.4/x1.19, UUWW +0.1/x0.75, KDAL +0.3/x0.86, NZWN +1.2/x1.16, KDEN -0.1/x0.96, KSFO +0.0/x0.92, EHAM +0.0/x0.67, OEJN +0.6/x0.76, LTFM +0.2/x0.72, ZHHH -0.0/x1.09, RKPK +0.1/x1.17, WMKK +0.4/x0.87, ZSPD +0.4/x1.01, KATL +0.2/x0.87, LIMC +0.3/x0.87, ZBAA +1.0/x0.95, SBGR +0.1/x0.82, ZGGG +0.1/x1.19, RCSS +0.8/x0.86, RPLL +0.2/x1.02, WSSS +0.5/x0.96
 **Météo skill par horizon:** lead 0: -371.5% (n=489) | lead 1: -14.1% (n=11) | mise autorisée aux horizons [0]
 **Paris génériques:** bloqués (ml/gemini sans skill LIVE prouvé)
@@ -23,7 +23,7 @@ Exploration ouverte: 0 paris, $0.00 exposés
 
 | Source | Edge ≥ | n | Réussite | ROI | t | |
 |---|---|---|---|---|---|---|
-| crypto | 0.02 | 170 | 54% | -12.0% | -1.4 |  |
+| crypto | 0.02 | 171 | 54% | -12.5% | -1.5 |  |
 | crypto | 0.03 | 139 | 48% | -14.7% | -1.5 |  |
 | crypto | 0.05 | 111 | 43% | -14.6% | -1.2 |  |
 | crypto | 0.08 | 74 | 35% | -22.5% | -1.4 |  |
@@ -106,13 +106,13 @@ Exploration ouverte: 0 paris, $0.00 exposés
 | Pari | Côté | Mise | Entrée | Valeur | Fin | Commentaire Gemini |
 |---|---|---|---|---|---|---|
 | Will the average Ornn H100 rental price in December 2026 be above $3.20? | NO | $96.57 | 0.85 | $112.72 | 01-01 | Aucun bogue de données détecté. Les règles et la source de résolution sont claires pour le pari sur l'indice Ornn H100 en décembre 2026. |
-| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $0.19 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
+| Will Avengers: Doomsday be the top grossing movie of 2026? | YES | $38.07 | 0.20 | $1.93 | 01-08 | Aucun bogue de données détecté. Les règles et les sources de résolution sont claires. |
 
 ## Contexte d'analyse (à coller avec le rapport dans Claude)
 
 Consigne: Tu analyses un rapport de paper trading Polymarket (3 bots comparés ou un seul). Règles: (1) échantillons petits: ne conclus rien sur n<30 grappes; (2) les paris d'une même grappe (même sous-jacent, même jour) comptent pour un seul résultat; (3) sépare ce que les changements listés ci-dessous ont pu modifier de ce qui est antérieur; (4) traite les « Alertes automatiques » en premier; (5) ne propose aucun réglage automatique de seuil: suggestions à valider par un humain. Termine par 3 actions priorisées et ce qu'il faudra regarder dans le prochain rapport.
 
-Généré: 2027-01-01 17:01 UTC
+Généré: 2027-01-01 18:01 UTC
 
 Bot: bot3_niches_intraday | version stratégie: 2026-12-08-learn1
 
@@ -131,8 +131,8 @@ Changements livrés (dates de livraison, pas forcément de déploiement):
 - 2026-12-12 — Vetos d'exploration suivis en contrefactuel (veto_results[].explore=True) [-]
 - 2026-12-12 — Skill gate: mise plafonnée à la probation si skill live de la source < -15 % (n>=30, fenêtre 100); ne bloque pas, se libère seul [SKILL_GATE=0]
 
-Réglages actifs: GEMINI_MODE=shadow, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'crypto', 'weather', 'equity', 'ml', 'gemini'}, WEATHER_BLOCK_SKILL=-0.15, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
-Dernier cycle (2027-01-01 17:00 UTC): marchés scorés 283/327, génériques 27/27, nouveaux paris principal 0 + exploration 0
-Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui {'postmortem:EMPTY': 21}; hier {'audit:REJECT': 1, 'postmortem:EMPTY': 1}
+Réglages actifs: GEMINI_MODE=shadow, GEMINI_PROBS=False, GEMINI_AUDIT=True, GEMINI_HARM_SKILL=-0.3, EXPLORE_BANDIT=True, EXPLORE_ANTI_NICHE=True, EXPLORE_QUARANTINE=True, EXPLORE_BREAKER=True, EXPLORE_AUDIT=True, EXPLORE_AUDIT_SRCS={'weather', 'equity', 'gemini', 'crypto', 'ml'}, WEATHER_BLOCK_SKILL=-0.15, HIST_MAX=25, GENERIC_ENABLED=True, GENERIC_BET=False, STRATEGY_VERSION=2026-12-08-learn1
+Dernier cycle (2027-01-01 18:01 UTC): marchés scorés 286/286, génériques 27/27, nouveaux paris principal 0 + exploration 0
+Gemini (usage brut): dernier jour avec appels de probabilités 2026-12-11; aujourd'hui {'postmortem:EMPTY': 22}; hier {'audit:REJECT': 1, 'postmortem:EMPTY': 1}
 Vetos d'exploration en attente de résolution: 0
 Familles d'exploration (grappes, 45 j): explore_crypto: keep (n=44 grappes=30 ROI/grappe +20% IC95 unilat [-32%, +72%]); explore_equity: keep (n=15 grappes=15 ROI/grappe -49% IC95 unilat [-110%, +13%]); explore_gemini: keep (n=10 grappes=10 ROI/grappe -3% IC95 unilat [-40%, +34%]); explore_ml: keep (n=3, grappes=3<10)
