@@ -13911,6 +13911,38 @@
    "spread": 0.009999999999999995,
    "dl": 2.7902779180446156,
    "ev": "1588364"
+  },
+  "8176513": {
+   "ts": 1798887646.318543,
+   "p_mkt": 0.091,
+   "crypto": 0.09526416268667083,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.09099999999999998,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1300.0,
+    "hi": 1400.0,
+    "strike": null,
+    "end_ts": 1799427600.0,
+    "date": "2027-01-08",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1528.2,
+    "tau_h": 149.98,
+    "vol_ann": 0.607,
+    "iv_ann": 0.665
+   },
+   "ask": 0.119,
+   "bid": 0.063,
+   "liq": 11205.05142,
+   "spread": 0.055999999999999994,
+   "dl": 6.249389746586481,
+   "ev": "1651413"
   }
  },
  "cooldown": {
@@ -17830,6 +17862,12 @@
    "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
+  },
+  {
+   "date": "2027-01-02",
+   "equity": 4892.37,
+   "cash": 4890.43,
+   "open": 1
   },
   {
    "date": "2027-01-02",
@@ -51015,7 +51053,7 @@
    "postmortem:OK": 1
   },
   "2027-01-02": {
-   "postmortem:EMPTY": 3
+   "postmortem:EMPTY": 4
   }
  },
  "versions": {
@@ -51027,7 +51065,7 @@
   "pool": 356,
   "gen_items": 24,
   "gen_scored": 24,
-  "ts": "2027-01-02 10:01 UTC",
+  "ts": "2027-01-02 11:00 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -51055,7 +51093,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2027-01-01-opt1"
   },
-  "raw": 120,
+  "raw": 121,
   "cands": 25
  },
  "fam_live": {
