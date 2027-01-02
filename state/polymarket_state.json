@@ -12985,6 +12985,54 @@
    "spread": 0.000999999999999994,
    "dl": 3.8742938337143924,
    "ev": "1619157"
+  },
+  "8085133": {
+   "ts": 1798848065.639087,
+   "p_mkt": 0.0505,
+   "stat": 0.03407521223983621,
+   "ml": 0.04271820573568064,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.05049999999999999,
+   "x": {
+    "logit_p": -2.9339621939710265,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 1.1654822704802572
+   },
+   "wspec": null,
+   "ask": 0.052,
+   "bid": 0.049,
+   "liq": 41039.873710003,
+   "spread": 0.0029999999999999957,
+   "dl": 2.207469378055798,
+   "ev": "1629305"
+  },
+  "8085209": {
+   "ts": 1798848065.639087,
+   "p_mkt": 0.076,
+   "stat": 0.05538343007158493,
+   "ml": 0.06852582708635742,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.076,
+   "x": {
+    "logit_p": -2.497978731355353,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 1.1654822696104659
+   },
+   "wspec": null,
+   "ask": 0.084,
+   "bid": 0.068,
+   "liq": 25125.31793,
+   "spread": 0.016,
+   "dl": 2.207469375265969,
+   "ev": "1629350"
   }
  },
  "cooldown": {
@@ -16847,6 +16895,12 @@
   },
   {
    "date": "2027-01-01",
+   "equity": 4892.25,
+   "cash": 4777.49,
+   "open": 2
+  },
+  {
+   "date": "2027-01-02",
    "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
@@ -34925,7 +34979,7 @@
   "ml": "logit",
   "n_rows": 884,
   "n_markets": 491,
-  "date": "2027-01-01"
+  "date": "2027-01-02"
  },
  "journal": [
   {
@@ -37449,6 +37503,45 @@
    }
   },
   "2027-01-01": {
+   "equity": 4892.25,
+   "skill": {
+    "stat": -0.0041,
+    "ml": -0.0147,
+    "weather": -3.0385,
+    "crypto": -0.5232,
+    "equity": -0.5421,
+    "gemini": -0.4099,
+    "groq": null,
+    "openrouter": null,
+    "final": 0.0024,
+    "niche_baserate": null,
+    "niche_econ": null
+   },
+   "n": {
+    "stat": 241,
+    "ml": 241,
+    "weather": 500,
+    "crypto": 500,
+    "equity": 120,
+    "gemini": 104,
+    "groq": 0,
+    "openrouter": 0,
+    "final": 500,
+    "niche_baserate": 0,
+    "niche_econ": 0
+   },
+   "w": {
+    "stat": 0.0,
+    "ml": 0.0,
+    "gemini": 0.0,
+    "weather": 0.0,
+    "crypto": 0.0,
+    "equity": 0.0,
+    "niche_econ": 0.0,
+    "niche_baserate": 0.0
+   }
+  },
+  "2027-01-02": {
    "equity": 4892.25,
    "skill": {
     "stat": -0.0041,
@@ -49677,11 +49770,11 @@
   "2027-01-01-opt1": "2027-01-01"
  },
  "diag": {
-  "scored_total": 281,
-  "pool": 319,
+  "scored_total": 283,
+  "pool": 321,
   "gen_items": 25,
   "gen_scored": 25,
-  "ts": "2027-01-01 23:01 UTC",
+  "ts": "2027-01-02 00:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -49709,7 +49802,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2027-01-01-opt1"
   },
-  "raw": 119,
+  "raw": 124,
   "cands": 25
  },
  "fam_live": {
