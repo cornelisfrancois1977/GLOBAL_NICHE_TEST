@@ -13943,6 +13943,70 @@
    "spread": 0.055999999999999994,
    "dl": 6.249389746586481,
    "ev": "1651413"
+  },
+  "8176519": {
+   "ts": 1798888685.254956,
+   "p_mkt": 0.33,
+   "crypto": 0.35256636613636977,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.33000000000000007,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1500.0,
+    "hi": 1600.0,
+    "strike": null,
+    "end_ts": 1799427600.0,
+    "date": "2027-01-08",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1528.89,
+    "tau_h": 149.69,
+    "vol_ann": 0.606,
+    "iv_ann": 0.663
+   },
+   "ask": 0.36,
+   "bid": 0.3,
+   "liq": 12819.5963,
+   "spread": 0.06,
+   "dl": 6.237355177661887,
+   "ev": "1651413"
+  },
+  "8176522": {
+   "ts": 1798888685.254956,
+   "p_mkt": 0.19,
+   "crypto": 0.16932044301988192,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.18999999999999997,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "ETH",
+    "mode": "between",
+    "lo": 1600.0,
+    "hi": 1700.0,
+    "strike": null,
+    "end_ts": 1799427600.0,
+    "date": "2027-01-08",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 1528.89,
+    "tau_h": 149.69,
+    "vol_ann": 0.606,
+    "iv_ann": 0.663
+   },
+   "ask": 0.22,
+   "bid": 0.16,
+   "liq": 11985.2964,
+   "spread": 0.06,
+   "dl": 6.237355177303155,
+   "ev": "1651413"
   }
  },
  "cooldown": {
@@ -17862,6 +17926,12 @@
    "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
+  },
+  {
+   "date": "2027-01-02",
+   "equity": 4892.37,
+   "cash": 4890.43,
+   "open": 1
   },
   {
    "date": "2027-01-02",
@@ -51053,7 +51123,7 @@
    "postmortem:OK": 1
   },
   "2027-01-02": {
-   "postmortem:EMPTY": 4
+   "postmortem:EMPTY": 5
   }
  },
  "versions": {
@@ -51061,11 +51131,11 @@
   "2027-01-01-opt1": "2027-01-01"
  },
  "diag": {
-  "scored_total": 318,
-  "pool": 356,
+  "scored_total": 320,
+  "pool": 358,
   "gen_items": 24,
   "gen_scored": 24,
-  "ts": "2027-01-02 11:00 UTC",
+  "ts": "2027-01-02 11:18 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -51093,7 +51163,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2027-01-01-opt1"
   },
-  "raw": 121,
+  "raw": 123,
   "cands": 25
  },
  "fam_live": {
