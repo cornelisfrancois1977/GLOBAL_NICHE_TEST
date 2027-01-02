@@ -2163,7 +2163,7 @@
    "ver": null,
    "tier": null,
    "outcome": "NO",
-   "comment": null
+   "comment": "Bonne calibration du mod\u00e8le : anticipation correcte de la baisse tendancielle des co\u00fbts de calcul GPU avec le renouvellement mat\u00e9riel. Le\u00e7on : exploiter syst\u00e9matiquement la d\u00e9pr\u00e9ciation technologique sur les horizons longs face \u00e0 un consensus souvent trop conservateur."
   }
  ],
  "pending_eval": {
@@ -14007,6 +14007,62 @@
    "spread": 0.06,
    "dl": 6.237355177303155,
    "ev": "1651413"
+  },
+  "8176486": {
+   "ts": 1798891259.838335,
+   "p_mkt": 0.125,
+   "crypto": 0.10071112807809834,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.125,
+   "x": null,
+   "wspec": {
+    "kind": "crypto",
+    "asset": "BTC",
+    "mode": "between",
+    "lo": 50000.0,
+    "hi": 52000.0,
+    "strike": null,
+    "end_ts": 1799427600.0,
+    "date": "2027-01-08",
+    "start_ts": null,
+    "src": "binance",
+    "spot": 47143.46,
+    "tau_h": 148.98,
+    "vol_ann": 0.569,
+    "iv_ann": 0.621
+   },
+   "ask": 0.15,
+   "bid": 0.1,
+   "liq": 17681.1468,
+   "spread": 0.04999999999999999,
+   "dl": 6.207536298077968,
+   "ev": "1651412"
+  },
+  "8046491": {
+   "ts": 1798891259.838335,
+   "p_mkt": 0.0665,
+   "stat": 0.0479825903784071,
+   "ml": 0.05600069742409752,
+   "gemini": null,
+   "groq": null,
+   "openrouter": null,
+   "final": 0.0665,
+   "x": {
+    "logit_p": -2.6417390153199687,
+    "chg_1d": 0.0,
+    "chg_7d": 0.0,
+    "std_7d": 0.0,
+    "log_days": 1.4368812272040143
+   },
+   "wspec": null,
+   "ask": 0.07,
+   "bid": 0.063,
+   "liq": 30159.61829,
+   "spread": 0.007000000000000006,
+   "dl": 3.2075529311928483,
+   "ev": "1619157"
   }
  },
  "cooldown": {
@@ -17926,6 +17982,12 @@
    "equity": 4892.25,
    "cash": 4777.49,
    "open": 2
+  },
+  {
+   "date": "2027-01-02",
+   "equity": 4892.37,
+   "cash": 4890.43,
+   "open": 1
   },
   {
    "date": "2027-01-02",
@@ -51123,7 +51185,8 @@
    "postmortem:OK": 1
   },
   "2027-01-02": {
-   "postmortem:EMPTY": 5
+   "postmortem:EMPTY": 5,
+   "postmortem:OK": 1
   }
  },
  "versions": {
@@ -51131,11 +51194,11 @@
   "2027-01-01-opt1": "2027-01-01"
  },
  "diag": {
-  "scored_total": 320,
-  "pool": 358,
+  "scored_total": 317,
+  "pool": 355,
   "gen_items": 24,
   "gen_scored": 24,
-  "ts": "2027-01-02 11:18 UTC",
+  "ts": "2027-01-02 12:01 UTC",
   "opened": 0,
   "explored": 0,
   "flags": {
@@ -51163,7 +51226,7 @@
    "GENERIC_BET": false,
    "STRATEGY_VERSION": "2027-01-01-opt1"
   },
-  "raw": 123,
+  "raw": 127,
   "cands": 25
  },
  "fam_live": {
